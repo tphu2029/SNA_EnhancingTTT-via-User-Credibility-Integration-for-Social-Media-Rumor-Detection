@@ -9,26 +9,26 @@
   "events_mode": "5",
   "num_folds": 5,
   "mean_loeo": {
-    "accuracy": 0.6878891140971788,
-    "accuracy_std": 0.07961633859953998,
-    "macro_f1": 0.634563338286329,
-    "macro_f1_std": 0.07140473940947314
+    "accuracy": 0.7183149026610782,
+    "accuracy_std": 0.0576905557132229,
+    "macro_f1": 0.6800612771334089,
+    "macro_f1_std": 0.052670392357479605
   },
   "pooled": {
-    "accuracy": 0.7237011198825042,
-    "macro_f1": 0.6619522086908471,
-    "macro_precision": 0.6952737098149355,
-    "macro_recall": 0.6539466424401886,
+    "accuracy": 0.7453644207820819,
+    "macro_f1": 0.7071344743153072,
+    "macro_precision": 0.7170084911780137,
+    "macro_recall": 0.7012099160819723,
     "class_metrics": {
       "Non-rumour": {
-        "precision": 0.7480314960629921,
-        "recall": 0.8747209821428571,
-        "f1": 0.8064308681672026
+        "precision": 0.7867397546332551,
+        "recall": 0.8409598214285714,
+        "f1": 0.8129467296021577
       },
       "Rumour": {
-        "precision": 0.642515923566879,
-        "recall": 0.4331723027375201,
-        "f1": 0.5174735492144918
+        "precision": 0.6472772277227723,
+        "recall": 0.5614600107353731,
+        "f1": 0.6013222190284565
       }
     }
   },
@@ -36,54 +36,54 @@
     {
       "fold_idx": 0,
       "test_event": "charliehebdo",
-      "accuracy": 0.8376623376623377,
-      "macro_f1": 0.7599682441657694,
-      "rumour_precision": 0.6466346153846154,
-      "rumour_recall": 0.6017897091722595,
-      "rumour_f1": 0.6234067207415991,
-      "non_rumour_f1": 0.8965297675899395
+      "accuracy": 0.8176823176823177,
+      "macro_f1": 0.7681972884605563,
+      "rumour_precision": 0.5650793650793651,
+      "rumour_recall": 0.796420581655481,
+      "rumour_f1": 0.6610956360259982,
+      "non_rumour_f1": 0.8752989408951144
     },
     {
       "fold_idx": 1,
       "test_event": "sydneysiege",
-      "accuracy": 0.6453537936913896,
-      "macro_f1": 0.5662229049325823,
-      "rumour_precision": 0.7441860465116279,
-      "rumour_recall": 0.256,
-      "rumour_f1": 0.38095238095238093,
-      "non_rumour_f1": 0.7514934289127837
+      "accuracy": 0.7263427109974424,
+      "macro_f1": 0.7107919305347,
+      "rumour_precision": 0.7231920199501247,
+      "rumour_recall": 0.58,
+      "rumour_f1": 0.6437291897891232,
+      "non_rumour_f1": 0.7778546712802769
     },
     {
       "fold_idx": 2,
       "test_event": "ferguson",
-      "accuracy": 0.692079207920792,
-      "macro_f1": 0.6422319188219201,
-      "rumour_precision": 0.42819148936170215,
-      "rumour_recall": 0.6264591439688716,
-      "rumour_f1": 0.5086887835703001,
-      "non_rumour_f1": 0.77577505407354
+      "accuracy": 0.7247524752475247,
+      "macro_f1": 0.6334866672584207,
+      "rumour_precision": 0.4578313253012048,
+      "rumour_recall": 0.44357976653696496,
+      "rumour_f1": 0.4505928853754941,
+      "non_rumour_f1": 0.8163804491413474
     },
     {
       "fold_idx": 3,
       "test_event": "ottawashooting",
-      "accuracy": 0.6569428238039673,
-      "macro_f1": 0.640552955946131,
-      "rumour_precision": 0.8755760368663594,
-      "rumour_recall": 0.41575492341356673,
-      "rumour_f1": 0.5637982195845698,
-      "non_rumour_f1": 0.7173076923076923
+      "accuracy": 0.6709451575262544,
+      "macro_f1": 0.6576312389500885,
+      "rumour_precision": 0.8787878787878788,
+      "rumour_recall": 0.4442013129102845,
+      "rumour_f1": 0.5901162790697675,
+      "non_rumour_f1": 0.7251461988304093
     },
     {
       "fold_idx": 4,
       "test_event": "germanwings-crash",
-      "accuracy": 0.6074074074074074,
-      "macro_f1": 0.5638406675652428,
-      "rumour_precision": 0.7866666666666666,
-      "rumour_recall": 0.29207920792079206,
-      "rumour_f1": 0.4259927797833935,
-      "non_rumour_f1": 0.701688555347092
+      "accuracy": 0.6518518518518519,
+      "macro_f1": 0.6301992604632789,
+      "rumour_precision": 0.7904761904761904,
+      "rumour_recall": 0.41089108910891087,
+      "rumour_f1": 0.5407166123778502,
+      "non_rumour_f1": 0.7196819085487077
     }
   ],
-  "elapsed_seconds": 164.31,
-  "timestamp": "2026-11-27 17:11:50"
+  "elapsed_seconds": 405.64,
+  "timestamp": "2026-11-28 13:11:29"
 }

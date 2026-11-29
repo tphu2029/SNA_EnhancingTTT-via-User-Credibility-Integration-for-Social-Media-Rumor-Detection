@@ -16,6 +16,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.data.dataset import build_tree, paper_time_windows, _parse_time
+from src.data.user_feature_builder import UserCredibilityExtractor as TrainUserExtractor
 from src.models.ucttt_classifier import UserCredibilityTemporalTreeTransformer
 from demo.utils import UserCredibilityExtractor, TextEmbeddingExtractor, parse_twitter_datetime
 
@@ -25,6 +26,64 @@ EVENT_FOLD_MAP = {
     "germanwings-crash": 2,
     "ottawashooting": 3,
     "sydneysiege": 4,
+}
+FOLD_EVENT_MAP = {v: k for k, v in EVENT_FOLD_MAP.items()}
+
+ABLATION_SPECS = {
+    "without_profile": {
+        "display_name": "w/o Profile (8-d: Counts + Ratios)",
+        "feature_group": "no_profile",
+        "use_tree": True,
+        "use_gru": True,
+    },
+    "without_ratios": {
+        "display_name": "w/o Derived Ratios (9-d: Profile + Counts)",
+        "feature_group": "no_ratios",
+        "use_tree": True,
+        "use_gru": True,
+    },
+    "without_tree_transformer": {
+        "display_name": "w/o Tree Transformer (12-d)",
+        "feature_group": "all",
+        "use_tree": False,
+        "use_gru": True,
+    },
+    "profile_only": {
+        "display_name": "Profile Only (4-d)",
+        "feature_group": "profile_only",
+        "use_tree": True,
+        "use_gru": True,
+    },
+    "ratios_only": {
+        "display_name": "Ratios Only (3-d)",
+        "feature_group": "ratios_only",
+        "use_tree": True,
+        "use_gru": True,
+    },
+    "source_only": {
+        "display_name": "Source User Only (12-d root)",
+        "feature_group": "source_only",
+        "use_tree": True,
+        "use_gru": True,
+    },
+    "counts_only": {
+        "display_name": "Counts Only (5-d)",
+        "feature_group": "counts_only",
+        "use_tree": True,
+        "use_gru": True,
+    },
+    "without_temporal_gru": {
+        "display_name": "w/o Temporal GRU (12-d)",
+        "feature_group": "all",
+        "use_tree": True,
+        "use_gru": False,
+    },
+    "without_counts": {
+        "display_name": "w/o Raw Counts (7-d: Profile + Ratios)",
+        "feature_group": "no_counts",
+        "use_tree": True,
+        "use_gru": True,
+    },
 }
 
 LABEL_NAMES = {
@@ -37,13 +96,16 @@ class RumorDetectionDemoEngine:
         self.root_dir = ROOT
         self.device = torch.device(device if device else ("cuda" if torch.cuda.is_available() else "cpu"))
         self.user_extractor = UserCredibilityExtractor()
-        
+        self.train_user_extractor = TrainUserExtractor()
+
         self.threads: List[Dict[str, Any]] = []
         self.threads_by_id: Dict[str, Dict[str, Any]] = {}
         self.text_embeddings: Optional[Dict[str, torch.Tensor]] = None
-        
+
         # Model cache: fold_idx -> (model_ttt, model_uc)
         self.model_cache: Dict[int, Tuple[UserCredibilityTemporalTreeTransformer, UserCredibilityTemporalTreeTransformer]] = {}
+        # Ablation checkpoint cache: (variant_key, event_name) -> (model, checkpoint_rel_path)
+        self.ablation_cache: Dict[Tuple[str, str], Tuple[UserCredibilityTemporalTreeTransformer, str]] = {}
 
     def load_data(self):
         """Tải dữ liệu PHEME đã tiền xử lý và precomputed BERT embeddings."""
@@ -305,43 +367,53 @@ class RumorDetectionDemoEngine:
         # Nhãn thực tế (Ground Truth)
         gt_label = int(thread.get("label", -1))
         
-        # Phân tích tác động đối đầu giữa 2 mô hình
+        # Phân tích tác động đối đầu giữa 2 mô hình (văn phong học thuật)
         if gt_label != -1:
             if pred_ttt != gt_label and pred_uc == gt_label:
                 impact_status = "CORRECTED_BY_UC"
                 if gt_label == 0:
-                    impact_title = "🎯 SỬA ĐÚNG NGOẠN MỤC: TRÁNH BÁO ĐỘNG GIẢ (False Rumour Alarm Prevented)"
-                    impact_desc = "TTT gốc bị đánh lừa bởi từ ngữ căng thẳng giật gân nên dự đoán là TIN ĐỒN. Nhưng mô hình UC-TTT nhờ nhận diện tác giả là phóng viên/tài khoản uy tín cao nên đã khôi phục đúng phán đoán TIN XÁC THỰC."
+                    impact_title = "Hiệu chỉnh phân loại (False Positive Mitigated): UC-TTT dự đoán đúng Non-rumour"
+                    impact_desc = "TTT Baseline dự đoán sai thành Rumour do nhạy cảm với từ ngữ ngữ cảnh. UC-TTT kết hợp đặc trưng uy tín người dùng và cấu trúc cây phản hồi đã hiệu chỉnh chính xác về nhãn Non-rumour."
                 else:
-                    impact_title = "🎯 SỬA ĐÚNG NGOẠN MỤC: BÓC MẼ TIN ĐỒN NÚP BÓNG (Stealth Rumour Unmasked)"
-                    impact_desc = "Tin đồn sử dụng văn phong trang trọng hành chính đánh lừa TTT gốc, nhưng UC-TTT kết hợp phản hồi hoài nghi của người dùng bên dưới cây đã bóc mẽ chính xác TIN ĐỒN."
+                    impact_title = "Phục hồi phân loại (False Negative Recovered): UC-TTT phát hiện đúng Rumour"
+                    impact_desc = "TTT Baseline bỏ sót tin đồn do văn phong bài gốc mang tính tường thuật trung lập. UC-TTT tổng hợp tín hiệu người dùng và chuỗi phản hồi cộng đồng để xác định chính xác nhãn Rumour."
             elif pred_ttt == gt_label and pred_uc == gt_label:
                 impact_status = "BOTH_CORRECT"
-                impact_title = "✅ CẢ HAI MÔ HÌNH ĐỀU PHÁN ĐOÁN CHÍNH XÁC"
-                impact_desc = "Cả TTT gốc và UC-TTT đều nhận định trùng khớp nhãn thực tế của luồng thông tin."
+                impact_title = "Đồng thuận chính xác (Both Correct): Cả hai mô hình khớp với nhãn thực tế"
+                impact_desc = "Cả TTT Baseline và UC-TTT đều đưa ra kết quả trùng khớp với nhãn thực tế của luồng hội thoại."
             elif pred_ttt == gt_label and pred_uc != gt_label:
                 impact_status = "TTT_BETTER"
-                impact_title = "⚠️ TTT GỐC CHÍNH XÁC HƠN Ở TRƯỜNG HỢP NÀY"
-                impact_desc = "Tín hiệu người dùng ở luồng này có độ nhiễu cao, TTT gốc nắm bắt ngữ nghĩa tốt hơn."
+                impact_title = "Suy giảm cục bộ (TTT Baseline Accurate): TTT gốc chính xác hơn ở trường hợp này"
+                impact_desc = "Tín hiệu metadata người dùng trong luồng hội thoại này gây nhiễu, khiến TTT Baseline bám sát ngữ nghĩa văn bản tốt hơn."
             else:
                 impact_status = "BOTH_WRONG"
-                impact_title = "❌ CẢ HAI MÔ HÌNH ĐỀU CHƯA PHÁN ĐOÁN ĐÚNG"
-                impact_desc = "Ca lan truyền phức tạp, tín hiệu ngữ nghĩa lẫn uy tín người dùng đều chứa nhiều nhiễu."
+                impact_title = "Lỗi đồng thuận (Both Incorrect): Cả hai mô hình đều chưa khớp nhãn thực tế"
+                impact_desc = "Trường hợp biên phức tạp (nhiễu cảm xúc hoặc thiếu tín hiệu phân biện thái độ), cả hai mô hình đều dự đoán lệch nhãn thực tế."
         else:
             impact_status = "UNANNOTATED"
-            impact_title = "ℹ️ DỮ LIỆU TỰ DO (INTERACTIVE SANDBOX)"
-            impact_desc = "Đánh giá thời gian thực trên dữ liệu mô phỏng do người dùng tùy biến."
+            impact_title = "Đánh giá giả lập (Interactive Sandbox): Suy luận thời gian thực"
+            impact_desc = "Kết quả chạy trực tiếp trên dữ liệu và thông số người dùng do người dùng tự thiết lập."
 
         src_raw_u = thread["source_tweet"].get("raw_user", thread["source_tweet"].get("user", {}))
         cred_score = self.user_extractor.compute_credibility_score(src_raw_u)
         
         text_weight_pct = round(gate_root_mean * 100.0, 1)
         user_weight_pct = round((1.0 - gate_root_mean) * 100.0, 1)
-        
+        text_weight_tree_pct = round(gate_overall_mean * 100.0, 1)
+        user_weight_tree_pct = round((1.0 - gate_overall_mean) * 100.0, 1)
+
         if src_raw_u.get("verified", False) or cred_score >= 70:
-            exp_text = f"Mô hình phân bổ {user_weight_pct}% trọng số vào độ uy tín tài khoản và {text_weight_pct}% vào ngữ nghĩa văn bản. Tài khoản có tick xanh và chỉ số tương tác cao giúp củng cố độ tin cậy của thông tin."
+            exp_text = (
+                f"Cổng Gated Attention phân bổ {user_weight_pct}% trọng số vào uy tín tác giả gốc "
+                f"(trung bình toàn cây: {user_weight_tree_pct}% User / {text_weight_tree_pct}% Text). "
+                f"Tài khoản chính danh và chỉ số tương tác cao giúp cân bằng phán đoán qua từng tầng cây."
+            )
         else:
-            exp_text = f"Mô hình phân bổ {user_weight_pct}% trọng số vào độ uy tín tài khoản và {text_weight_pct}% vào ngữ nghĩa văn bản. Tài khoản chưa xác minh nên mô hình thận trọng dựa chủ yếu vào ngữ nghĩa và phản hồi."
+            exp_text = (
+                f"Cổng Gated Attention phân bổ {user_weight_pct}% trọng số vào uy tín tác giả gốc "
+                f"(trung bình toàn cây: {user_weight_tree_pct}% User / {text_weight_tree_pct}% Text). "
+                f"Tài khoản chưa xác minh nên mô hình dựa đồng thời vào ngữ nghĩa văn bản và cấu trúc phản hồi."
+            )
 
         return {
             "thread_id": str(thread.get("thread_id", "")),
@@ -383,6 +455,8 @@ class RumorDetectionDemoEngine:
                 "gate_overall_alpha": gate_overall_mean,
                 "user_weight_pct": user_weight_pct,
                 "text_weight_pct": text_weight_pct,
+                "user_weight_tree_pct": user_weight_tree_pct,
+                "text_weight_tree_pct": text_weight_tree_pct,
                 "explanation_text": exp_text,
             },
             "timeline": {
@@ -397,106 +471,131 @@ class RumorDetectionDemoEngine:
         }
 
     def get_ablation_benchmark_data(self) -> Dict[str, Any]:
-        """Tải toàn bộ kết quả bóc tách đa mô hình (11 mô hình) từ các file benchmark có sẵn."""
+        """Tải động toàn bộ kết quả 11 cấu hình đồng bộ 5,447 luồng (UC-TTT Full Gated + TTT Baseline + 9 Ablation Gated)."""
         abl_path = self.root_dir / "results" / "ablation" / "ablation_summary.json"
-        paper_path = self.root_dir / "results" / "paper_sync_comparison.json"
-        ttt_path = self.root_dir / "results" / "ttt_baseline_results.json"
-        analysis_path = self.root_dir / "results" / "analysis" / "error_analysis_report.json"
+        ucttt_path = self.root_dir / "results" / "ucttt" / "ucttt_results.json"
+        ttt_path = self.root_dir / "results" / "ttt_baseline" / "ttt_baseline_results.json"
+        if not ttt_path.exists():
+            ttt_path = self.root_dir / "results" / "ttt_baseline_results.json"
 
         with open(abl_path, "r", encoding="utf-8") as f:
             abl = json.load(f)
-        with open(paper_path, "r", encoding="utf-8") as f:
-            paper_sync = json.load(f)
+        with open(ucttt_path, "r", encoding="utf-8") as f:
+            ucttt_res = json.load(f)
         with open(ttt_path, "r", encoding="utf-8") as f:
             ttt_base = json.load(f)
-            
-        trade_off = []
-        if analysis_path.exists():
-            with open(analysis_path, "r", encoding="utf-8") as f:
-                analysis_data = json.load(f)
-                trade_off = analysis_data.get("cost_tradeoff_matrix", [])
 
-        per_event_sync = paper_sync.get("per_event", [])
-        full_event_map = {item["event"]: item["ucttt_macro_f1"] for item in per_event_sync}
-        ttt_event_map = {item["event"]: item["ttt_macro_f1"] for item in per_event_sync}
+        full_event_map = {
+            f_item["test_event"]: f_item.get("test_macro_f1", f_item.get("macro_f1", 0.0))
+            for f_item in ucttt_res.get("folds", [])
+        }
+        ttt_event_map = {
+            f_item["test_event"]: f_item.get("test_macro_f1", f_item.get("macro_f1", 0.0))
+            for f_item in ttt_base.get("folds", [])
+        }
 
         models = []
         full_info = abl["variants"]["full"]
         full_mean_f1 = full_info["mean_loeo"]["macro_f1"] * 100.0
+        full_mean_acc = full_info["mean_loeo"]["accuracy"] * 100.0
+        full_pooled_acc = full_info["pooled"]["accuracy"] * 100.0
+        full_pooled_f1 = full_info["pooled"]["macro_f1"] * 100.0
 
-        # 1. UC-TTT Full
+        # 1. UC-TTT Full (Gated 12-d)
         models.append({
             "id": "full",
-            "name": "UC-TTT (Full 12 features)",
+            "name": "UC-TTT Full (Gated 12-d)",
             "category": "1. Mô hình Cốt lõi & Chuẩn mực",
             "features_count": 12,
             "mean_f1": full_mean_f1,
             "f1_std": full_info["mean_loeo"]["macro_f1_std"] * 100.0,
-            "accuracy": full_info["mean_loeo"]["accuracy"] * 100.0,
-            "pooled_f1": full_info["pooled"]["macro_f1"] * 100.0,
-            "delta_f1": "+0.00%",
+            "accuracy": full_mean_acc,
+            "pooled_acc": full_pooled_acc,
+            "pooled_f1": full_pooled_f1,
+            "delta_f1": "0.00% (Ref)",
             "vram": "~2.1 GB",
-            "speed": "1.6x",
-            "description": "Mô hình đề xuất tích hợp trọn vẹn 12 đặc trưng User Credibility qua Gated Attention.",
-            "key_insight": "Cân bằng toàn diện nhất, bảo toàn khả năng nhận diện tại mọi sự kiện mà không bị suy thoái tại thảm họa hay bạo động.",
+            "speed": "38.2p / 5F",
+            "description": "Mô hình đề xuất tích hợp đủ 12 đặc trưng User Credibility toàn cây qua cơ chế Gated Attention.",
+            "key_insight": f"Đỉnh Accuracy ({full_mean_acc:.2f}% Mean / {full_pooled_acc:.2f}% Pooled) & ổn định nhất toàn bảng (±{full_info['mean_loeo']['macro_f1_std']*100:.2f}%), giải cứu Germanwings (67.65% F1, 68.81% Recall).",
             "event_f1": full_event_map,
         })
 
-        # 2. TTT Baseline
+        # 2. TTT Baseline (Wu et al. 2025 tái hiện)
         ttt_mean = ttt_base["mean_loeo"]["macro_f1"] * 100.0
+        ttt_std = ttt_base["mean_loeo"]["macro_f1_std"] * 100.0
+        ttt_acc = ttt_base["mean_loeo"]["accuracy"] * 100.0
+        ttt_pooled_f1 = ttt_base["pooled"]["macro_f1"] * 100.0
+        ttt_pooled_acc = ttt_base["pooled"]["accuracy"] * 100.0
         models.append({
             "id": "ttt_baseline",
-            "name": "TTT Baseline (Wu et al. 2025)",
+            "name": "TTT Baseline (Wu et al. 2025 tái hiện)",
             "category": "1. Mô hình Cốt lõi & Chuẩn mực",
             "features_count": 0,
             "mean_f1": ttt_mean,
-            "f1_std": ttt_base["mean_loeo"]["macro_f1_std"] * 100.0,
-            "accuracy": ttt_base["mean_loeo"]["accuracy"] * 100.0,
-            "pooled_f1": ttt_base["pooled"]["macro_f1"] * 100.0,
+            "f1_std": ttt_std,
+            "accuracy": ttt_acc,
+            "pooled_acc": ttt_pooled_acc,
+            "pooled_f1": ttt_pooled_f1,
             "delta_f1": f"{ttt_mean - full_mean_f1:+.2f}%",
             "vram": "~1.8 GB",
-            "speed": "1.4x",
-            "description": "Mô hình cơ sở chỉ dùng văn bản BERT 768-d + Cây lan truyền + BiGRU (KHÔNG CÓ User Credibility).",
-            "key_insight": "Chuẩn mực tái hiện từ bài báo gốc. Kém ở sự kiện Sydney Siege (F1 chỉ đạt 63.81%) do thiếu thông tin uy tín người dùng để phát hiện tin giả.",
+            "speed": "~14-16p / 5F*",
+            "description": "Mô hình đối chứng 1-1 trên đúng 5,447 luồng & offline BERT 768-d (KHÔNG CÓ User Credibility).",
+            "key_insight": f"Thấp hơn UC-TTT Full {full_mean_f1 - ttt_mean:.2f}% Mean F1 (thua ở 4/5 sự kiện), yếu tại Sydney Siege (64.90%) và Germanwings Crash (62.89%).",
             "event_f1": ttt_event_map,
         })
 
-        # 3. 9 Biến thể bóc tách
+        # 3. 9 Biến thể Ablation đồng bộ 100% Gated Fusion
         meta_dict = {
-            "counts_only": ("2. Bóc tách Đặc trưng (Feature Subset)", 5, "~2.0 GB", "1.5x", "Đạt Macro F1 cao nhất (70.46%) trên PHEME nhờ tín hiệu số lượng thô ít nhiễu hơn tỷ lệ."),
-            "profile_only": ("2. Bóc tách Đặc trưng (Feature Subset)", 4, "~2.0 GB", "1.5x", "Chỉ dựa vào hồ sơ/xác minh, hiệu quả giảm khi tài khoản tích xanh bị hack hoặc đưa tin đồn."),
-            "ratios_only": ("2. Bóc tách Đặc trưng (Feature Subset)", 3, "~2.0 GB", "1.5x", "Tỷ lệ phái sinh có độ nhiễu lớn giữa các sự kiện khác nhau, dễ gây giảm tính khái quát hóa."),
-            "source_only": ("2. Bóc tách Đặc trưng (Feature Subset)", 12, "~1.2 GB", "1.0x", "SỤP ĐỔ TẠI GERMANWINGS (F1 37.72%, Recall 4.62%) do Authority Blindspot (mù quáng tin tưởng tài khoản lớn)."),
-            "without_counts": ("3. Bóc tách Loại trừ (Leave-Group-Out)", 7, "~2.0 GB", "1.5x", "Loại bỏ nhóm Counts làm giảm F1 1.27%, khẳng định tín hiệu quy mô người dùng là then chốt."),
-            "without_profile": ("3. Bóc tách Loại trừ (Leave-Group-Out)", 8, "~2.0 GB", "1.5x", "Loại bỏ nhóm Profile làm giảm F1 0.61%, có tác động bổ trợ."),
-            "without_ratios": ("3. Bóc tách Loại trừ (Leave-Group-Out)", 9, "~2.0 GB", "1.5x", "Loại bỏ nhóm Ratios giúp tăng F1 1.69%, chứng minh tỷ lệ chia dễ làm nhiễu mô hình qua các domain."),
-            "without_temporal_gru": ("4. Bóc tách Kiến trúc (Architectural Ablation)", 12, "~1.9 GB", "1.2x", "Bỏ BiGRU làm giảm F1 3.76%, chứng minh tiến trình lan truyền theo thời gian là bắt buộc."),
-            "without_tree_transformer": ("4. Bóc tách Kiến trúc (Architectural Ablation)", 12, "~1.7 GB", "1.1x", "Bỏ cấu trúc cây làm F1 rớt nặng nhất (-4.12%), chứng minh đồ thị lan truyền đóng vai trò nền tảng."),
+            "without_profile": ("3. Bóc tách Loại trừ (Leave-Group-Out)", 8, "~2.0 GB", "36.6p / 5F", "Đỉnh Mean F1 (69.74% ± 4.35%) & Pooled F1 (71.96%), thắng 4/5 sự kiện trước TTT (p = 0.0802)."),
+            "without_ratios": ("3. Bóc tách Loại trừ (Leave-Group-Out)", 9, "~2.0 GB", "39.2p / 5F", "Đạt 68.49% Mean F1 (-1.16%), giữ ổn định tốt tại Ottawa Shooting (71.44%)."),
+            "without_tree_transformer": ("4. Bóc tách Kiến trúc (Architecture)", 12, "~1.7 GB", "6.8p / 5F", "Loại bỏ Tree Transformer làm Mean F1 giảm -1.64% (68.01%), chứng minh mặt nạ tổ tiên cần thiết."),
+            "profile_only": ("2. Bóc tách Đặc trưng (Feature Subset)", 4, "~2.0 GB", "41.2p / 5F", "Chỉ dùng 4 đặc trưng hồ sơ đạt 67.75% Mean F1 (-1.90%), vẫn nhỉnh nhẹ hơn TTT tái hiện."),
+            "ratios_only": ("2. Bóc tách Đặc trưng (Feature Subset)", 3, "~2.0 GB", "30.5p / 5F", "Chỉ dùng 3 tỷ số hành vi đạt 66.95% Mean F1 (-2.70%), kém ổn định ở Sydney Siege (61.13%)."),
+            "source_only": ("2. Bóc tách Đặc trưng (Feature Subset)", 12, "~1.2 GB", "35.6p / 5F", "Chỉ nhìn tác giả gốc: sụp đổ ở Germanwings (53.91% F1, Rumour Recall 25.25%, bỏ sót 151/202 tin đồn)."),
+            "counts_only": ("2. Bóc tách Đặc trưng (Feature Subset)", 5, "~2.0 GB", "36.8p / 5F", "Chỉ dùng 5 Counts đạt 66.34% Mean F1 (-3.31%), giảm sâu ở Sydney Siege (55.01%)."),
+            "without_temporal_gru": ("4. Bóc tách Kiến trúc (Architecture)", 12, "~1.9 GB", "34.6p / 5F", "Loại bỏ Temporal Bi-GRU làm Mean F1 giảm -3.32% (66.33% ± 6.68%), hụt động lực thời gian."),
+            "without_counts": ("3. Bóc tách Loại trừ (Leave-Group-Out)", 7, "~2.0 GB", "34.9p / 5F", "TỤT SÂU NHẤT TOÀN BẢNG (-4.51% xuống 65.14% F1, Germanwings 53.72%), chứng minh Counts là xương sống."),
         }
 
-        for k, v in abl["variants"].items():
-            if k == "full":
+        ordered_variants = [
+            "without_profile",
+            "without_ratios",
+            "without_tree_transformer",
+            "profile_only",
+            "ratios_only",
+            "source_only",
+            "counts_only",
+            "without_temporal_gru",
+            "without_counts",
+        ]
+
+        for k in ordered_variants:
+            v = abl["variants"].get(k)
+            if not v:
                 continue
-            cat_tuple = meta_dict.get(k, ("Bóc tách khác", v.get("user_input_dim", 12), "~2.0 GB", "1.5x", ""))
+            cat_tuple = meta_dict.get(k, ("Bóc tách khác", v.get("user_input_dim", 12), "~2.0 GB", "—", ""))
             v_f1 = v["mean_loeo"]["macro_f1"] * 100.0
             v_std = v["mean_loeo"]["macro_f1_std"] * 100.0
             v_acc = v["mean_loeo"]["accuracy"] * 100.0
-            v_pooled = v["pooled"]["macro_f1"] * 100.0
-            delta = v_f1 - full_mean_f1
+            v_pooled_f1 = v["pooled"]["macro_f1"] * 100.0
+            v_pooled_acc = v["pooled"]["accuracy"] * 100.0
+            delta = v.get("delta_mean_loeo_macro_f1", v_f1 - full_mean_f1)
 
-            ev_map = {}
-            for f_item in v.get("folds", []):
-                ev_map[f_item["test_event"]] = f_item["macro_f1"]
+            ev_map = {
+                f_item["test_event"]: f_item.get("macro_f1", f_item.get("test_macro_f1", 0.0))
+                for f_item in v.get("folds", [])
+            }
 
             models.append({
                 "id": k,
                 "name": v.get("display_name", k),
                 "category": cat_tuple[0],
-                "features_count": cat_tuple[1],
+                "features_count": v.get("user_input_dim", cat_tuple[1]),
                 "mean_f1": v_f1,
                 "f1_std": v_std,
                 "accuracy": v_acc,
-                "pooled_f1": v_pooled,
+                "pooled_acc": v_pooled_acc,
+                "pooled_f1": v_pooled_f1,
                 "delta_f1": f"{delta:+.2f}%",
                 "vram": cat_tuple[2],
                 "speed": cat_tuple[3],
@@ -505,28 +604,151 @@ class RumorDetectionDemoEngine:
                 "event_f1": ev_map,
             })
 
+        wop_info = abl["variants"].get("without_profile", {})
+        wor_info = abl["variants"].get("without_ratios", {})
+        src_info = abl["variants"].get("source_only", {})
+        woc_info = abl["variants"].get("without_counts", {})
+
+        def _fmt_f1_std(d):
+            return f"{d['mean_loeo']['macro_f1']*100:.2f}% ± {d['mean_loeo']['macro_f1_std']*100:.2f}%"
+
+        trade_off = [
+            {
+                "model": "Source User Only (12-d root)",
+                "data_crawled_per_thread": "1 User (chỉ tác giả gốc)",
+                "vram_footprint": "~1.2 GB",
+                "relative_training_time": "~35.6 phút (2,138s / 5 folds)",
+                "mean_loeo_f1": _fmt_f1_std(src_info) if src_info else "66.45% ± 7.45%",
+                "failure_mode": "Sụp đổ Germanwings (53.91% F1, Rumour Rec. 25.25%, bỏ sót 151/202)",
+                "practical_viability": "Rủi ro cao trong thảm kịch diễn tiến nhanh",
+            },
+            {
+                "model": "TTT Baseline (Wu 2025 tái hiện)",
+                "data_crawled_per_thread": "0 User (Text + Tree)",
+                "vram_footprint": "~1.8 GB",
+                "relative_training_time": "~14-16 phút* (ước lượng T4)",
+                "mean_loeo_f1": f"{ttt_mean:.2f}% ± {ttt_std:.2f}%",
+                "failure_mode": "Thiếu tín hiệu uy tín ở Germanwings (Rec. 45.54%) & Sydney (64.90%)",
+                "practical_viability": "Baseline chuẩn nhưng thiếu độ nhạy nguồn tin",
+            },
+            {
+                "model": "UC-TTT w/o Ratios (9-d)",
+                "data_crawled_per_thread": "N Users (9 trường Profile+Counts)",
+                "vram_footprint": "~2.0 GB",
+                "relative_training_time": "~39.2 phút (2,354s / 5 folds)",
+                "mean_loeo_f1": _fmt_f1_std(wor_info) if wor_info else "68.49% ± 4.84%",
+                "failure_mode": "Giảm nhẹ ở Sydney Siege (63.51%), mạnh ở Ottawa (71.44%)",
+                "practical_viability": "Khả thi tốt, bỏ được 3 tỷ số hành vi",
+            },
+            {
+                "model": "UC-TTT w/o Profile (8-d)",
+                "data_crawled_per_thread": "N Users (8 trường Counts+Ratios)",
+                "vram_footprint": "~2.0 GB",
+                "relative_training_time": "~36.6 phút (2,198s / 5 folds)",
+                "mean_loeo_f1": _fmt_f1_std(wop_info) if wop_info else "69.74% ± 4.35%",
+                "failure_mode": "Đỉnh Mean F1 (69.74%) & Pooled F1 (71.96%), Rumour Rec. 62.53%",
+                "practical_viability": "Tối ưu nhẹ cho bài toán ưu tiên F1 & Recall",
+            },
+            {
+                "model": "UC-TTT Full (Gated 12-d)",
+                "data_crawled_per_thread": "N Users (12 trường cả cây)",
+                "vram_footprint": "~2.1 GB",
+                "relative_training_time": "~38.2 phút (2,291s / 5 folds)",
+                "mean_loeo_f1": f"{full_mean_f1:.2f}% ± {full_info['mean_loeo']['macro_f1_std']*100:.2f}%",
+                "failure_mode": "Không sụp đổ fold nào (Germanwings 67.65% F1, Recall 68.81%)",
+                "practical_viability": "Đỉnh Accuracy (72.54% / 75.18%) & ít phương sai nhất (±4.00%)",
+            },
+        ]
+
         return {
             "models": models,
             "trade_off": trade_off,
             "summary_insights": {
-                "best_model": "Counts Only (70.46% Macro F1)",
-                "worst_collapse": "Source User Only (37.72% F1 tại Germanwings)",
-                "core_architecture_loss": "-4.12% Macro F1 khi bỏ Tree Transformer",
+                "best_acc_model": f"UC-TTT Full ({full_mean_acc:.2f}% Mean Acc / {full_mean_f1:.2f}% F1)",
+                "best_f1_model": f"w/o Profile 8-d ({wop_info['mean_loeo']['macro_f1']*100:.2f}% Mean F1)" if wop_info else "w/o Profile 8-d (69.74%)",
+                "worst_drop": f"{woc_info['delta_mean_loeo_macro_f1']:+.2f}% khi bỏ Raw Counts ({woc_info['mean_loeo']['macro_f1']*100:.2f}%)" if woc_info else "-4.51% (w/o Raw Counts)",
+                "source_only_collapse": "Source Only: Germanwings 53.91% F1 (Rumour Recall 25.25%)",
                 "total_models": len(models),
             }
         }
+
+    def _select_ablation_user_tensor(self, user_tensor: torch.Tensor, feature_group: str) -> torch.Tensor:
+        """Lọc đúng chiều/cột đặc trưng khớp 1-1 với lúc huấn luyện variant."""
+        if feature_group == "source_only":
+            u_out = user_tensor.clone()
+            if u_out.shape[1] > 1:
+                u_out[:, 1:, :] = 0.0
+            return u_out
+        if feature_group == "all":
+            return user_tensor
+        return self.train_user_extractor.select_feature_group(user_tensor, mode=feature_group)
+
+    def load_ablation_model(
+        self, variant_key: str, event_name: str
+    ) -> Optional[Tuple[UserCredibilityTemporalTreeTransformer, str]]:
+        """Nạp checkpoint thật của biến thể ablation khớp chính xác theo test event (chống leakage)."""
+        cache_key = (variant_key, event_name)
+        if cache_key in self.ablation_cache:
+            return self.ablation_cache[cache_key]
+
+        spec = ABLATION_SPECS.get(variant_key)
+        if spec is None:
+            return None
+
+        ckpt_dir = self.root_dir / "results" / "checkpoints" / variant_key
+        matches = sorted(ckpt_dir.glob(f"fold_*_{event_name}.pt"))
+        if not matches:
+            return None
+
+        ckpt_path = matches[0]
+        user_dim = TrainUserExtractor.get_feature_dim(spec["feature_group"])
+        model = UserCredibilityTemporalTreeTransformer(
+            text_input_dim=768,
+            user_input_dim=user_dim,
+            d_model=768,
+            nhead=12,
+            num_tree_layers=6,
+            fc_hidden_dim=600,
+            use_user_credibility=True,
+            fusion_type="gated",
+            window_aggregation="cumulative",
+            use_tree_transformer=spec["use_tree"],
+            use_temporal_gru=spec["use_gru"],
+        ).to(self.device)
+
+        ckpt = torch.load(ckpt_path, map_location=self.device, weights_only=False)
+        state = ckpt["model_state_dict"] if isinstance(ckpt, dict) and "model_state_dict" in ckpt else ckpt
+        model.load_state_dict(state)
+        model.eval()
+
+        rel_path = str(ckpt_path.relative_to(self.root_dir)).replace("\\", "/")
+        self.ablation_cache[cache_key] = (model, rel_path)
+        return model, rel_path
 
     def predict_ablation_variant(
         self,
         thread: Dict[str, Any],
         variant_key: str,
-        fold_idx: int = 3
+        fold_idx: Optional[int] = None,
+        inputs: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
-        """Dự đoán kết quả của một biến thể bóc tách trên thread hiện tại qua cơ chế Feature Masking."""
-        model_ttt, model_uc = self.load_models_for_fold(fold_idx)
-        inputs = self._prepare_thread_tensors(thread)
+        """Dự đoán bằng checkpoint thật của từng biến thể ablation (hoặc TTT Baseline / UC-TTT Full)."""
+        event_name = thread.get("event") or FOLD_EVENT_MAP.get(fold_idx if fold_idx is not None else 3, "ottawashooting")
+        if fold_idx is None:
+            fold_idx = EVENT_FOLD_MAP.get(event_name, 3)
+
+        if inputs is None:
+            inputs = self._prepare_thread_tensors(thread)
+
+        gt_label = int(thread.get("label", -1))
+        used_real_ckpt = False
+        ckpt_rel = ""
 
         if variant_key == "ttt_baseline":
+            model_ttt, _ = self.load_models_for_fold(fold_idx)
+            used_real_ckpt = True
+            ckpt_rel = f"results/checkpoints/ttt_baseline/ttt_baseline_fold_{fold_idx}.pt"
+            display_name = "TTT Baseline (Wu et al. 2025)"
             with torch.no_grad():
                 logits = model_ttt(
                     text_features=inputs["text_features"],
@@ -536,40 +758,82 @@ class RumorDetectionDemoEngine:
                     node_padding_mask=inputs["node_padding_mask"],
                     num_windows=inputs["num_windows"],
                 )
-        else:
-            u_feat = inputs["user_features"].clone()
-            if variant_key == "counts_only":
-                u_feat[:, :, [0, 1, 2, 3, 9, 10, 11]] = 0.0
-            elif variant_key == "profile_only":
-                u_feat[:, :, [4, 5, 6, 7, 8, 9, 10, 11]] = 0.0
-            elif variant_key == "ratios_only":
-                u_feat[:, :, [0, 1, 2, 3, 4, 5, 6, 7, 8]] = 0.0
-            elif variant_key == "source_only":
-                u_feat[:, 1:, :] = 0.0
-            elif variant_key == "without_counts":
-                u_feat[:, :, [4, 5, 6, 7, 8]] = 0.0
-            elif variant_key == "without_profile":
-                u_feat[:, :, [0, 1, 2, 3]] = 0.0
-            elif variant_key == "without_ratios":
-                u_feat[:, :, [9, 10, 11]] = 0.0
-
+        elif variant_key == "full":
+            _, model_uc = self.load_models_for_fold(fold_idx)
+            used_real_ckpt = True
+            ckpt_rel = f"results/checkpoints/ucttt/ucttt_fold_{fold_idx}.pt"
+            display_name = "UC-TTT Full (Gated 12-d)"
             with torch.no_grad():
                 logits = model_uc(
                     text_features=inputs["text_features"],
                     depths=inputs["depths"],
-                    user_features=u_feat,
+                    user_features=inputs["user_features"],
                     time_window_assignments=inputs["time_window_assignments"],
                     adj_mask=inputs["adj_mask"],
                     node_padding_mask=inputs["node_padding_mask"],
                     num_windows=inputs["num_windows"],
                 )
+        else:
+            spec = ABLATION_SPECS[variant_key]
+            display_name = spec["display_name"]
+            loaded = self.load_ablation_model(variant_key, event_name)
+            if loaded is not None:
+                model_abl, ckpt_rel = loaded
+                used_real_ckpt = True
+                u_sel = self._select_ablation_user_tensor(inputs["user_features"], spec["feature_group"])
+                with torch.no_grad():
+                    logits = model_abl(
+                        text_features=inputs["text_features"],
+                        depths=inputs["depths"],
+                        user_features=u_sel,
+                        time_window_assignments=inputs["time_window_assignments"],
+                        adj_mask=inputs["adj_mask"],
+                        node_padding_mask=inputs["node_padding_mask"],
+                        num_windows=inputs["num_windows"],
+                    )
+            else:
+                # Fallback an toàn nếu thiếu file checkpoint
+                _, model_uc = self.load_models_for_fold(fold_idx)
+                u_feat = inputs["user_features"].clone()
+                if spec["feature_group"] == "source_only" and u_feat.shape[1] > 1:
+                    u_feat[:, 1:, :] = 0.0
+                with torch.no_grad():
+                    logits = model_uc(
+                        text_features=inputs["text_features"],
+                        depths=inputs["depths"],
+                        user_features=u_feat,
+                        time_window_assignments=inputs["time_window_assignments"],
+                        adj_mask=inputs["adj_mask"],
+                        node_padding_mask=inputs["node_padding_mask"],
+                        num_windows=inputs["num_windows"],
+                    )
 
         prob = torch.softmax(logits, dim=-1)[0].cpu().numpy()
         pred_label = int(np.argmax(prob))
         return {
             "variant_key": variant_key,
+            "display_name": display_name,
+            "event": event_name,
             "label": pred_label,
             "label_name": LABEL_NAMES.get(pred_label, "Unknown"),
             "prob_non_rumour": float(prob[0]),
             "prob_rumour": float(prob[1]),
+            "is_correct": (pred_label == gt_label) if gt_label != -1 else None,
+            "using_real_checkpoint": used_real_ckpt,
+            "checkpoint_path": ckpt_rel,
         }
+
+    def predict_all_models_for_thread(
+        self, thread: Dict[str, Any], fold_idx: Optional[int] = None
+    ) -> List[Dict[str, Any]]:
+        """Chạy đối chứng toàn bộ 11 mô hình thật (Full + TTT Baseline + 9 Ablation) trên một luồng PHEME."""
+        event_name = thread.get("event") or FOLD_EVENT_MAP.get(fold_idx if fold_idx is not None else 3, "ottawashooting")
+        if fold_idx is None:
+            fold_idx = EVENT_FOLD_MAP.get(event_name, 3)
+
+        inputs = self._prepare_thread_tensors(thread)
+        order = ["full", "ttt_baseline"] + list(ABLATION_SPECS.keys())
+        return [
+            self.predict_ablation_variant(thread, vk, fold_idx=fold_idx, inputs=inputs)
+            for vk in order
+        ]

@@ -55,18 +55,18 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 shadow-sm space-y-3">
       <div class="flex flex-wrap gap-2 text-xs font-semibold">
         <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">PROTOTYPE SYSTEM</span>
-        <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">PHEME BENCHMARK (5-FOLD LOEO)</span>
+        <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">PHEME v5 (5,447 LUỒNG • 10 CHECKPOINTS GATED)</span>
       </div>
-      <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Hệ Thống Phán Đoán Tin Đồn: UC-TTT vs. Baseline TTT</h1>
+      <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Hệ Thống Phán Đoán Tin Đồn: UC-TTT (Gated) vs. Baseline TTT</h1>
       <p class="text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
-        Tái hiện mô hình cơ sở <b>Temporal Tree Transformer (Wu et al., PLOS ONE 2025)</b> và đánh giá đối chứng với mô hình đề xuất <b>UC-TTT</b> (tích hợp 12 đặc trưng độ uy tín người dùng qua cơ chế cổng động Gated Attention).
+        Đối chứng trực tiếp giữa mô hình cơ sở <b>Temporal Tree Transformer (Wu et al., PLOS ONE 2025 — 67.40% Mean F1)</b> và mô hình đề xuất <b>UC-TTT Full Gated (72.54% Mean Acc / 69.65% Mean F1)</b> trên 10 trọng số PyTorch đã xác thực.
       </p>
       <div class="flex flex-wrap gap-2 pt-1 text-xs">
-        <span class="px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)]">BERT-base (768-d)</span>
+        <span class="px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)]">BERT-base (768-d max-pool)</span>
         <span class="px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)]">Tree Transformer (6L/12H)</span>
-        <span class="px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)]">Temporal BiGRU (Cumulative)</span>
+        <span class="px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)]">Temporal BiGRU (k=8 Cumulative)</span>
         <span class="px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)]">12 User Credibility Features</span>
-        <span class="px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)]">PyTorch 2.12 + CUDA</span>
+        <span class="px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)]">100% Gated Attention Fusion</span>
       </div>
     </header>
 
@@ -157,33 +157,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <div class="text-center pb-2 border-b border-[var(--border)]">
             <h4 class="font-bold text-sm text-[var(--muted)]">Baseline: TTT Gốc (Wu et al. 2025)</h4>
             <div class="text-[11px] text-[var(--muted)]">Chỉ dùng Văn bản BERT 768-d + Cây lan truyền (KHÔNG CÓ User)</div>
-          </div>
-          <div class="flex justify-between items-center">
-            <span class="text-xs text-[var(--muted)]">Phán đoán:</span>
-            <span id="ttt-pred-label" class="px-3 py-1 rounded-full text-xs font-bold"></span>
-          </div>
-          <div class="space-y-2 text-xs">
-            <div>
-              <div class="flex justify-between mb-1"><span>Xác suất Tin đồn P(Rumour):</span><b id="ttt-p-rumour" class="text-rose-600"></b></div>
-              <div class="w-full bg-[var(--border)] h-2.5 rounded-full overflow-hidden">
-                <div id="ttt-bar-rumour" class="h-full bg-rose-500 rounded-full"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between mb-1"><span>Xác suất Tin xác thực P(Non-rumour):</span><b id="ttt-p-non" class="text-emerald-600"></b></div>
-              <div class="w-full bg-[var(--border)] h-2.5 rounded-full overflow-hidden">
-                <div id="ttt-bar-non" class="h-full bg-emerald-500 rounded-full"></div>
-              </div>
-            </div>
-          </div>
-          <div id="ttt-correct-badge" class="text-center text-xs font-bold pt-2"></div>
-        </div>
-
-        <!-- UC-TTT Proposed -->
-        <div class="border border-blue-500/30 rounded-lg p-4 bg-[var(--background)] space-y-3 ring-1 ring-blue-500/20">
-          <div class="text-center pb-2 border-b border-blue-500/20">
-            <h4 class="font-bold text-sm text-blue-600 dark:text-blue-400">Đề Xuất: UC-TTT (Nhóm 6)</h4>
-            <div class="text-[11px] text-[var(--muted)]">Tích hợp 12 đặc trưng User Credibility qua Cổng Gated Attention</div>
           </div>
           <div class="flex justify-between items-center">
             <span class="text-xs text-[var(--muted)]">Phán đoán:</span>
@@ -376,7 +349,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       (c.reactions_list || []).forEach(r => {
         const tr = document.createElement("tr");
         tr.className = "text-[11px]";
-        tr.innerHTML = `<td class="p-1">${r.created_at}</td><td class="p-1 font-semibold">@${r.screen_name}</td><td class="p-1">${r.verified ? '✔️' : '❌'}</td><td class="p-1">${Number(r.followers_count).toLocaleString()}</td><td class="p-1">${r.text}</td>`;
+        tr.innerHTML = `<td class="p-1">${r.created_at}</td><td class="p-1 font-semibold">@${r.screen_name}</td><td class="p-1">${r.verified ? 'Đã xác minh' : 'Chưa xác minh'}</td><td class="p-1">${Number(r.followers_count).toLocaleString()}</td><td class="p-1">${r.text}</td>`;
         tbReax.appendChild(tr);
       });
 
@@ -391,7 +364,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       document.getElementById("ttt-p-non").innerText = `${(ttt.prob_non_rumour * 100).toFixed(1)}%`;
       document.getElementById("ttt-bar-rumour").style.width = `${tttP}%`;
       document.getElementById("ttt-bar-non").style.width = `${100 - tttP}%`;
-      document.getElementById("ttt-correct-badge").innerText = ttt.is_correct ? "✅ Trùng khớp Nhãn Thực tế" : "❌ Sai lệch so với Nhãn Thực tế";
+      document.getElementById("ttt-correct-badge").innerText = ttt.is_correct ? "Chính xác (Khớp nhãn thực tế)" : "Sai lệch so với nhãn thực tế";
       document.getElementById("ttt-correct-badge").className = `text-center text-xs font-bold pt-2 ${ttt.is_correct ? 'text-emerald-600' : 'text-rose-600'}`;
 
       const ucP = Math.round(uc.prob_rumour * 100);
@@ -401,7 +374,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       document.getElementById("uc-p-non").innerText = `${(uc.prob_non_rumour * 100).toFixed(1)}%`;
       document.getElementById("uc-bar-rumour").style.width = `${ucP}%`;
       document.getElementById("uc-bar-non").style.width = `${100 - ucP}%`;
-      document.getElementById("uc-correct-badge").innerText = uc.is_correct ? "✅ Trùng khớp Nhãn Thực tế" : "❌ Sai lệch so với Nhãn Thực tế";
+      document.getElementById("uc-correct-badge").innerText = uc.is_correct ? "Chính xác (Khớp nhãn thực tế)" : "Sai lệch so với nhãn thực tế";
       document.getElementById("uc-correct-badge").className = `text-center text-xs font-bold pt-2 ${uc.is_correct ? 'text-emerald-600' : 'text-rose-600'}`;
 
       // Section 3: Gate Alpha
@@ -410,7 +383,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       document.getElementById("gate-text-pct").innerText = `${interp.text_weight_pct}%`;
       document.getElementById("gate-user-bar").style.width = `${interp.user_weight_pct}%`;
       document.getElementById("gate-text-bar").style.width = `${interp.text_weight_pct}%`;
-      document.getElementById("gate-explanation").innerText = `💡 ${interp.explanation_text}`;
+      document.getElementById("gate-explanation").innerText = `Cơ chế Gated Fusion: ${interp.explanation_text}`;
 
       // 12 Features
       const tbFeat = document.getElementById("features-table-body");
@@ -440,7 +413,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         const pTtt = (tttPt.prob_rumour * 100).toFixed(1);
         const card = document.createElement("div");
         card.className = `p-2.5 rounded-lg border-l-4 bg-[var(--card)] border border-[var(--border)] ${pt.prob_rumour >= 0.5 ? 'border-l-rose-500' : 'border-l-emerald-500'}`;
-        card.innerHTML = `<div class="font-bold">Mốc ${pt.elapsed_label} (${pt.cum_posts} bài):</div><div class="text-[11px] space-y-0.5 mt-0.5"><div>• UC-TTT: <b>${pUc}%</b> (${pt.prob_rumour >= 0.5 ? '🔴 Báo động' : '🟢 An toàn'})</div><div>• TTT Gốc: <b>${pTtt}%</b></div></div>`;
+        card.innerHTML = `<div class="font-bold">Mốc ${pt.elapsed_label} (${pt.cum_posts} bài):</div><div class="text-[11px] space-y-0.5 mt-0.5"><div>• UC-TTT: <b>${pUc}%</b> (${pt.prob_rumour >= 0.5 ? 'Rumour' : 'Non-rumour'})</div><div>• TTT Baseline: <b>${pTtt}%</b></div></div>`;
         msContainer.appendChild(card);
       });
 
@@ -555,23 +528,22 @@ def generate_html_prototype():
         has_bio = len(desc.strip()) > 0
         has_url = bool(src_raw_u.get("url", None))
         
-        reax = th.get("reactions", [])
-        verified_reax_count = sum(1 for rx in reax if rx.get("raw_user", rx.get("user", {})).get("verified", False))
-        verified_ratio = (verified_reax_count / len(reax)) if len(reax) > 0 else 0.0
-        
+        st_rate = src["statuses_count"] / (age_days + 1.0)
+        fav_rate = favs / (src["statuses_count"] + 1.0)
+
         res["features_12"] = [
-            {"group": "1. Mạng xã hội", "name": "Followers (log_followers)", "val_str": f"{src['followers_count']:,}", "log_val": f"{math.log1p(src['followers_count']):.2f}", "impact": "Lan truyền rộng"},
-            {"group": "1. Mạng xã hội", "name": "Following (log_friends)", "val_str": f"{src['friends_count']:,}", "log_val": f"{math.log1p(src['friends_count']):.2f}", "impact": "Kết nối bạn bè"},
-            {"group": "1. Mạng xã hội", "name": "Tỷ lệ uy tín (reputation_ratio)", "val_str": f"{src['reputation_ratio']:.2f}", "log_val": f"{math.log1p(src['reputation_ratio']):.2f}", "impact": "Uy tín vượt trội" if src['reputation_ratio'] > 1.0 else "Bình thường"},
-            {"group": "2. Lịch sử", "name": "Tuổi thọ tài khoản (log_account_age_days)", "val_str": f"{int(age_days):,} ngày", "log_val": f"{math.log1p(age_days):.2f}", "impact": "Thâm niên cao" if age_days > 365 else "Mới tạo"},
-            {"group": "2. Lịch sử", "name": "Số tweet đã đăng (log_statuses_count)", "val_str": f"{src['statuses_count']:,}", "log_val": f"{math.log1p(src['statuses_count']):.2f}", "impact": "Tần suất hoạt động"},
-            {"group": "2. Lịch sử", "name": "Số lượt thích (log_favourites_count)", "val_str": f"{favs:,}", "log_val": f"{math.log1p(favs):.2f}", "impact": "Mức độ tương tác"},
-            {"group": "3. Xác thực & Hồ sơ", "name": "Xác minh chính chủ (verified)", "val_str": "Có (Tick xanh)" if src['verified'] else "Không", "log_val": "1.00" if src['verified'] else "0.00", "impact": "Bảo chứng danh tính" if src['verified'] else "Chưa định danh"},
-            {"group": "3. Xác thực & Hồ sơ", "name": "Có tiểu sử Bio (has_description)", "val_str": "Có" if has_bio else "Không", "log_val": "1.00" if has_bio else "0.00", "impact": "Thông tin minh bạch"},
-            {"group": "3. Xác thực & Hồ sơ", "name": "Có liên kết ngoài (has_url)", "val_str": "Có" if has_url else "Không", "log_val": "1.00" if has_url else "0.00", "impact": "Dẫn nguồn xác thực"},
-            {"group": "3. Xác thực & Hồ sơ", "name": "Ảnh đại diện mặc định (default_profile_image)", "val_str": "Mặc định (Bot)" if is_default_avatar else "Tùy biến", "log_val": "1.00" if is_default_avatar else "0.00", "impact": "Nghi vấn Clone" if is_default_avatar else "Đầu tư hồ sơ"},
-            {"group": "4. Danh sách & Cây", "name": "Số danh sách vào (log_listed_count)", "val_str": f"{lists:,}", "log_val": f"{math.log1p(lists):.2f}", "impact": "Được cộng đồng theo dõi"},
-            {"group": "4. Danh sách & Cây", "name": "Tỷ lệ người phản hồi có tick xanh (verified_reaction_ratio)", "val_str": f"{verified_ratio * 100:.1f}% ({verified_reax_count}/{len(reax)})", "log_val": f"{verified_ratio:.3f}", "impact": "Cộng đồng kiểm chứng"}
+            {"group": "1. Profile (4-d)", "name": "Tick xanh (is_verified)", "val_str": "Có (1)" if src["verified"] else "Không (0)", "log_val": "1.00" if src["verified"] else "0.00", "impact": "Bảo chứng danh tính" if src["verified"] else "Chưa định danh"},
+            {"group": "1. Profile (4-d)", "name": "Avatar mặc định (has_default_avatar)", "val_str": "Mặc định" if is_default_avatar else "Đã đổi avatar", "log_val": "1.00" if is_default_avatar else "0.00", "impact": "Nghi vấn bot" if is_default_avatar else "Hồ sơ chuẩn"},
+            {"group": "1. Profile (4-d)", "name": "Tiểu sử Bio (has_description)", "val_str": "Có" if has_bio else "Không", "log_val": "1.00" if has_bio else "0.00", "impact": "Thông tin minh bạch" if has_bio else "Thiếu mô tả"},
+            {"group": "1. Profile (4-d)", "name": "Tuổi thọ tài khoản (log_account_age_days)", "val_str": f"{int(age_days):,} ngày", "log_val": f"{math.log1p(age_days):.2f}", "impact": "Thâm niên cao" if age_days > 365 else "Mới tạo"},
+            {"group": "2. Counts (5-d)", "name": "Người theo dõi (log_followers)", "val_str": f"{src['followers_count']:,}", "log_val": f"{math.log1p(src['followers_count']):.2f}", "impact": "Ảnh hưởng rộng" if src["followers_count"] > 50000 else "Bình thường"},
+            {"group": "2. Counts (5-d)", "name": "Đang theo dõi (log_friends)", "val_str": f"{src['friends_count']:,}", "log_val": f"{math.log1p(src['friends_count']):.2f}", "impact": "Kết nối bạn bè"},
+            {"group": "2. Counts (5-d)", "name": "Số tweet đã đăng (log_statuses)", "val_str": f"{src['statuses_count']:,}", "log_val": f"{math.log1p(src['statuses_count']):.2f}", "impact": "Hoạt động đều"},
+            {"group": "2. Counts (5-d)", "name": "Lượt yêu thích (log_favourites)", "val_str": f"{favs:,}", "log_val": f"{math.log1p(favs):.2f}", "impact": "Tương tác thực"},
+            {"group": "2. Counts (5-d)", "name": "Danh sách công khai (log_listed)", "val_str": f"{lists:,}", "log_val": f"{math.log1p(lists):.2f}", "impact": "Được cộng đồng theo dõi"},
+            {"group": "3. Ratios (3-d)", "name": "Tỷ số uy tín (log_reputation_ratio)", "val_str": f"{src['reputation_ratio']:.2f}", "log_val": f"{math.log1p(src['reputation_ratio']):.2f}", "impact": "Uy tín cao" if src["reputation_ratio"] > 5.0 else "Bình thường"},
+            {"group": "3. Ratios (3-d)", "name": "Tần suất đăng (log_status_rate)", "val_str": f"{st_rate:.2f} bài/ngày", "log_val": f"{math.log1p(st_rate):.2f}", "impact": "Tự nhiên" if st_rate < 50 else "Đăng dồn dập"},
+            {"group": "3. Ratios (3-d)", "name": "Tỷ lệ thích/bài (log_favourite_rate)", "val_str": f"{fav_rate:.2f} likes/post", "log_val": f"{math.log1p(fav_rate):.2f}", "impact": "Hành vi ổn định"},
         ]
         
         full_cases.append(res)

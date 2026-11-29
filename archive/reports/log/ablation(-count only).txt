@@ -1,0 +1,992 @@
+8.5s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.5s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.5s 3 0.00s - to python to disable frozen modules.
+8.5s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.1s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.1s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.1s 7 0.00s - to python to disable frozen modules.
+9.1s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+10.4s 9 Sat Nov 28 08:49:04 2026
+10.4s 10 +-----------------------------------------------------------------------------------------+
+10.4s 11 | NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
+10.4s 12 +-----------------------------------------+------------------------+----------------------+
+10.4s 13 | GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+10.4s 14 | Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+10.4s 15 |                                         |                        |               MIG M. |
+10.4s 16 |=========================================+========================+======================|
+10.4s 17 |   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+10.4s 18 | N/A   52C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+10.4s 19 |                                         |                        |                  N/A |
+10.4s 20 +-----------------------------------------+------------------------+----------------------+
+10.4s 21 |   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+10.4s 22 | N/A   54C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+10.4s 23 |                                         |                        |                  N/A |
+10.4s 24 +-----------------------------------------+------------------------+----------------------+
+10.4s 25 
+10.4s 26 +-----------------------------------------------------------------------------------------+
+10.4s 27 | Processes:                                                                              |
+10.4s 28 |  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+10.4s 29 |        ID   ID                                                               Usage      |
+10.4s 30 |=========================================================================================|
+10.4s 31 |  No running processes found                                                             |
+10.4s 32 +-----------------------------------------------------------------------------------------+
+11.0s 33 /kaggle/working
+11.1s 34 Cloning into 'repo'...
+11.9s 35 remote: Enumerating objects: 431, done.[K
+11.9s 36 remote: Counting objects:   0% (1/155)[Kremote: Counting objects:   1% (2/155)[Kremote: Counting objects:   2% (4/155)[Kremote: Counting objects:   3% (5/155)[Kremote: Counting objects:   4% (7/155)[Kremote: Counting objects:   5% (8/155)[Kremote: Counting objects:   6% (10/155)[Kremote: Counting objects:   7% (11/155)[Kremote: Counting objects:   8% (13/155)[Kremote: Counting objects:   9% (14/155)[Kremote: Counting objects:  10% (16/155)[Kremote: Counting objects:  11% (18/155)[Kremote: Counting objects:  12% (19/155)[Kremote: Counting objects:  13% (21/155)[Kremote: Counting objects:  14% (22/155)[Kremote: Counting objects:  15% (24/155)[Kremote: Counting objects:  16% (25/155)[Kremote: Counting objects:  17% (27/155)[Kremote: Counting objects:  18% (28/155)[Kremote: Counting objects:  19% (30/155)[Kremote: Counting objects:  20% (31/155)[Kremote: Counting objects:  21% (33/155)[Kremote: Counting objects:  22% (35/155)[Kremote: Counting objects:  23% (36/155)[Kremote: Counting objects:  24% (38/155)[Kremote: Counting objects:  25% (39/155)[Kremote: Counting objects:  26% (41/155)[Kremote: Counting objects:  27% (42/155)[Kremote: Counting objects:  28% (44/155)[Kremote: Counting objects:  29% (45/155)[Kremote: Counting objects:  30% (47/155)[Kremote: Counting objects:  31% (49/155)[Kremote: Counting objects:  32% (50/155)[Kremote: Counting objects:  33% (52/155)[Kremote: Counting objects:  34% (53/155)[Kremote: Counting objects:  35% (55/155)[Kremote: Counting objects:  36% (56/155)[Kremote: Counting objects:  37% (58/155)[Kremote: Counting objects:  38% (59/155)[Kremote: Counting objects:  39% (61/155)[Kremote: Counting objects:  40% (62/155)[Kremote: Counting objects:  41% (64/155)[Kremote: Counting objects:  42% (66/155)[Kremote: Counting objects:  43% (67/155)[Kremote: Counting objects:  44% (69/155)[Kremote: Counting objects:  45% (70/155)[Kremote: Counting objects:  46% (72/155)[Kremote: Counting objects:  47% (73/155)[Kremote: Counting objects:  48% (75/155)[Kremote: Counting objects:  49% (76/155)[Kremote: Counting objects:  50% (78/155)[Kremote: Counting objects:  51% (80/155)[Kremote: Counting objects:  52% (81/155)[Kremote: Counting objects:  53% (83/155)[Kremote: Counting objects:  54% (84/155)[Kremote: Counting objects:  55% (86/155)[Kremote: Counting objects:  56% (87/155)[Kremote: Counting objects:  57% (89/155)[Kremote: Counting objects:  58% (90/155)[Kremote: Counting objects:  59% (92/155)[Kremote: Counting objects:  60% (93/155)[Kremote: Counting objects:  61% (95/155)[Kremote: Counting objects:  62% (97/155)[Kremote: Counting objects:  63% (98/155)[Kremote: Counting objects:  64% (100/155)[Kremote: Counting objects:  65% (101/155)[Kremote: Counting objects:  66% (103/155)[Kremote: Counting objects:  67% (104/155)[Kremote: Counting objects:  68% (106/155)[Kremote: Counting objects:  69% (107/155)[Kremote: Counting objects:  70% (109/155)[Kremote: Counting objects:  71% (111/155)[Kremote: Counting objects:  72% (112/155)[Kremote: Counting objects:  73% (114/155)[Kremote: Counting objects:  74% (115/155)[Kremote: Counting objects:  75% (117/155)[Kremote: Counting objects:  76% (118/155)[Kremote: Counting objects:  77% (120/155)[Kremote: Counting objects:  78% (121/155)[Kremote: Counting objects:  79% (123/155)[Kremote: Counting objects:  80% (124/155)[Kremote: Counting objects:  81% (126/155)[Kremote: Counting objects:  82% (128/155)[Kremote: Counting objects:  83% (129/155)[Kremote: Counting objects:  84% (131/155)[Kremote: Counting objects:  85% (132/155)[Kremote: Counting objects:  86% (134/155)[Kremote: Counting objects:  87% (135/155)[Kremote: Counting objects:  88% (137/155)[Kremote: Counting objects:  89% (138/155)[Kremote: Counting objects:  90% (140/155)[Kremote: Counting objects:  91% (142/155)[Kremote: Counting objects:  92% (143/155)[Kremote: Counting objects:  93% (145/155)[Kremote: Counting objects:  94% (146/155)[Kremote: Counting objects:  95% (148/155)[Kremote: Counting objects:  96% (149/155)[Kremote: Counting objects:  97% (151/155)[Kremote: Counting objects:  98% (152/155)[Kremote: Counting objects:  99% (154/155)[Kremote: Counting objects: 100% (155/155)[Kremote: Counting objects: 100% (155/155), done.[K
+12.1s 37 remote: Compressing objects:   0% (1/120)[Kremote: Compressing objects:   1% (2/120)[Kremote: Compressing objects:   2% (3/120)[Kremote: Compressing objects:   3% (4/120)[Kremote: Compressing objects:   4% (5/120)[Kremote: Compressing objects:   5% (6/120)[Kremote: Compressing objects:   6% (8/120)[Kremote: Compressing objects:   7% (9/120)[Kremote: Compressing objects:   8% (10/120)[Kremote: Compressing objects:   9% (11/120)[Kremote: Compressing objects:  10% (12/120)[Kremote: Compressing objects:  11% (14/120)[Kremote: Compressing objects:  12% (15/120)[Kremote: Compressing objects:  13% (16/120)[Kremote: Compressing objects:  14% (17/120)[Kremote: Compressing objects:  15% (18/120)[Kremote: Compressing objects:  16% (20/120)[Kremote: Compressing objects:  17% (21/120)[Kremote: Compressing objects:  18% (22/120)[Kremote: Compressing objects:  19% (23/120)[Kremote: Compressing objects:  20% (24/120)[Kremote: Compressing objects:  21% (26/120)[Kremote: Compressing objects:  22% (27/120)[Kremote: Compressing objects:  23% (28/120)[Kremote: Compressing objects:  24% (29/120)[Kremote: Compressing objects:  25% (30/120)[Kremote: Compressing objects:  26% (32/120)[Kremote: Compressing objects:  27% (33/120)[Kremote: Compressing objects:  28% (34/120)[Kremote: Compressing objects:  29% (35/120)[Kremote: Compressing objects:  30% (36/120)[Kremote: Compressing objects:  31% (38/120)[Kremote: Compressing objects:  32% (39/120)[Kremote: Compressing objects:  33% (40/120)[Kremote: Compressing objects:  34% (41/120)[Kremote: Compressing objects:  35% (42/120)[Kremote: Compressing objects:  36% (44/120)[Kremote: Compressing objects:  37% (45/120)[Kremote: Compressing objects:  38% (46/120)[Kremote: Compressing objects:  39% (47/120)[Kremote: Compressing objects:  40% (48/120)[Kremote: Compressing objects:  41% (50/120)[Kremote: Compressing objects:  42% (51/120)[Kremote: Compressing objects:  43% (52/120)[Kremote: Compressing objects:  44% (53/120)[Kremote: Compressing objects:  45% (54/120)[Kremote: Compressing objects:  46% (56/120)[Kremote: Compressing objects:  47% (57/120)[Kremote: Compressing objects:  48% (58/120)[Kremote: Compressing objects:  49% (59/120)[Kremote: Compressing objects:  50% (60/120)[Kremote: Compressing objects:  51% (62/120)[Kremote: Compressing objects:  52% (63/120)[Kremote: Compressing objects:  53% (64/120)[Kremote: Compressing objects:  54% (65/120)[Kremote: Compressing objects:  55% (66/120)[Kremote: Compressing objects:  56% (68/120)[Kremote: Compressing objects:  57% (69/120)[Kremote: Compressing objects:  58% (70/120)[Kremote: Compressing objects:  59% (71/120)[Kremote: Compressing objects:  60% (72/120)[Kremote: Compressing objects:  61% (74/120)[Kremote: Compressing objects:  62% (75/120)[Kremote: Compressing objects:  63% (76/120)[Kremote: Compressing objects:  64% (77/120)[Kremote: Compressing objects:  65% (78/120)[Kremote: Compressing objects:  66% (80/120)[Kremote: Compressing objects:  67% (81/120)[Kremote: Compressing objects:  68% (82/120)[Kremote: Compressing objects:  69% (83/120)[Kremote: Compressing objects:  70% (84/120)[Kremote: Compressing objects:  71% (86/120)[Kremote: Compressing objects:  72% (87/120)[Kremote: Compressing objects:  73% (88/120)[Kremote: Compressing objects:  74% (89/120)[Kremote: Compressing objects:  75% (90/120)[Kremote: Compressing objects:  76% (92/120)[Kremote: Compressing objects:  77% (93/120)[Kremote: Compressing objects:  78% (94/120)[Kremote: Compressing objects:  79% (95/120)[Kremote: Compressing objects:  80% (96/120)[Kremote: Compressing objects:  81% (98/120)[Kremote: Compressing objects:  82% (99/120)[Kremote: Compressing objects:  83% (100/120)[Kremote: Compressing objects:  84% (101/120)[Kremote: Compressing objects:  85% (102/120)[Kremote: Compressing objects:  86% (104/120)[Kremote: Compressing objects:  87% (105/120)[Kremote: Compressing objects:  88% (106/120)[Kremote: Compressing objects:  89% (107/120)[Kremote: Compressing objects:  90% (108/120)[Kremote: Compressing objects:  91% (110/120)[Kremote: Compressing objects:  92% (111/120)[Kremote: Compressing objects:  93% (112/120)[Kremote: Compressing objects:  94% (113/120)[Kremote: Compressing objects:  95% (114/120)[Kremote: Compressing objects:  96% (116/120)[Kremote: Compressing objects:  97% (117/120)[Kremote: Compressing objects:  98% (118/120)[Kremote: Compressing objects:  99% (119/120)[Kremote: Compressing objects: 100% (120/120)[Kremote: Compressing objects: 100% (120/120), done.[K
+13.7s 38 Receiving objects:   0% (1/431)Receiving objects:   1% (5/431)Receiving objects:   2% (9/431)Receiving objects:   3% (13/431)Receiving objects:   4% (18/431)Receiving objects:   5% (22/431)Receiving objects:   6% (26/431)Receiving objects:   7% (31/431), 23.90 MiB | 47.78 MiB/sReceiving objects:   8% (35/431), 23.90 MiB | 47.78 MiB/sReceiving objects:   9% (39/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  10% (44/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  11% (48/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  12% (52/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  13% (57/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  14% (61/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  15% (65/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  16% (69/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  17% (74/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  18% (78/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  19% (82/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  20% (87/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  21% (91/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  22% (95/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  23% (100/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  24% (104/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  25% (108/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  26% (113/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  27% (117/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  28% (121/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  29% (125/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  30% (130/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  31% (134/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  32% (138/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  33% (143/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  34% (147/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  35% (151/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  36% (156/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  37% (160/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  38% (164/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  39% (169/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  40% (173/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  41% (177/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  42% (182/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  43% (186/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  44% (190/431), 23.90 MiB | 47.78 MiB/sReceiving objects:  44% (191/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  45% (194/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  46% (199/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  47% (203/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  48% (207/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  49% (212/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  50% (216/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  51% (220/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  52% (225/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  53% (229/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  54% (233/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  55% (238/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  56% (242/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  57% (246/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  58% (250/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  59% (255/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  60% (259/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  61% (263/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  62% (268/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  63% (272/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  64% (276/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  65% (281/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  66% (285/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  67% (289/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  68% (294/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  69% (298/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  70% (302/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  71% (307/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  72% (311/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  73% (315/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  74% (319/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  75% (324/431), 50.71 MiB | 50.65 MiB/sReceiving objects:  76% (328/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  77% (332/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  78% (337/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  79% (341/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  80% (345/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  81% (350/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  82% (354/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  83% (358/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  84% (363/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  85% (367/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  86% (371/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  87% (375/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  88% (380/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  89% (384/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  90% (388/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  91% (393/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  92% (397/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  93% (401/431), 78.19 MiB | 52.09 MiB/sremote: Total 431 (delta 60), reused 91 (delta 34), pack-reused 276 (from 1)[K
+13.7s 39 Receiving objects:  94% (406/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  95% (410/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  96% (414/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  97% (419/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  98% (423/431), 78.19 MiB | 52.09 MiB/sReceiving objects:  99% (427/431), 78.19 MiB | 52.09 MiB/sReceiving objects: 100% (431/431), 78.19 MiB | 52.09 MiB/sReceiving objects: 100% (431/431), 84.31 MiB | 52.33 MiB/s, done.
+13.7s 40 Resolving deltas:   0% (0/205)Resolving deltas:   1% (3/205)Resolving deltas:   2% (6/205)Resolving deltas:   3% (7/205)Resolving deltas:   4% (10/205)Resolving deltas:   5% (11/205)Resolving deltas:   6% (13/205)Resolving deltas:   7% (15/205)Resolving deltas:   8% (17/205)Resolving deltas:   9% (19/205)Resolving deltas:  10% (21/205)Resolving deltas:  11% (23/205)Resolving deltas:  12% (25/205)Resolving deltas:  13% (28/205)Resolving deltas:  14% (29/205)Resolving deltas:  15% (31/205)Resolving deltas:  16% (33/205)Resolving deltas:  17% (35/205)Resolving deltas:  18% (37/205)Resolving deltas:  19% (39/205)Resolving deltas:  20% (41/205)Resolving deltas:  21% (44/205)Resolving deltas:  22% (46/205)Resolving deltas:  23% (48/205)Resolving deltas:  24% (50/205)Resolving deltas:  25% (52/205)Resolving deltas:  26% (54/205)Resolving deltas:  27% (56/205)Resolving deltas:  28% (58/205)Resolving deltas:  29% (60/205)Resolving deltas:  30% (62/205)Resolving deltas:  31% (64/205)Resolving deltas:  32% (66/205)Resolving deltas:  33% (68/205)Resolving deltas:  34% (70/205)Resolving deltas:  35% (72/205)Resolving deltas:  36% (74/205)Resolving deltas:  37% (76/205)Resolving deltas:  38% (78/205)Resolving deltas:  39% (80/205)Resolving deltas:  40% (82/205)Resolving deltas:  41% (85/205)Resolving deltas:  42% (87/205)Resolving deltas:  43% (89/205)Resolving deltas:  44% (91/205)Resolving deltas:  45% (93/205)Resolving deltas:  46% (95/205)Resolving deltas:  47% (97/205)Resolving deltas:  48% (99/205)Resolving deltas:  49% (101/205)Resolving deltas:  50% (104/205)Resolving deltas:  51% (105/205)Resolving deltas:  52% (107/205)Resolving deltas:  53% (109/205)Resolving deltas:  54% (111/205)Resolving deltas:  55% (113/205)Resolving deltas:  56% (115/205)Resolving deltas:  57% (117/205)Resolving deltas:  58% (119/205)Resolving deltas:  59% (121/205)Resolving deltas:  60% (123/205)Resolving deltas:  61% (126/205)Resolving deltas:  62% (128/205)Resolving deltas:  63% (130/205)Resolving deltas:  64% (132/205)Resolving deltas:  65% (134/205)Resolving deltas:  66% (136/205)Resolving deltas:  67% (138/205)Resolving deltas:  68% (140/205)Resolving deltas:  69% (142/205)Resolving deltas:  70% (144/205)Resolving deltas:  71% (146/205)Resolving deltas:  72% (148/205)Resolving deltas:  73% (150/205)Resolving deltas:  74% (152/205)Resolving deltas:  75% (154/205)Resolving deltas:  76% (156/205)Resolving deltas:  77% (158/205)Resolving deltas:  78% (160/205)Resolving deltas:  79% (162/205)Resolving deltas:  80% (164/205)Resolving deltas:  81% (167/205)Resolving deltas:  82% (169/205)Resolving deltas:  83% (171/205)Resolving deltas:  84% (173/205)Resolving deltas:  85% (175/205)Resolving deltas:  86% (177/205)Resolving deltas:  87% (179/205)Resolving deltas:  88% (181/205)Resolving deltas:  89% (183/205)Resolving deltas:  90% (185/205)Resolving deltas:  91% (187/205)Resolving deltas:  92% (189/205)Resolving deltas:  93% (191/205)Resolving deltas:  94% (193/205)Resolving deltas:  95% (195/205)Resolving deltas:  96% (197/205)Resolving deltas:  97% (199/205)Resolving deltas:  98% (201/205)Resolving deltas:  99% (203/205)Resolving deltas: 100% (205/205)Resolving deltas: 100% (205/205), done.
+14.3s 41 /kaggle/working/repo
+14.3s 42 [33m52ea295[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeat/unified-mini-proposal-and-error-analysis[m[33m, [m[1;31morigin/feat/unified-mini-proposal-and-error-analysis[m[33m)[m feat: standardize on gated fusion, sync 5447-thread results, update Colab notebook and final report
+14.3s 43 [33m284e47e[m chore: archive non-code files and update project structure in README
+14.3s 44 [33m8f045d8[m Merge remote-tracking branch 'origin/feat/unified-mini-proposal-and-error-analysis' into feat/unified-mini-proposal-and-error-analysis
+25.2s 45 [31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+25.2s 46 bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.
+25.2s 47 nilearn 0.14.1 requires pandas>=2.3.0, but you have pandas 2.2.3 which is incompatible.
+25.2s 48 google-colab 1.0.0 requires jupyter-server==2.20.0, but you have jupyter-server 2.12.5 which is incompatible.
+25.2s 49 google-colab 1.0.0 requires requests==2.32.4, but you have requests 2.34.2 which is incompatible.
+25.2s 50 dopamine-rl 4.1.2 requires gym<=0.25.2, but you have gym 0.26.2 which is incompatible.
+25.2s 51 gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.[0m[31m
+25.7s 52 [0m✅ Linked text_embeddings_bert.pt <- /kaggle/input/datasets/fu2029/text-embeddings-bert-pt/text_embeddings_bert.pt (337.2 MB)
+25.7s 53 ✅ Linked pheme_processed.pkl <- /kaggle/input/datasets/fu2029/pheme-processed-pkl/pheme_processed.pkl (173.1 MB)
+35.4s 54 ================================================================================
+35.4s 55 HỆ THỐNG THỰC NGHIỆM BÓC TÁCH (ABLATION STUDIES) - UC-TTT
+35.4s 56 Thời gian khởi chạy: 2026-11-28 08:49:29
+35.4s 57 Device: cuda | Events Mode: PHEME 5 sự kiện
+35.4s 58 Dataset: /kaggle/working/repo/data/processed/pheme_processed.pkl
+35.4s 59 Text Embeddings: data/processed/text_embeddings_bert.pt
+35.4s 60 ================================================================================
+38.2s 61 Đã nạp 5447 threads (min_reactions=1) từ 5 sự kiện: charliehebdo, sydneysiege, ferguson, ottawashooting, germanwings-crash
+38.2s 62 Đang nạp text embeddings từ: /kaggle/working/repo/data/processed/text_embeddings_bert.pt ...
+86.1s 63 Đã nạp 104582 text embeddings.
+86.1s 64 
+86.1s 65 ================================================================================
+86.1s 66 🚀 BẮT ĐẦU ABLATION VARIANT: [W/O DERIVED RATIOS]
+86.1s 67 Mô tả: Loại bỏ nhóm Derived Ratios (reputation ratio, status rate, favourite rate; còn 9 đặc trưng)
+86.1s 68 Cấu hình: feature_group='no_ratios' (dim=9), TreeTransformer=ON, TemporalGRU=ON
+86.1s 69 Fusion: GATED | Windows: 8 posts (cumulative)
+86.1s 70 ================================================================================
+86.1s 71 
+86.1s 72 >>> Fold 1/5 - Test Event: [charliehebdo]
+118.1s 73 Epoch 01/35 * | Train Loss: 0.7107, F1: 0.5082 | Val Loss: 0.6459, F1: 0.5425
+158.9s 74 Epoch 03/35 * | Train Loss: 0.5381, F1: 0.7223 | Val Loss: 0.5161, F1: 0.7122
+179.9s 75 Epoch 04/35 * | Train Loss: 0.5001, F1: 0.7589 | Val Loss: 0.4628, F1: 0.7912
+201.6s 76 Epoch 05/35   | Train Loss: 0.4560, F1: 0.7791 | Val Loss: 0.5230, F1: 0.7083
+223.3s 77 Epoch 06/35 * | Train Loss: 0.4876, F1: 0.7513 | Val Loss: 0.4405, F1: 0.7980
+308.5s 78 Epoch 10/35 * | Train Loss: 0.3754, F1: 0.8304 | Val Loss: 0.4222, F1: 0.8088
+414.6s 79 Epoch 15/35   | Train Loss: 0.2613, F1: 0.8789 | Val Loss: 0.5448, F1: 0.7918
+478.2s 80 [Early Stopping] Dừng sớm tại Epoch 18. Selected Checkpoint tại Epoch 10 (tiêu chí 'loss_stabilize').
+478.2s 81 -> Đã nạp checkpoint được chọn tại Epoch 10 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+483.5s 82 --> Kết quả [charliehebdo]: Acc = 82.27% | Macro-F1 = 76.45%
+483.5s 83 
+483.5s 84 >>> Fold 2/5 - Test Event: [sydneysiege]
+510.3s 85 Epoch 01/35 * | Train Loss: 0.6105, F1: 0.5611 | Val Loss: 0.5474, F1: 0.7021
+537.4s 86 Epoch 02/35 * | Train Loss: 0.5168, F1: 0.6959 | Val Loss: 0.4190, F1: 0.7693
+563.8s 87 Epoch 03/35 * | Train Loss: 0.4408, F1: 0.7529 | Val Loss: 0.4039, F1: 0.7809
+617.5s 88 Epoch 05/35 * | Train Loss: 0.4132, F1: 0.7878 | Val Loss: 0.3971, F1: 0.7876
+750.7s 89 Epoch 10/35   | Train Loss: 0.2966, F1: 0.8490 | Val Loss: 0.4474, F1: 0.7659
+778.5s 90 Epoch 11/35 * | Train Loss: 0.2934, F1: 0.8552 | Val Loss: 0.3680, F1: 0.8000
+886.3s 91 Epoch 15/35   | Train Loss: 0.1925, F1: 0.9114 | Val Loss: 0.4555, F1: 0.8039
+993.0s 92 [Early Stopping] Dừng sớm tại Epoch 19. Selected Checkpoint tại Epoch 11 (tiêu chí 'loss_stabilize').
+993.1s 93 -> Đã nạp checkpoint được chọn tại Epoch 11 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+996.1s 94 --> Kết quả [sydneysiege]: Acc = 67.77% | Macro-F1 = 63.51%
+996.1s 95 
+996.1s 96 >>> Fold 3/5 - Test Event: [ferguson]
+1020.4s 97 Epoch 01/35 * | Train Loss: 0.6198, F1: 0.5884 | Val Loss: 0.5485, F1: 0.7353
+1044.1s 98 Epoch 02/35 * | Train Loss: 0.5000, F1: 0.7313 | Val Loss: 0.4891, F1: 0.7575
+1067.6s 99 Epoch 03/35 * | Train Loss: 0.4298, F1: 0.7856 | Val Loss: 0.4222, F1: 0.7790
+1114.6s 100 Epoch 05/35   | Train Loss: 0.3919, F1: 0.8100 | Val Loss: 0.5299, F1: 0.7586
+1186.6s 101 Epoch 08/35 * | Train Loss: 0.3305, F1: 0.8401 | Val Loss: 0.4170, F1: 0.7927
+1210.4s 102 Epoch 09/35 * | Train Loss: 0.3132, F1: 0.8555 | Val Loss: 0.4114, F1: 0.7982
+1234.1s 103 Epoch 10/35 * | Train Loss: 0.3047, F1: 0.8650 | Val Loss: 0.4029, F1: 0.7956
+1352.2s 104 Epoch 15/35   | Train Loss: 0.2065, F1: 0.9111 | Val Loss: 0.4868, F1: 0.8070
+1423.1s 105 [Early Stopping] Dừng sớm tại Epoch 18. Selected Checkpoint tại Epoch 10 (tiêu chí 'loss_stabilize').
+1423.2s 106 -> Đã nạp checkpoint được chọn tại Epoch 10 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+1426.8s 107 --> Kết quả [ferguson]: Acc = 71.49% | Macro-F1 = 64.34%
+1426.8s 108 
+1426.8s 109 >>> Fold 4/5 - Test Event: [ottawashooting]
+1456.5s 110 Epoch 01/35 * | Train Loss: 0.6033, F1: 0.5594 | Val Loss: 0.5919, F1: 0.4165
+1485.7s 111 Epoch 02/35 * | Train Loss: 0.4926, F1: 0.7116 | Val Loss: 0.4960, F1: 0.7615
+1515.7s 112 Epoch 03/35 * | Train Loss: 0.4809, F1: 0.7279 | Val Loss: 0.3734, F1: 0.7974
+1575.7s 113 Epoch 05/35 * | Train Loss: 0.4068, F1: 0.7807 | Val Loss: 0.3687, F1: 0.7973
+1634.9s 114 Epoch 07/35 * | Train Loss: 0.3845, F1: 0.7966 | Val Loss: 0.3604, F1: 0.8068
+1695.4s 115 Epoch 09/35 * | Train Loss: 0.3508, F1: 0.8079 | Val Loss: 0.3551, F1: 0.8079
+1725.1s 116 Epoch 10/35   | Train Loss: 0.3376, F1: 0.8217 | Val Loss: 0.4201, F1: 0.7035
+1874.4s 117 Epoch 15/35   | Train Loss: 0.2477, F1: 0.8777 | Val Loss: 0.4296, F1: 0.8243
+1933.6s 118 [Early Stopping] Dừng sớm tại Epoch 17. Selected Checkpoint tại Epoch 9 (tiêu chí 'loss_stabilize').
+1933.7s 119 -> Đã nạp checkpoint được chọn tại Epoch 9 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+1935.1s 120 --> Kết quả [ottawashooting]: Acc = 71.76% | Macro-F1 = 71.44%
+1935.1s 121 
+1935.1s 122 >>> Fold 5/5 - Test Event: [germanwings-crash]
+1967.5s 123 Epoch 01/35 * | Train Loss: 0.6220, F1: 0.5875 | Val Loss: 0.5356, F1: 0.6477
+1999.0s 124 Epoch 02/35 * | Train Loss: 0.4760, F1: 0.7454 | Val Loss: 0.4505, F1: 0.7402
+2093.2s 125 Epoch 05/35 * | Train Loss: 0.3965, F1: 0.7957 | Val Loss: 0.3966, F1: 0.7801
+2155.8s 126 Epoch 07/35 * | Train Loss: 0.3730, F1: 0.8091 | Val Loss: 0.3810, F1: 0.8079
+2187.4s 127 Epoch 08/35 * | Train Loss: 0.3600, F1: 0.8210 | Val Loss: 0.3791, F1: 0.7977
+2250.3s 128 Epoch 10/35   | Train Loss: 0.3244, F1: 0.8508 | Val Loss: 0.4335, F1: 0.7921
+2408.1s 129 Epoch 15/35   | Train Loss: 0.2081, F1: 0.9044 | Val Loss: 0.6868, F1: 0.7913
+2439.1s 130 [Early Stopping] Dừng sớm tại Epoch 16. Selected Checkpoint tại Epoch 8 (tiêu chí 'loss_stabilize').
+2439.2s 131 -> Đã nạp checkpoint được chọn tại Epoch 8 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+2439.7s 132 --> Kết quả [germanwings-crash]: Acc = 66.91% | Macro-F1 = 66.72%
+2439.7s 133 
+2439.7s 134 ---------------------------------------------------------------------------
+2439.7s 135 TỔNG KẾT VARIANT [w/o Derived Ratios]:
+2439.7s 136 Mean LOEO Accuracy: 72.04% ± 5.47%
+2439.7s 137 Mean LOEO Macro-F1: 68.49% ± 4.84%
+2439.7s 138 Pooled Accuracy:    74.35%
+2439.7s 139 Pooled Macro-F1:    70.49%
+2439.7s 140 Thời gian thực thi: 39.23 phút
+2439.7s 141 ---------------------------------------------------------------------------
+2439.7s 142 Đã lưu kết quả chi tiết variant tại: /kaggle/working/repo/results/ablation/without_ratios_results.json
+2439.7s 143 
+2439.7s 144 =========================================================================================================
+2439.7s 145 BẢNG TỔNG HỢP KẾT QUẢ ABLATION STUDIES (BÓC TÁCH ĐẶC TRƯNG & THÀNH PHẦN KIẾN TRÚC)
+2439.7s 146 =========================================================================================================
+2439.7s 147 Variant Name                 | Category | Mean Acc (%)     | Mean F1 (%)      | Δ Acc (%)  | Δ F1 (%)
+2439.7s 148 ---------------------------------------------------------------------------------------------------------
+2439.7s 149 UC-TTT (Full Gated)          | baseline | 72.54 ± 5.80     | 69.65 ± 4.00     | 0.00% (Ref) | 0.00% (Ref)
+2439.7s 150 w/o Profile Features         | feature  | 70.52 ± 6.57     | 67.16 ± 4.60     | -2.02%     | -2.49%
+2439.7s 151 w/o Raw Counts               | feature  | 70.58 ± 6.15     | 67.59 ± 4.91     | -1.96%     | -2.06%
+2439.7s 152 w/o Derived Ratios           | feature  | 72.04 ± 5.47     | 68.49 ± 4.84     | -0.50%     | -1.16%
+2439.7s 153 Profile Only                 | feature  | 71.66 ± 6.24     | 68.64 ± 5.17     | -0.88%     | -1.01%
+2439.7s 154 Counts Only                  | feature  | 69.67 ± 7.52     | 64.88 ± 7.51     | -2.86%     | -4.77%
+2439.7s 155 Ratios Only                  | feature  | 71.72 ± 6.00     | 67.40 ± 3.68     | -0.81%     | -2.25%
+2439.7s 156 Source User Only             | feature  | 70.56 ± 8.43     | 65.10 ± 8.47     | -1.97%     | -4.55%
+2439.7s 157 w/o Temporal GRU             | model    | 69.04 ± 7.98     | 66.23 ± 9.75     | -3.49%     | -3.42%
+2439.7s 158 w/o Tree Transformer         | model    | 68.79 ± 7.96     | 63.46 ± 7.14     | -3.75%     | -6.19%
+2439.7s 159 =========================================================================================================
+2439.7s 160 
+2439.7s 161 
+2439.7s 162 🎉 HOÀN THÀNH TOÀN BỘ CHUỖI THỰC NGHIỆM BÓC TÁCH!
+2439.7s 163 📂 File tổng hợp kết quả đã được cập nhật tại: /kaggle/working/repo/results/ablation/ablation_summary.json
+2439.7s 164 👉 Bạn có thể sinh biểu đồ phân tích bằng lệnh:
+2439.7s 165 python experiments/plot_ablation_results.py --input /kaggle/working/repo/results/ablation/ablation_summary.json
+2439.7s 166 
+2448.6s 167 ================================================================================
+2448.6s 168 HỆ THỐNG THỰC NGHIỆM BÓC TÁCH (ABLATION STUDIES) - UC-TTT
+2448.6s 169 Thời gian khởi chạy: 2026-11-28 09:29:42
+2448.6s 170 Device: cuda | Events Mode: PHEME 5 sự kiện
+2448.6s 171 Dataset: /kaggle/working/repo/data/processed/pheme_processed.pkl
+2448.6s 172 Text Embeddings: data/processed/text_embeddings_bert.pt
+2448.6s 173 ================================================================================
+2450.5s 174 Đã nạp 5447 threads (min_reactions=1) từ 5 sự kiện: charliehebdo, sydneysiege, ferguson, ottawashooting, germanwings-crash
+2450.5s 175 Đang nạp text embeddings từ: /kaggle/working/repo/data/processed/text_embeddings_bert.pt ...
+2458.1s 176 Đã nạp 104582 text embeddings.
+2458.1s 177 
+2458.1s 178 ================================================================================
+2458.1s 179 🚀 BẮT ĐẦU ABLATION VARIANT: [W/O PROFILE FEATURES]
+2458.1s 180 Mô tả: Loại bỏ nhóm Profile & Verification (verified, avatar, bio, age; còn 8 đặc trưng)
+2458.1s 181 Cấu hình: feature_group='no_profile' (dim=8), TreeTransformer=ON, TemporalGRU=ON
+2458.1s 182 Fusion: GATED | Windows: 8 posts (cumulative)
+2458.1s 183 ================================================================================
+2458.1s 184 
+2458.1s 185 >>> Fold 1/5 - Test Event: [charliehebdo]
+2482.4s 186 Epoch 01/35 * | Train Loss: 0.6696, F1: 0.5475 | Val Loss: 0.6251, F1: 0.6097
+2504.4s 187 Epoch 02/35 * | Train Loss: 0.5894, F1: 0.6845 | Val Loss: 0.5769, F1: 0.6099
+2525.9s 188 Epoch 03/35 * | Train Loss: 0.5479, F1: 0.7137 | Val Loss: 0.4767, F1: 0.7428
+2546.7s 189 Epoch 04/35 * | Train Loss: 0.4898, F1: 0.7585 | Val Loss: 0.4446, F1: 0.7785
+2567.3s 190 Epoch 05/35   | Train Loss: 0.4525, F1: 0.7861 | Val Loss: 0.4626, F1: 0.7988
+2588.9s 191 Epoch 06/35 * | Train Loss: 0.4749, F1: 0.7712 | Val Loss: 0.4371, F1: 0.8093
+2674.6s 192 Epoch 10/35   | Train Loss: 0.3769, F1: 0.8253 | Val Loss: 0.5546, F1: 0.7461
+2759.5s 193 [Early Stopping] Dừng sớm tại Epoch 14. Selected Checkpoint tại Epoch 6 (tiêu chí 'loss_stabilize').
+2759.5s 194 -> Đã nạp checkpoint được chọn tại Epoch 6 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+2764.8s 195 --> Kết quả [charliehebdo]: Acc = 83.27% | Macro-F1 = 77.60%
+2764.8s 196 
+2764.8s 197 >>> Fold 2/5 - Test Event: [sydneysiege]
+2792.5s 198 Epoch 01/35 * | Train Loss: 0.5986, F1: 0.5610 | Val Loss: 0.5050, F1: 0.7243
+2819.7s 199 Epoch 02/35 * | Train Loss: 0.4677, F1: 0.7443 | Val Loss: 0.4007, F1: 0.7659
+2873.1s 200 Epoch 04/35 * | Train Loss: 0.3736, F1: 0.8041 | Val Loss: 0.3799, F1: 0.7859
+2899.7s 201 Epoch 05/35   | Train Loss: 0.3670, F1: 0.8091 | Val Loss: 0.4626, F1: 0.7547
+2979.9s 202 Epoch 08/35 * | Train Loss: 0.3069, F1: 0.8389 | Val Loss: 0.3705, F1: 0.7999
+3032.2s 203 Epoch 10/35   | Train Loss: 0.2846, F1: 0.8588 | Val Loss: 0.4084, F1: 0.7893
+3165.1s 204 Epoch 15/35   | Train Loss: 0.2013, F1: 0.9045 | Val Loss: 0.5285, F1: 0.8128
+3191.8s 205 [Early Stopping] Dừng sớm tại Epoch 16. Selected Checkpoint tại Epoch 8 (tiêu chí 'loss_stabilize').
+3191.8s 206 -> Đã nạp checkpoint được chọn tại Epoch 8 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+3194.8s 207 --> Kết quả [sydneysiege]: Acc = 71.27% | Macro-F1 = 69.93%
+3194.8s 208 
+3194.8s 209 >>> Fold 3/5 - Test Event: [ferguson]
+3219.2s 210 Epoch 01/35 * | Train Loss: 0.6365, F1: 0.5723 | Val Loss: 0.5166, F1: 0.6661
+3266.5s 211 Epoch 03/35 * | Train Loss: 0.4204, F1: 0.7930 | Val Loss: 0.4794, F1: 0.7637
+3312.6s 212 Epoch 05/35   | Train Loss: 0.4097, F1: 0.7993 | Val Loss: 0.5129, F1: 0.7781
+3336.5s 213 Epoch 06/35 * | Train Loss: 0.3706, F1: 0.8138 | Val Loss: 0.4042, F1: 0.8048
+3360.6s 214 Epoch 07/35 * | Train Loss: 0.3581, F1: 0.8350 | Val Loss: 0.4027, F1: 0.7869
+3384.4s 215 
+3384.4s 216 [*] [Wu et al. 2025 Checkpoint Selection] Validation loss on dinh 2 epoch lien tiep tai Epoch 8 (Loss: 0.4102, Rel Change: -1.86% < 1.5%). Da khoa checkpoint nay!
+3384.4s 217 Epoch 08/35 * | Train Loss: 0.3490, F1: 0.8266 | Val Loss: 0.4102, F1: 0.7864
+3431.4s 218 Epoch 10/35   | Train Loss: 0.3123, F1: 0.8575 | Val Loss: 0.4160, F1: 0.8046
+3550.2s 219 Epoch 15/35   | Train Loss: 0.2301, F1: 0.8977 | Val Loss: 0.5654, F1: 0.7881
+3550.2s 220 [Early Stopping] Dừng sớm tại Epoch 15. Selected Checkpoint tại Epoch 8 (tiêu chí 'loss_stabilize').
+3550.2s 221 -> Đã nạp checkpoint được chọn tại Epoch 8 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+3553.8s 222 --> Kết quả [ferguson]: Acc = 69.70% | Macro-F1 = 65.18%
+3553.8s 223 
+3553.8s 224 >>> Fold 4/5 - Test Event: [ottawashooting]
+3583.9s 225 Epoch 01/35 * | Train Loss: 0.6186, F1: 0.5011 | Val Loss: 0.5228, F1: 0.6331
+3614.0s 226 Epoch 02/35 * | Train Loss: 0.4890, F1: 0.7087 | Val Loss: 0.4691, F1: 0.7194
+3643.3s 227 Epoch 03/35 * | Train Loss: 0.4260, F1: 0.7575 | Val Loss: 0.4001, F1: 0.7543
+3673.7s 228 Epoch 04/35 * | Train Loss: 0.4326, F1: 0.7603 | Val Loss: 0.3753, F1: 0.8035
+3702.8s 229 Epoch 05/35   | Train Loss: 0.3931, F1: 0.7884 | Val Loss: 0.4116, F1: 0.7290
+3761.5s 230 Epoch 07/35 * | Train Loss: 0.3929, F1: 0.7982 | Val Loss: 0.3718, F1: 0.8014
+3821.3s 231 Epoch 09/35 * | Train Loss: 0.3568, F1: 0.8214 | Val Loss: 0.3676, F1: 0.8154
+3851.5s 232 Epoch 10/35   | Train Loss: 0.3250, F1: 0.8274 | Val Loss: 0.4319, F1: 0.7987
+3880.9s 233 Epoch 11/35 * | Train Loss: 0.3083, F1: 0.8403 | Val Loss: 0.3674, F1: 0.8156
+3998.8s 234 Epoch 15/35   | Train Loss: 0.2306, F1: 0.8836 | Val Loss: 0.3815, F1: 0.8132
+4116.7s 235 [Early Stopping] Dừng sớm tại Epoch 19. Selected Checkpoint tại Epoch 11 (tiêu chí 'loss_stabilize').
+4116.7s 236 -> Đã nạp checkpoint được chọn tại Epoch 11 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+4118.1s 237 --> Kết quả [ottawashooting]: Acc = 70.01% | Macro-F1 = 69.71%
+4118.1s 238 
+4118.1s 239 >>> Fold 5/5 - Test Event: [germanwings-crash]
+4150.7s 240 Epoch 01/35 * | Train Loss: 0.6226, F1: 0.5639 | Val Loss: 0.5987, F1: 0.5623
+4181.9s 241 Epoch 02/35 * | Train Loss: 0.4759, F1: 0.7378 | Val Loss: 0.5148, F1: 0.7390
+4213.4s 242 Epoch 03/35 * | Train Loss: 0.4359, F1: 0.7684 | Val Loss: 0.4042, F1: 0.7858
+4245.2s 243 Epoch 04/35 * | Train Loss: 0.3977, F1: 0.7919 | Val Loss: 0.3988, F1: 0.7880
+4276.3s 244 Epoch 05/35   | Train Loss: 0.3860, F1: 0.8017 | Val Loss: 0.4118, F1: 0.7771
+4372.1s 245 Epoch 08/35 * | Train Loss: 0.3465, F1: 0.8242 | Val Loss: 0.3967, F1: 0.8001
+4403.7s 246 Epoch 09/35 * | Train Loss: 0.3298, F1: 0.8377 | Val Loss: 0.3909, F1: 0.7907
+4435.1s 247 Epoch 10/35   | Train Loss: 0.3169, F1: 0.8477 | Val Loss: 0.4844, F1: 0.8011
+4593.2s 248 Epoch 15/35   | Train Loss: 0.2285, F1: 0.8929 | Val Loss: 0.5292, F1: 0.7941
+4655.7s 249 [Early Stopping] Dừng sớm tại Epoch 17. Selected Checkpoint tại Epoch 9 (tiêu chí 'loss_stabilize').
+4655.7s 250 -> Đã nạp checkpoint được chọn tại Epoch 9 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+4656.2s 251 --> Kết quả [germanwings-crash]: Acc = 66.67% | Macro-F1 = 66.30%
+4656.2s 252 
+4656.2s 253 ---------------------------------------------------------------------------
+4656.2s 254 TỔNG KẾT VARIANT [w/o Profile Features]:
+4656.2s 255 Mean LOEO Accuracy: 72.18% ± 5.74%
+4656.2s 256 Mean LOEO Macro-F1: 69.74% ± 4.35%
+4656.2s 257 Pooled Accuracy:    74.85%
+4656.2s 258 Pooled Macro-F1:    71.96%
+4656.2s 259 Thời gian thực thi: 36.64 phút
+4656.2s 260 ---------------------------------------------------------------------------
+4656.2s 261 Đã lưu kết quả chi tiết variant tại: /kaggle/working/repo/results/ablation/without_profile_results.json
+4656.3s 262 
+4656.3s 263 =========================================================================================================
+4656.3s 264 BẢNG TỔNG HỢP KẾT QUẢ ABLATION STUDIES (BÓC TÁCH ĐẶC TRƯNG & THÀNH PHẦN KIẾN TRÚC)
+4656.3s 265 =========================================================================================================
+4656.3s 266 Variant Name                 | Category | Mean Acc (%)     | Mean F1 (%)      | Δ Acc (%)  | Δ F1 (%)
+4656.3s 267 ---------------------------------------------------------------------------------------------------------
+4656.3s 268 UC-TTT (Full Gated)          | baseline | 72.54 ± 5.80     | 69.65 ± 4.00     | 0.00% (Ref) | 0.00% (Ref)
+4656.3s 269 w/o Profile Features         | feature  | 72.18 ± 5.74     | 69.74 ± 4.35     | -0.35%     | +0.09%
+4656.3s 270 w/o Raw Counts               | feature  | 70.58 ± 6.15     | 67.59 ± 4.91     | -1.96%     | -2.06%
+4656.3s 271 w/o Derived Ratios           | feature  | 72.04 ± 5.47     | 68.49 ± 4.84     | -0.50%     | -1.16%
+4656.3s 272 Profile Only                 | feature  | 71.66 ± 6.24     | 68.64 ± 5.17     | -0.88%     | -1.01%
+4656.3s 273 Counts Only                  | feature  | 69.67 ± 7.52     | 64.88 ± 7.51     | -2.86%     | -4.77%
+4656.3s 274 Ratios Only                  | feature  | 71.72 ± 6.00     | 67.40 ± 3.68     | -0.81%     | -2.25%
+4656.3s 275 Source User Only             | feature  | 70.56 ± 8.43     | 65.10 ± 8.47     | -1.97%     | -4.55%
+4656.3s 276 w/o Temporal GRU             | model    | 69.04 ± 7.98     | 66.23 ± 9.75     | -3.49%     | -3.42%
+4656.3s 277 w/o Tree Transformer         | model    | 68.79 ± 7.96     | 63.46 ± 7.14     | -3.75%     | -6.19%
+4656.3s 278 =========================================================================================================
+4656.3s 279 
+4656.3s 280 
+4656.3s 281 🎉 HOÀN THÀNH TOÀN BỘ CHUỖI THỰC NGHIỆM BÓC TÁCH!
+4656.3s 282 📂 File tổng hợp kết quả đã được cập nhật tại: /kaggle/working/repo/results/ablation/ablation_summary.json
+4656.3s 283 👉 Bạn có thể sinh biểu đồ phân tích bằng lệnh:
+4656.3s 284 python experiments/plot_ablation_results.py --input /kaggle/working/repo/results/ablation/ablation_summary.json
+4656.3s 285 
+4660.6s 286 ================================================================================
+4660.6s 287 HỆ THỐNG THỰC NGHIỆM BÓC TÁCH (ABLATION STUDIES) - UC-TTT
+4660.6s 288 Thời gian khởi chạy: 2026-11-28 10:06:34
+4660.6s 289 Device: cuda | Events Mode: PHEME 5 sự kiện
+4660.6s 290 Dataset: /kaggle/working/repo/data/processed/pheme_processed.pkl
+4660.6s 291 Text Embeddings: data/processed/text_embeddings_bert.pt
+4660.6s 292 ================================================================================
+4662.7s 293 Đã nạp 5447 threads (min_reactions=1) từ 5 sự kiện: charliehebdo, sydneysiege, ferguson, ottawashooting, germanwings-crash
+4662.7s 294 Đang nạp text embeddings từ: /kaggle/working/repo/data/processed/text_embeddings_bert.pt ...
+4670.4s 295 Đã nạp 104582 text embeddings.
+4670.4s 296 
+4670.4s 297 ================================================================================
+4670.4s 298 🚀 BẮT ĐẦU ABLATION VARIANT: [W/O RAW COUNTS]
+4670.4s 299 Mô tả: Loại bỏ nhóm Engagement Counts (followers, friends, statuses, favourites, listed; còn 7 đặc trưng)
+4670.4s 300 Cấu hình: feature_group='no_counts' (dim=7), TreeTransformer=ON, TemporalGRU=ON
+4670.4s 301 Fusion: GATED | Windows: 8 posts (cumulative)
+4670.4s 302 ================================================================================
+4670.4s 303 
+4670.4s 304 >>> Fold 1/5 - Test Event: [charliehebdo]
+4694.0s 305 Epoch 01/35 * | Train Loss: 0.6962, F1: 0.5296 | Val Loss: 0.7087, F1: 0.3707
+4715.7s 306 Epoch 02/35 * | Train Loss: 0.6268, F1: 0.6439 | Val Loss: 0.5851, F1: 0.7013
+4737.9s 307 Epoch 03/35 * | Train Loss: 0.5462, F1: 0.7226 | Val Loss: 0.4737, F1: 0.7690
+4759.5s 308 Epoch 04/35 * | Train Loss: 0.5079, F1: 0.7419 | Val Loss: 0.4463, F1: 0.7975
+4780.3s 309 Epoch 05/35   | Train Loss: 0.4578, F1: 0.7810 | Val Loss: 0.4484, F1: 0.8020
+4887.2s 310 Epoch 10/35 * | Train Loss: 0.3648, F1: 0.8323 | Val Loss: 0.4425, F1: 0.8022
+4992.9s 311 Epoch 15/35   | Train Loss: 0.2729, F1: 0.8804 | Val Loss: 0.5508, F1: 0.8085
+5057.2s 312 [Early Stopping] Dừng sớm tại Epoch 18. Selected Checkpoint tại Epoch 10 (tiêu chí 'loss_stabilize').
+5057.2s 313 -> Đã nạp checkpoint được chọn tại Epoch 10 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+5062.6s 314 --> Kết quả [charliehebdo]: Acc = 79.82% | Macro-F1 = 73.39%
+5062.6s 315 
+5062.6s 316 >>> Fold 2/5 - Test Event: [sydneysiege]
+5089.5s 317 Epoch 01/35 * | Train Loss: 0.6379, F1: 0.5121 | Val Loss: 0.5183, F1: 0.6820
+5143.2s 318 Epoch 03/35 * | Train Loss: 0.4326, F1: 0.7544 | Val Loss: 0.3750, F1: 0.7836
+5197.5s 319 Epoch 05/35   | Train Loss: 0.3866, F1: 0.7981 | Val Loss: 0.5528, F1: 0.7508
+5250.9s 320 Epoch 07/35 * | Train Loss: 0.3603, F1: 0.8067 | Val Loss: 0.3656, F1: 0.8088
+5331.1s 321 Epoch 10/35   | Train Loss: 0.2957, F1: 0.8578 | Val Loss: 0.5349, F1: 0.7749
+5464.9s 322 Epoch 15/35   | Train Loss: 0.2069, F1: 0.9039 | Val Loss: 0.4326, F1: 0.8104
+5464.9s 323 [Early Stopping] Dừng sớm tại Epoch 15. Selected Checkpoint tại Epoch 7 (tiêu chí 'loss_stabilize').
+5464.9s 324 -> Đã nạp checkpoint được chọn tại Epoch 7 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+5468.0s 325 --> Kết quả [sydneysiege]: Acc = 71.10% | Macro-F1 = 68.87%
+5468.0s 326 
+5468.0s 327 >>> Fold 3/5 - Test Event: [ferguson]
+5492.6s 328 Epoch 01/35 * | Train Loss: 0.6305, F1: 0.5787 | Val Loss: 0.4722, F1: 0.7584
+5563.9s 329 Epoch 04/35 * | Train Loss: 0.4077, F1: 0.8016 | Val Loss: 0.4517, F1: 0.7855
+5587.7s 330 Epoch 05/35   | Train Loss: 0.3965, F1: 0.8064 | Val Loss: 0.4597, F1: 0.7769
+5611.6s 331 Epoch 06/35 * | Train Loss: 0.3681, F1: 0.8203 | Val Loss: 0.4325, F1: 0.7840
+5706.1s 332 Epoch 10/35   | Train Loss: 0.2942, F1: 0.8614 | Val Loss: 0.7715, F1: 0.7265
+5800.9s 333 [Early Stopping] Dừng sớm tại Epoch 14. Selected Checkpoint tại Epoch 6 (tiêu chí 'loss_stabilize').
+5800.9s 334 -> Đã nạp checkpoint được chọn tại Epoch 6 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+5804.5s 335 --> Kết quả [ferguson]: Acc = 63.47% | Macro-F1 = 60.45%
+5804.5s 336 
+5804.5s 337 >>> Fold 4/5 - Test Event: [ottawashooting]
+5834.5s 338 Epoch 01/35 * | Train Loss: 0.6248, F1: 0.4795 | Val Loss: 0.5274, F1: 0.5768
+5864.4s 339 Epoch 02/35 * | Train Loss: 0.4888, F1: 0.7063 | Val Loss: 0.4244, F1: 0.7046
+5894.5s 340 Epoch 03/35 * | Train Loss: 0.4728, F1: 0.7331 | Val Loss: 0.3847, F1: 0.7898
+5954.2s 341 Epoch 05/35   | Train Loss: 0.4151, F1: 0.7764 | Val Loss: 0.7260, F1: 0.5870
+5984.4s 342 Epoch 06/35 * | Train Loss: 0.4126, F1: 0.7763 | Val Loss: 0.3697, F1: 0.8038
+6103.4s 343 Epoch 10/35   | Train Loss: 0.3288, F1: 0.8317 | Val Loss: 0.3724, F1: 0.7822
+6221.6s 344 [Early Stopping] Dừng sớm tại Epoch 14. Selected Checkpoint tại Epoch 6 (tiêu chí 'loss_stabilize').
+6221.6s 345 -> Đã nạp checkpoint được chọn tại Epoch 6 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+6223.1s 346 --> Kết quả [ottawashooting]: Acc = 69.89% | Macro-F1 = 69.28%
+6223.1s 347 
+6223.1s 348 >>> Fold 5/5 - Test Event: [germanwings-crash]
+6255.1s 349 Epoch 01/35 * | Train Loss: 0.6165, F1: 0.5734 | Val Loss: 0.5247, F1: 0.6699
+6286.7s 350 Epoch 02/35 * | Train Loss: 0.4907, F1: 0.7348 | Val Loss: 0.4508, F1: 0.7724
+6319.1s 351 Epoch 03/35 * | Train Loss: 0.4513, F1: 0.7581 | Val Loss: 0.4189, F1: 0.7781
+6382.6s 352 Epoch 05/35   | Train Loss: 0.4116, F1: 0.7920 | Val Loss: 0.4216, F1: 0.7631
+6415.1s 353 Epoch 06/35 * | Train Loss: 0.3824, F1: 0.7995 | Val Loss: 0.4109, F1: 0.7798
+6510.8s 354 Epoch 09/35 * | Train Loss: 0.3439, F1: 0.8283 | Val Loss: 0.3889, F1: 0.7999
+6542.2s 355 Epoch 10/35   | Train Loss: 0.3204, F1: 0.8507 | Val Loss: 0.4980, F1: 0.8090
+6701.8s 356 Epoch 15/35   | Train Loss: 0.2087, F1: 0.9078 | Val Loss: 0.5511, F1: 0.8090
+6765.2s 357 [Early Stopping] Dừng sớm tại Epoch 17. Selected Checkpoint tại Epoch 9 (tiêu chí 'loss_stabilize').
+6765.3s 358 -> Đã nạp checkpoint được chọn tại Epoch 9 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+6765.8s 359 --> Kết quả [germanwings-crash]: Acc = 59.01% | Macro-F1 = 53.72%
+6765.8s 360 
+6765.8s 361 ---------------------------------------------------------------------------
+6765.8s 362 TỔNG KẾT VARIANT [w/o Raw Counts]:
+6765.8s 363 Mean LOEO Accuracy: 68.66% ± 7.10%
+6765.8s 364 Mean LOEO Macro-F1: 65.14% ± 7.09%
+6765.8s 365 Pooled Accuracy:    71.80%
+6765.8s 366 Pooled Macro-F1:    68.19%
+6765.8s 367 Thời gian thực thi: 34.92 phút
+6765.8s 368 ---------------------------------------------------------------------------
+6765.8s 369 Đã lưu kết quả chi tiết variant tại: /kaggle/working/repo/results/ablation/without_counts_results.json
+6765.8s 370 
+6765.8s 371 =========================================================================================================
+6765.8s 372 BẢNG TỔNG HỢP KẾT QUẢ ABLATION STUDIES (BÓC TÁCH ĐẶC TRƯNG & THÀNH PHẦN KIẾN TRÚC)
+6765.8s 373 =========================================================================================================
+6765.8s 374 Variant Name                 | Category | Mean Acc (%)     | Mean F1 (%)      | Δ Acc (%)  | Δ F1 (%)
+6765.8s 375 ---------------------------------------------------------------------------------------------------------
+6765.8s 376 UC-TTT (Full Gated)          | baseline | 72.54 ± 5.80     | 69.65 ± 4.00     | 0.00% (Ref) | 0.00% (Ref)
+6765.8s 377 w/o Profile Features         | feature  | 72.18 ± 5.74     | 69.74 ± 4.35     | -0.35%     | +0.09%
+6765.8s 378 w/o Raw Counts               | feature  | 68.66 ± 7.10     | 65.14 ± 7.09     | -3.88%     | -4.51%
+6765.8s 379 w/o Derived Ratios           | feature  | 72.04 ± 5.47     | 68.49 ± 4.84     | -0.50%     | -1.16%
+6765.8s 380 Profile Only                 | feature  | 71.66 ± 6.24     | 68.64 ± 5.17     | -0.88%     | -1.01%
+6765.8s 381 Counts Only                  | feature  | 69.67 ± 7.52     | 64.88 ± 7.51     | -2.86%     | -4.77%
+6765.8s 382 Ratios Only                  | feature  | 71.72 ± 6.00     | 67.40 ± 3.68     | -0.81%     | -2.25%
+6765.8s 383 Source User Only             | feature  | 70.56 ± 8.43     | 65.10 ± 8.47     | -1.97%     | -4.55%
+6765.8s 384 w/o Temporal GRU             | model    | 69.04 ± 7.98     | 66.23 ± 9.75     | -3.49%     | -3.42%
+6765.8s 385 w/o Tree Transformer         | model    | 68.79 ± 7.96     | 63.46 ± 7.14     | -3.75%     | -6.19%
+6765.8s 386 =========================================================================================================
+6765.8s 387 
+6765.8s 388 
+6765.8s 389 🎉 HOÀN THÀNH TOÀN BỘ CHUỖI THỰC NGHIỆM BÓC TÁCH!
+6765.8s 390 📂 File tổng hợp kết quả đã được cập nhật tại: /kaggle/working/repo/results/ablation/ablation_summary.json
+6765.8s 391 👉 Bạn có thể sinh biểu đồ phân tích bằng lệnh:
+6765.8s 392 python experiments/plot_ablation_results.py --input /kaggle/working/repo/results/ablation/ablation_summary.json
+6765.8s 393 
+6770.2s 394 ================================================================================
+6770.2s 395 HỆ THỐNG THỰC NGHIỆM BÓC TÁCH (ABLATION STUDIES) - UC-TTT
+6770.2s 396 Thời gian khởi chạy: 2026-11-28 10:41:43
+6770.2s 397 Device: cuda | Events Mode: PHEME 5 sự kiện
+6770.2s 398 Dataset: /kaggle/working/repo/data/processed/pheme_processed.pkl
+6770.2s 399 Text Embeddings: data/processed/text_embeddings_bert.pt
+6770.2s 400 ================================================================================
+6772.2s 401 Đã nạp 5447 threads (min_reactions=1) từ 5 sự kiện: charliehebdo, sydneysiege, ferguson, ottawashooting, germanwings-crash
+6772.2s 402 Đang nạp text embeddings từ: /kaggle/working/repo/data/processed/text_embeddings_bert.pt ...
+6780.1s 403 Đã nạp 104582 text embeddings.
+6780.1s 404 
+6780.1s 405 ================================================================================
+6780.1s 406 🚀 BẮT ĐẦU ABLATION VARIANT: [PROFILE ONLY]
+6780.1s 407 Mô tả: Chỉ sử dụng duy nhất nhóm Profile & Verification (4 đặc trưng)
+6780.1s 408 Cấu hình: feature_group='profile_only' (dim=4), TreeTransformer=ON, TemporalGRU=ON
+6780.1s 409 Fusion: GATED | Windows: 8 posts (cumulative)
+6780.1s 410 ================================================================================
+6780.1s 411 
+6780.1s 412 >>> Fold 1/5 - Test Event: [charliehebdo]
+6804.9s 413 Epoch 01/35 * | Train Loss: 0.6926, F1: 0.4960 | Val Loss: 0.6503, F1: 0.6091
+6826.4s 414 Epoch 02/35 * | Train Loss: 0.6138, F1: 0.6380 | Val Loss: 0.6229, F1: 0.6799
+6847.8s 415 Epoch 03/35 * | Train Loss: 0.5460, F1: 0.7204 | Val Loss: 0.4579, F1: 0.7767
+6890.5s 416 Epoch 05/35   | Train Loss: 0.4828, F1: 0.7644 | Val Loss: 0.5622, F1: 0.7245
+6976.3s 417 Epoch 09/35 * | Train Loss: 0.3940, F1: 0.8226 | Val Loss: 0.4268, F1: 0.8128
+6997.5s 418 Epoch 10/35 * | Train Loss: 0.3455, F1: 0.8401 | Val Loss: 0.4260, F1: 0.8037
+7103.9s 419 Epoch 15/35   | Train Loss: 0.2418, F1: 0.8942 | Val Loss: 0.5267, F1: 0.8102
+7167.8s 420 [Early Stopping] Dừng sớm tại Epoch 18. Selected Checkpoint tại Epoch 10 (tiêu chí 'loss_stabilize').
+7167.9s 421 -> Đã nạp checkpoint được chọn tại Epoch 10 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+7173.2s 422 --> Kết quả [charliehebdo]: Acc = 79.72% | Macro-F1 = 73.89%
+7173.2s 423 
+7173.2s 424 >>> Fold 2/5 - Test Event: [sydneysiege]
+7199.5s 425 Epoch 01/35 * | Train Loss: 0.6636, F1: 0.4878 | Val Loss: 0.6025, F1: 0.4053
+7226.5s 426 Epoch 02/35 * | Train Loss: 0.5093, F1: 0.6891 | Val Loss: 0.4608, F1: 0.7163
+7251.8s 427 Epoch 03/35 * | Train Loss: 0.4255, F1: 0.7751 | Val Loss: 0.4155, F1: 0.7860
+7305.8s 428 Epoch 05/35 * | Train Loss: 0.3872, F1: 0.7921 | Val Loss: 0.3865, F1: 0.7937
+7359.5s 429 Epoch 07/35 * | Train Loss: 0.3836, F1: 0.8009 | Val Loss: 0.3785, F1: 0.8023
+7386.1s 430 Epoch 08/35 * | Train Loss: 0.3217, F1: 0.8382 | Val Loss: 0.3746, F1: 0.8001
+7440.0s 431 Epoch 10/35   | Train Loss: 0.3105, F1: 0.8502 | Val Loss: 0.3753, F1: 0.7958
+7466.3s 432 Epoch 11/35 * | Train Loss: 0.2793, F1: 0.8611 | Val Loss: 0.3657, F1: 0.7989
+7574.0s 433 Epoch 15/35   | Train Loss: 0.2006, F1: 0.9046 | Val Loss: 0.4854, F1: 0.8114
+7680.7s 434 [Early Stopping] Dừng sớm tại Epoch 19. Selected Checkpoint tại Epoch 11 (tiêu chí 'loss_stabilize').
+7680.7s 435 -> Đã nạp checkpoint được chọn tại Epoch 11 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+7683.8s 436 --> Kết quả [sydneysiege]: Acc = 69.48% | Macro-F1 = 66.98%
+7683.8s 437 
+7683.8s 438 >>> Fold 3/5 - Test Event: [ferguson]
+7708.2s 439 Epoch 01/35 * | Train Loss: 0.6284, F1: 0.5745 | Val Loss: 0.4862, F1: 0.7395
+7802.6s 440 Epoch 05/35 * | Train Loss: 0.4087, F1: 0.8013 | Val Loss: 0.4174, F1: 0.7899
+7919.5s 441 Epoch 10/35   | Train Loss: 0.3026, F1: 0.8629 | Val Loss: 0.4360, F1: 0.7976
+7990.4s 442 Epoch 13/35 * | Train Loss: 0.2395, F1: 0.8946 | Val Loss: 0.4075, F1: 0.8050
+8038.0s 443 Epoch 15/35   | Train Loss: 0.2272, F1: 0.9007 | Val Loss: 0.4683, F1: 0.8020
+8156.2s 444 Epoch 20/35   | Train Loss: 0.1261, F1: 0.9476 | Val Loss: 0.6739, F1: 0.7931
+8179.6s 445 [Early Stopping] Dừng sớm tại Epoch 21. Selected Checkpoint tại Epoch 13 (tiêu chí 'loss_stabilize').
+8179.7s 446 -> Đã nạp checkpoint được chọn tại Epoch 13 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+8183.2s 447 --> Kết quả [ferguson]: Acc = 68.32% | Macro-F1 = 64.48%
+8183.2s 448 
+8183.2s 449 >>> Fold 4/5 - Test Event: [ottawashooting]
+8213.4s 450 Epoch 01/35 * | Train Loss: 0.6417, F1: 0.4744 | Val Loss: 0.5640, F1: 0.4097
+8243.4s 451 Epoch 02/35 * | Train Loss: 0.5184, F1: 0.6733 | Val Loss: 0.5485, F1: 0.7074
+8273.5s 452 Epoch 03/35 * | Train Loss: 0.4419, F1: 0.7396 | Val Loss: 0.3898, F1: 0.7842
+8334.2s 453 Epoch 05/35   | Train Loss: 0.4201, F1: 0.7689 | Val Loss: 0.4199, F1: 0.7632
+8481.1s 454 Epoch 10/35 * | Train Loss: 0.3670, F1: 0.8037 | Val Loss: 0.3821, F1: 0.7749
+8511.2s 455 Epoch 11/35 * | Train Loss: 0.3323, F1: 0.8265 | Val Loss: 0.3570, F1: 0.8010
+8629.8s 456 Epoch 15/35   | Train Loss: 0.2524, F1: 0.8757 | Val Loss: 0.4492, F1: 0.7735
+8750.4s 457 [Early Stopping] Dừng sớm tại Epoch 19. Selected Checkpoint tại Epoch 11 (tiêu chí 'loss_stabilize').
+8750.5s 458 -> Đã nạp checkpoint được chọn tại Epoch 11 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+8751.9s 459 --> Kết quả [ottawashooting]: Acc = 69.78% | Macro-F1 = 69.00%
+8751.9s 460 
+8751.9s 461 >>> Fold 5/5 - Test Event: [germanwings-crash]
+8784.2s 462 Epoch 01/35 * | Train Loss: 0.6601, F1: 0.4967 | Val Loss: 0.5727, F1: 0.4057
+8816.4s 463 Epoch 02/35 * | Train Loss: 0.4895, F1: 0.7308 | Val Loss: 0.4355, F1: 0.7724
+8909.6s 464 Epoch 05/35 * | Train Loss: 0.3935, F1: 0.8036 | Val Loss: 0.3841, F1: 0.8004
+9005.4s 465 Epoch 08/35 * | Train Loss: 0.3623, F1: 0.8099 | Val Loss: 0.3790, F1: 0.8034
+9067.4s 466 Epoch 10/35   | Train Loss: 0.2997, F1: 0.8570 | Val Loss: 0.4217, F1: 0.8002
+9222.9s 467 Epoch 15/35   | Train Loss: 0.2382, F1: 0.8858 | Val Loss: 0.5367, F1: 0.8000
+9254.3s 468 [Early Stopping] Dừng sớm tại Epoch 16. Selected Checkpoint tại Epoch 8 (tiêu chí 'loss_stabilize').
+9254.4s 469 -> Đã nạp checkpoint được chọn tại Epoch 8 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+9254.9s 470 --> Kết quả [germanwings-crash]: Acc = 65.43% | Macro-F1 = 64.40%
+9254.9s 471 
+9254.9s 472 ---------------------------------------------------------------------------
+9254.9s 473 TỔNG KẾT VARIANT [Profile Only]:
+9254.9s 474 Mean LOEO Accuracy: 70.55% ± 4.84%
+9254.9s 475 Mean LOEO Macro-F1: 67.75% ± 3.52%
+9254.9s 476 Pooled Accuracy:    72.77%
+9254.9s 477 Pooled Macro-F1:    69.41%
+9254.9s 478 Thời gian thực thi: 41.25 phút
+9254.9s 479 ---------------------------------------------------------------------------
+9254.9s 480 Đã lưu kết quả chi tiết variant tại: /kaggle/working/repo/results/ablation/profile_only_results.json
+9254.9s 481 
+9254.9s 482 =========================================================================================================
+9254.9s 483 BẢNG TỔNG HỢP KẾT QUẢ ABLATION STUDIES (BÓC TÁCH ĐẶC TRƯNG & THÀNH PHẦN KIẾN TRÚC)
+9254.9s 484 =========================================================================================================
+9254.9s 485 Variant Name                 | Category | Mean Acc (%)     | Mean F1 (%)      | Δ Acc (%)  | Δ F1 (%)
+9254.9s 486 ---------------------------------------------------------------------------------------------------------
+9254.9s 487 UC-TTT (Full Gated)          | baseline | 72.54 ± 5.80     | 69.65 ± 4.00     | 0.00% (Ref) | 0.00% (Ref)
+9254.9s 488 w/o Profile Features         | feature  | 72.18 ± 5.74     | 69.74 ± 4.35     | -0.35%     | +0.09%
+9254.9s 489 w/o Raw Counts               | feature  | 68.66 ± 7.10     | 65.14 ± 7.09     | -3.88%     | -4.51%
+9254.9s 490 w/o Derived Ratios           | feature  | 72.04 ± 5.47     | 68.49 ± 4.84     | -0.50%     | -1.16%
+9254.9s 491 Profile Only                 | feature  | 70.55 ± 4.84     | 67.75 ± 3.52     | -1.99%     | -1.90%
+9254.9s 492 Counts Only                  | feature  | 69.67 ± 7.52     | 64.88 ± 7.51     | -2.86%     | -4.77%
+9254.9s 493 Ratios Only                  | feature  | 71.72 ± 6.00     | 67.40 ± 3.68     | -0.81%     | -2.25%
+9254.9s 494 Source User Only             | feature  | 70.56 ± 8.43     | 65.10 ± 8.47     | -1.97%     | -4.55%
+9254.9s 495 w/o Temporal GRU             | model    | 69.04 ± 7.98     | 66.23 ± 9.75     | -3.49%     | -3.42%
+9254.9s 496 w/o Tree Transformer         | model    | 68.79 ± 7.96     | 63.46 ± 7.14     | -3.75%     | -6.19%
+9254.9s 497 =========================================================================================================
+9254.9s 498 
+9254.9s 499 
+9254.9s 500 🎉 HOÀN THÀNH TOÀN BỘ CHUỖI THỰC NGHIỆM BÓC TÁCH!
+9254.9s 501 📂 File tổng hợp kết quả đã được cập nhật tại: /kaggle/working/repo/results/ablation/ablation_summary.json
+9254.9s 502 👉 Bạn có thể sinh biểu đồ phân tích bằng lệnh:
+9254.9s 503 python experiments/plot_ablation_results.py --input /kaggle/working/repo/results/ablation/ablation_summary.json
+9254.9s 504 
+9259.2s 505 ================================================================================
+9259.2s 506 HỆ THỐNG THỰC NGHIỆM BÓC TÁCH (ABLATION STUDIES) - UC-TTT
+9259.2s 507 Thời gian khởi chạy: 2026-11-28 11:23:12
+9259.2s 508 Device: cuda | Events Mode: PHEME 5 sự kiện
+9259.2s 509 Dataset: /kaggle/working/repo/data/processed/pheme_processed.pkl
+9259.2s 510 Text Embeddings: data/processed/text_embeddings_bert.pt
+9259.2s 511 ================================================================================
+9261.2s 512 Đã nạp 5447 threads (min_reactions=1) từ 5 sự kiện: charliehebdo, sydneysiege, ferguson, ottawashooting, germanwings-crash
+9261.2s 513 Đang nạp text embeddings từ: /kaggle/working/repo/data/processed/text_embeddings_bert.pt ...
+9268.7s 514 Đã nạp 104582 text embeddings.
+9268.7s 515 
+9268.7s 516 ================================================================================
+9268.7s 517 🚀 BẮT ĐẦU ABLATION VARIANT: [RATIOS ONLY]
+9268.7s 518 Mô tả: Chỉ sử dụng duy nhất nhóm Derived Ratios (3 đặc trưng)
+9268.7s 519 Cấu hình: feature_group='ratios_only' (dim=3), TreeTransformer=ON, TemporalGRU=ON
+9268.7s 520 Fusion: GATED | Windows: 8 posts (cumulative)
+9268.7s 521 ================================================================================
+9268.7s 522 
+9268.7s 523 >>> Fold 1/5 - Test Event: [charliehebdo]
+9292.8s 524 Epoch 01/35 * | Train Loss: 0.7129, F1: 0.5133 | Val Loss: 0.6806, F1: 0.3707
+9315.0s 525 Epoch 02/35 * | Train Loss: 0.6400, F1: 0.6187 | Val Loss: 0.6651, F1: 0.6031
+9336.9s 526 Epoch 03/35 * | Train Loss: 0.5266, F1: 0.7255 | Val Loss: 0.4606, F1: 0.7835
+9378.9s 527 Epoch 05/35 * | Train Loss: 0.4576, F1: 0.7838 | Val Loss: 0.4309, F1: 0.8021
+9485.8s 528 Epoch 10/35   | Train Loss: 0.3406, F1: 0.8510 | Val Loss: 0.4399, F1: 0.8060
+9548.7s 529 [Early Stopping] Dừng sớm tại Epoch 13. Selected Checkpoint tại Epoch 5 (tiêu chí 'loss_stabilize').
+9548.8s 530 -> Đã nạp checkpoint được chọn tại Epoch 5 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+9554.0s 531 --> Kết quả [charliehebdo]: Acc = 82.97% | Macro-F1 = 76.24%
+9554.0s 532 
+9554.0s 533 >>> Fold 2/5 - Test Event: [sydneysiege]
+9581.5s 534 Epoch 01/35 * | Train Loss: 0.6557, F1: 0.4719 | Val Loss: 0.6057, F1: 0.4053
+9607.3s 535 Epoch 02/35 * | Train Loss: 0.5443, F1: 0.6600 | Val Loss: 0.4294, F1: 0.7760
+9635.3s 536 Epoch 03/35 * | Train Loss: 0.4262, F1: 0.7781 | Val Loss: 0.3800, F1: 0.7795
+9688.2s 537 Epoch 05/35   | Train Loss: 0.3882, F1: 0.8004 | Val Loss: 0.3813, F1: 0.7982
+9820.9s 538 Epoch 10/35   | Train Loss: 0.2944, F1: 0.8611 | Val Loss: 0.3809, F1: 0.8021
+9847.2s 539 [Early Stopping] Dừng sớm tại Epoch 11. Selected Checkpoint tại Epoch 3 (tiêu chí 'loss_stabilize').
+9847.2s 540 -> Đã nạp checkpoint được chọn tại Epoch 3 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+9850.2s 541 --> Kết quả [sydneysiege]: Acc = 67.01% | Macro-F1 = 61.13%
+9850.3s 542 
+9850.3s 543 >>> Fold 3/5 - Test Event: [ferguson]
+9874.5s 544 Epoch 01/35 * | Train Loss: 0.6525, F1: 0.5320 | Val Loss: 0.5575, F1: 0.7295
+9898.7s 545 Epoch 02/35 * | Train Loss: 0.4886, F1: 0.7363 | Val Loss: 0.5254, F1: 0.7295
+9922.8s 546 Epoch 03/35 * | Train Loss: 0.4306, F1: 0.7902 | Val Loss: 0.5016, F1: 0.7644
+9947.1s 547 Epoch 04/35 * | Train Loss: 0.4108, F1: 0.8003 | Val Loss: 0.4252, F1: 0.7747
+9970.7s 548 Epoch 05/35   | Train Loss: 0.4250, F1: 0.7947 | Val Loss: 0.5173, F1: 0.7259
+10041.0s 549 Epoch 08/35 * | Train Loss: 0.3189, F1: 0.8541 | Val Loss: 0.4161, F1: 0.8024
+10088.9s 550 Epoch 10/35   | Train Loss: 0.3029, F1: 0.8590 | Val Loss: 0.4729, F1: 0.7822
+10207.1s 551 Epoch 15/35   | Train Loss: 0.1993, F1: 0.9193 | Val Loss: 0.5373, F1: 0.8058
+10230.7s 552 [Early Stopping] Dừng sớm tại Epoch 16. Selected Checkpoint tại Epoch 8 (tiêu chí 'loss_stabilize').
+10230.7s 553 -> Đã nạp checkpoint được chọn tại Epoch 8 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+10234.3s 554 --> Kết quả [ferguson]: Acc = 66.83% | Macro-F1 = 63.10%
+10234.3s 555 
+10234.3s 556 >>> Fold 4/5 - Test Event: [ottawashooting]
+10264.3s 557 Epoch 01/35 * | Train Loss: 0.6093, F1: 0.5272 | Val Loss: 0.4522, F1: 0.7606
+10294.6s 558 Epoch 02/35 * | Train Loss: 0.4803, F1: 0.7061 | Val Loss: 0.4064, F1: 0.7790
+10324.1s 559 Epoch 03/35 * | Train Loss: 0.4504, F1: 0.7403 | Val Loss: 0.3930, F1: 0.7826
+10384.2s 560 Epoch 05/35 * | Train Loss: 0.4055, F1: 0.7710 | Val Loss: 0.3774, F1: 0.7825
+10531.2s 561 Epoch 10/35   | Train Loss: 0.3464, F1: 0.8250 | Val Loss: 0.3791, F1: 0.8036
+10561.1s 562 
+10561.1s 563 [*] [Wu et al. 2025 Checkpoint Selection] Validation loss on dinh 2 epoch lien tiep tai Epoch 11 (Loss: 0.3881, Rel Change: -2.36% < 1.5%). Da khoa checkpoint nay!
+10561.1s 564 Epoch 11/35 * | Train Loss: 0.3124, F1: 0.8404 | Val Loss: 0.3881, F1: 0.7953
+10621.0s 565 [Early Stopping] Dừng sớm tại Epoch 13. Selected Checkpoint tại Epoch 11 (tiêu chí 'loss_stabilize').
+10621.0s 566 -> Đã nạp checkpoint được chọn tại Epoch 11 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+10622.4s 567 --> Kết quả [ottawashooting]: Acc = 66.63% | Macro-F1 = 65.38%
+10622.4s 568 
+10622.4s 569 >>> Fold 5/5 - Test Event: [germanwings-crash]
+10654.9s 570 Epoch 01/35 * | Train Loss: 0.6487, F1: 0.5162 | Val Loss: 0.6309, F1: 0.5818
+10718.2s 571 Epoch 03/35 * | Train Loss: 0.4559, F1: 0.7618 | Val Loss: 0.4769, F1: 0.7413
+10749.8s 572 Epoch 04/35 * | Train Loss: 0.4054, F1: 0.7830 | Val Loss: 0.4016, F1: 0.7966
+10780.6s 573 Epoch 05/35   | Train Loss: 0.4227, F1: 0.7836 | Val Loss: 0.5992, F1: 0.6424
+10812.5s 574 Epoch 06/35 * | Train Loss: 0.3890, F1: 0.8046 | Val Loss: 0.3938, F1: 0.8023
+10843.4s 575 Epoch 07/35 * | Train Loss: 0.3729, F1: 0.8123 | Val Loss: 0.3913, F1: 0.7976
+10937.6s 576 Epoch 10/35   | Train Loss: 0.3112, F1: 0.8509 | Val Loss: 0.4117, F1: 0.7846
+11095.3s 577 Epoch 15/35   | Train Loss: 0.2294, F1: 0.8964 | Val Loss: 0.4690, F1: 0.8021
+11095.3s 578 [Early Stopping] Dừng sớm tại Epoch 15. Selected Checkpoint tại Epoch 7 (tiêu chí 'loss_stabilize').
+11095.4s 579 -> Đã nạp checkpoint được chọn tại Epoch 7 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+11095.9s 580 --> Kết quả [germanwings-crash]: Acc = 69.38% | Macro-F1 = 68.89%
+11095.9s 581 
+11095.9s 582 ---------------------------------------------------------------------------
+11095.9s 583 TỔNG KẾT VARIANT [Ratios Only]:
+11095.9s 584 Mean LOEO Accuracy: 70.56% ± 6.28%
+11095.9s 585 Mean LOEO Macro-F1: 66.95% ± 5.31%
+11095.9s 586 Pooled Accuracy:    72.96%
+11095.9s 587 Pooled Macro-F1:    68.46%
+11095.9s 588 Thời gian thực thi: 30.45 phút
+11095.9s 589 ---------------------------------------------------------------------------
+11095.9s 590 Đã lưu kết quả chi tiết variant tại: /kaggle/working/repo/results/ablation/ratios_only_results.json
+11096.0s 591 
+11096.0s 592 =========================================================================================================
+11096.0s 593 BẢNG TỔNG HỢP KẾT QUẢ ABLATION STUDIES (BÓC TÁCH ĐẶC TRƯNG & THÀNH PHẦN KIẾN TRÚC)
+11096.0s 594 =========================================================================================================
+11096.0s 595 Variant Name                 | Category | Mean Acc (%)     | Mean F1 (%)      | Δ Acc (%)  | Δ F1 (%)
+11096.0s 596 ---------------------------------------------------------------------------------------------------------
+11096.0s 597 UC-TTT (Full Gated)          | baseline | 72.54 ± 5.80     | 69.65 ± 4.00     | 0.00% (Ref) | 0.00% (Ref)
+11096.0s 598 w/o Profile Features         | feature  | 72.18 ± 5.74     | 69.74 ± 4.35     | -0.35%     | +0.09%
+11096.0s 599 w/o Raw Counts               | feature  | 68.66 ± 7.10     | 65.14 ± 7.09     | -3.88%     | -4.51%
+11096.0s 600 w/o Derived Ratios           | feature  | 72.04 ± 5.47     | 68.49 ± 4.84     | -0.50%     | -1.16%
+11096.0s 601 Profile Only                 | feature  | 70.55 ± 4.84     | 67.75 ± 3.52     | -1.99%     | -1.90%
+11096.0s 602 Counts Only                  | feature  | 69.67 ± 7.52     | 64.88 ± 7.51     | -2.86%     | -4.77%
+11096.0s 603 Ratios Only                  | feature  | 70.56 ± 6.28     | 66.95 ± 5.31     | -1.97%     | -2.70%
+11096.0s 604 Source User Only             | feature  | 70.56 ± 8.43     | 65.10 ± 8.47     | -1.97%     | -4.55%
+11096.0s 605 w/o Temporal GRU             | model    | 69.04 ± 7.98     | 66.23 ± 9.75     | -3.49%     | -3.42%
+11096.0s 606 w/o Tree Transformer         | model    | 68.79 ± 7.96     | 63.46 ± 7.14     | -3.75%     | -6.19%
+11096.0s 607 =========================================================================================================
+11096.0s 608 
+11096.0s 609 
+11096.0s 610 🎉 HOÀN THÀNH TOÀN BỘ CHUỖI THỰC NGHIỆM BÓC TÁCH!
+11096.0s 611 📂 File tổng hợp kết quả đã được cập nhật tại: /kaggle/working/repo/results/ablation/ablation_summary.json
+11096.0s 612 👉 Bạn có thể sinh biểu đồ phân tích bằng lệnh:
+11096.0s 613 python experiments/plot_ablation_results.py --input /kaggle/working/repo/results/ablation/ablation_summary.json
+11096.0s 614 
+11100.3s 615 ================================================================================
+11100.3s 616 HỆ THỐNG THỰC NGHIỆM BÓC TÁCH (ABLATION STUDIES) - UC-TTT
+11100.3s 617 Thời gian khởi chạy: 2026-11-28 11:53:53
+11100.3s 618 Device: cuda | Events Mode: PHEME 5 sự kiện
+11100.3s 619 Dataset: /kaggle/working/repo/data/processed/pheme_processed.pkl
+11100.3s 620 Text Embeddings: data/processed/text_embeddings_bert.pt
+11100.3s 621 ================================================================================
+11102.3s 622 Đã nạp 5447 threads (min_reactions=1) từ 5 sự kiện: charliehebdo, sydneysiege, ferguson, ottawashooting, germanwings-crash
+11102.3s 623 Đang nạp text embeddings từ: /kaggle/working/repo/data/processed/text_embeddings_bert.pt ...
+11109.8s 624 Đã nạp 104582 text embeddings.
+11109.8s 625 
+11109.8s 626 ================================================================================
+11109.8s 627 🚀 BẮT ĐẦU ABLATION VARIANT: [SOURCE USER ONLY]
+11109.8s 628 Mô tả: Chỉ dùng thông tin user của tweet gốc (root node), đặt toàn bộ user phản hồi về 0
+11109.8s 629 Cấu hình: feature_group='source_only' (dim=12), TreeTransformer=ON, TemporalGRU=ON
+11109.8s 630 Fusion: GATED | Windows: 8 posts (cumulative)
+11109.8s 631 ================================================================================
+11109.8s 632 
+11109.8s 633 >>> Fold 1/5 - Test Event: [charliehebdo]
+11133.8s 634 Epoch 01/35 * | Train Loss: 0.6750, F1: 0.5400 | Val Loss: 0.7828, F1: 0.3875
+11155.9s 635 Epoch 02/35 * | Train Loss: 0.6059, F1: 0.6636 | Val Loss: 0.4891, F1: 0.7568
+11177.7s 636 Epoch 03/35 * | Train Loss: 0.5210, F1: 0.7344 | Val Loss: 0.4638, F1: 0.7711
+11220.1s 637 Epoch 05/35   | Train Loss: 0.4505, F1: 0.7926 | Val Loss: 0.4640, F1: 0.8017
+11241.4s 638 Epoch 06/35 * | Train Loss: 0.4682, F1: 0.7896 | Val Loss: 0.4401, F1: 0.7937
+11327.3s 639 Epoch 10/35 * | Train Loss: 0.3873, F1: 0.8124 | Val Loss: 0.4213, F1: 0.8020
+11432.2s 640 Epoch 15/35   | Train Loss: 0.2878, F1: 0.8787 | Val Loss: 0.4794, F1: 0.8154
+11495.6s 641 [Early Stopping] Dừng sớm tại Epoch 18. Selected Checkpoint tại Epoch 10 (tiêu chí 'loss_stabilize').
+11495.7s 642 -> Đã nạp checkpoint được chọn tại Epoch 10 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+11500.9s 643 --> Kết quả [charliehebdo]: Acc = 83.42% | Macro-F1 = 76.75%
+11500.9s 644 
+11500.9s 645 >>> Fold 2/5 - Test Event: [sydneysiege]
+11528.1s 646 Epoch 01/35 * | Train Loss: 0.6322, F1: 0.5245 | Val Loss: 0.5457, F1: 0.6995
+11555.0s 647 Epoch 02/35 * | Train Loss: 0.4790, F1: 0.7233 | Val Loss: 0.5181, F1: 0.7315
+11607.2s 648 Epoch 04/35 * | Train Loss: 0.4198, F1: 0.7770 | Val Loss: 0.3936, F1: 0.7983
+11634.5s 649 Epoch 05/35   | Train Loss: 0.4206, F1: 0.7785 | Val Loss: 0.4745, F1: 0.7727
+11687.5s 650 Epoch 07/35 * | Train Loss: 0.3719, F1: 0.8064 | Val Loss: 0.3754, F1: 0.8021
+11766.1s 651 Epoch 10/35   | Train Loss: 0.2935, F1: 0.8493 | Val Loss: 0.3962, F1: 0.8079
+11895.7s 652 Epoch 15/35   | Train Loss: 0.1895, F1: 0.9141 | Val Loss: 0.5116, F1: 0.7993
+11895.7s 653 [Early Stopping] Dừng sớm tại Epoch 15. Selected Checkpoint tại Epoch 7 (tiêu chí 'loss_stabilize').
+11895.7s 654 -> Đã nạp checkpoint được chọn tại Epoch 7 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+11898.7s 655 --> Kết quả [sydneysiege]: Acc = 71.61% | Macro-F1 = 68.97%
+11898.7s 656 
+11898.7s 657 >>> Fold 3/5 - Test Event: [ferguson]
+11922.7s 658 Epoch 01/35 * | Train Loss: 0.6252, F1: 0.5791 | Val Loss: 0.5430, F1: 0.6167
+11969.0s 659 Epoch 03/35 * | Train Loss: 0.4280, F1: 0.7922 | Val Loss: 0.4612, F1: 0.7744
+11992.8s 660 Epoch 04/35 * | Train Loss: 0.4065, F1: 0.8061 | Val Loss: 0.4359, F1: 0.7680
+12016.0s 661 Epoch 05/35 * | Train Loss: 0.3962, F1: 0.8082 | Val Loss: 0.4299, F1: 0.7719
+12039.7s 662 
+12039.7s 663 [*] [Wu et al. 2025 Checkpoint Selection] Validation loss on dinh 2 epoch lien tiep tai Epoch 6 (Loss: 0.4298, Rel Change: 0.03% < 1.5%). Da khoa checkpoint nay!
+12039.7s 664 Epoch 06/35 * | Train Loss: 0.3854, F1: 0.8201 | Val Loss: 0.4298, F1: 0.7812
+12133.7s 665 Epoch 10/35   | Train Loss: 0.2997, F1: 0.8609 | Val Loss: 0.4256, F1: 0.8053
+12204.8s 666 [Early Stopping] Dừng sớm tại Epoch 13. Selected Checkpoint tại Epoch 6 (tiêu chí 'loss_stabilize').
+12204.8s 667 -> Đã nạp checkpoint được chọn tại Epoch 6 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+12208.3s 668 --> Kết quả [ferguson]: Acc = 71.78% | Macro-F1 = 64.36%
+12208.3s 669 
+12208.3s 670 >>> Fold 4/5 - Test Event: [ottawashooting]
+12238.7s 671 Epoch 01/35 * | Train Loss: 0.6125, F1: 0.5148 | Val Loss: 0.4988, F1: 0.6258
+12267.5s 672 Epoch 02/35 * | Train Loss: 0.5038, F1: 0.6912 | Val Loss: 0.4738, F1: 0.6260
+12297.7s 673 Epoch 03/35 * | Train Loss: 0.4500, F1: 0.7476 | Val Loss: 0.4106, F1: 0.7918
+12356.9s 674 Epoch 05/35   | Train Loss: 0.4197, F1: 0.7712 | Val Loss: 0.4318, F1: 0.7689
+12387.5s 675 Epoch 06/35 * | Train Loss: 0.3937, F1: 0.7790 | Val Loss: 0.3690, F1: 0.8045
+12447.4s 676 Epoch 08/35 * | Train Loss: 0.3670, F1: 0.7961 | Val Loss: 0.3599, F1: 0.8119
+12506.9s 677 Epoch 10/35   | Train Loss: 0.3301, F1: 0.8236 | Val Loss: 0.4104, F1: 0.7731
+12535.4s 678 Epoch 11/35 * | Train Loss: 0.3161, F1: 0.8287 | Val Loss: 0.3551, F1: 0.8094
+12653.4s 679 Epoch 15/35   | Train Loss: 0.2515, F1: 0.8730 | Val Loss: 0.5137, F1: 0.8027
+12772.6s 680 [Early Stopping] Dừng sớm tại Epoch 19. Selected Checkpoint tại Epoch 11 (tiêu chí 'loss_stabilize').
+12772.6s 681 -> Đã nạp checkpoint được chọn tại Epoch 11 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+12774.0s 682 --> Kết quả [ottawashooting]: Acc = 69.08% | Macro-F1 = 68.26%
+12774.0s 683 
+12774.0s 684 >>> Fold 5/5 - Test Event: [germanwings-crash]
+12806.2s 685 Epoch 01/35 * | Train Loss: 0.5962, F1: 0.6057 | Val Loss: 0.4703, F1: 0.7391
+12869.4s 686 Epoch 03/35 * | Train Loss: 0.4684, F1: 0.7547 | Val Loss: 0.4417, F1: 0.7740
+12932.5s 687 Epoch 05/35   | Train Loss: 0.4158, F1: 0.7802 | Val Loss: 0.5747, F1: 0.6552
+12964.3s 688 Epoch 06/35 * | Train Loss: 0.3862, F1: 0.8033 | Val Loss: 0.4190, F1: 0.7918
+12996.2s 689 Epoch 07/35 * | Train Loss: 0.3706, F1: 0.8160 | Val Loss: 0.3924, F1: 0.7846
+13090.2s 690 Epoch 10/35   | Train Loss: 0.3102, F1: 0.8470 | Val Loss: 0.4052, F1: 0.7948
+13121.8s 691 
+13121.8s 692 [*] [Wu et al. 2025 Checkpoint Selection] Validation loss on dinh 2 epoch lien tiep tai Epoch 11 (Loss: 0.4109, Rel Change: -1.42% < 1.5%). Da khoa checkpoint nay!
+13121.8s 693 Epoch 11/35 * | Train Loss: 0.3175, F1: 0.8436 | Val Loss: 0.4109, F1: 0.7772
+13247.6s 694 Epoch 15/35   | Train Loss: 0.2522, F1: 0.8800 | Val Loss: 0.5374, F1: 0.7764
+13247.6s 695 [Early Stopping] Dừng sớm tại Epoch 15. Selected Checkpoint tại Epoch 11 (tiêu chí 'loss_stabilize').
+13247.7s 696 -> Đã nạp checkpoint được chọn tại Epoch 11 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+13248.2s 697 --> Kết quả [germanwings-crash]: Acc = 59.26% | Macro-F1 = 53.91%
+13248.2s 698 
+13248.2s 699 ---------------------------------------------------------------------------
+13248.2s 700 TỔNG KẾT VARIANT [Source User Only]:
+13248.2s 701 Mean LOEO Accuracy: 71.03% ± 7.70%
+13248.2s 702 Mean LOEO Macro-F1: 66.45% ± 7.45%
+13248.2s 703 Pooled Accuracy:    74.66%
+13248.2s 704 Pooled Macro-F1:    69.98%
+13248.2s 705 Thời gian thực thi: 35.64 phút
+13248.2s 706 ---------------------------------------------------------------------------
+13248.2s 707 Đã lưu kết quả chi tiết variant tại: /kaggle/working/repo/results/ablation/source_only_results.json
+13248.2s 708 
+13248.2s 709 =========================================================================================================
+13248.2s 710 BẢNG TỔNG HỢP KẾT QUẢ ABLATION STUDIES (BÓC TÁCH ĐẶC TRƯNG & THÀNH PHẦN KIẾN TRÚC)
+13248.2s 711 =========================================================================================================
+13248.2s 712 Variant Name                 | Category | Mean Acc (%)     | Mean F1 (%)      | Δ Acc (%)  | Δ F1 (%)
+13248.2s 713 ---------------------------------------------------------------------------------------------------------
+13248.2s 714 UC-TTT (Full Gated)          | baseline | 72.54 ± 5.80     | 69.65 ± 4.00     | 0.00% (Ref) | 0.00% (Ref)
+13248.2s 715 w/o Profile Features         | feature  | 72.18 ± 5.74     | 69.74 ± 4.35     | -0.35%     | +0.09%
+13248.2s 716 w/o Raw Counts               | feature  | 68.66 ± 7.10     | 65.14 ± 7.09     | -3.88%     | -4.51%
+13248.2s 717 w/o Derived Ratios           | feature  | 72.04 ± 5.47     | 68.49 ± 4.84     | -0.50%     | -1.16%
+13248.2s 718 Profile Only                 | feature  | 70.55 ± 4.84     | 67.75 ± 3.52     | -1.99%     | -1.90%
+13248.2s 719 Counts Only                  | feature  | 69.67 ± 7.52     | 64.88 ± 7.51     | -2.86%     | -4.77%
+13248.2s 720 Ratios Only                  | feature  | 70.56 ± 6.28     | 66.95 ± 5.31     | -1.97%     | -2.70%
+13248.2s 721 Source User Only             | feature  | 71.03 ± 7.70     | 66.45 ± 7.45     | -1.51%     | -3.20%
+13248.2s 722 w/o Temporal GRU             | model    | 69.04 ± 7.98     | 66.23 ± 9.75     | -3.49%     | -3.42%
+13248.2s 723 w/o Tree Transformer         | model    | 68.79 ± 7.96     | 63.46 ± 7.14     | -3.75%     | -6.19%
+13248.2s 724 =========================================================================================================
+13248.2s 725 
+13248.2s 726 
+13248.2s 727 🎉 HOÀN THÀNH TOÀN BỘ CHUỖI THỰC NGHIỆM BÓC TÁCH!
+13248.2s 728 📂 File tổng hợp kết quả đã được cập nhật tại: /kaggle/working/repo/results/ablation/ablation_summary.json
+13248.2s 729 👉 Bạn có thể sinh biểu đồ phân tích bằng lệnh:
+13248.2s 730 python experiments/plot_ablation_results.py --input /kaggle/working/repo/results/ablation/ablation_summary.json
+13248.2s 731 
+13252.6s 732 ================================================================================
+13252.6s 733 HỆ THỐNG THỰC NGHIỆM BÓC TÁCH (ABLATION STUDIES) - UC-TTT
+13252.6s 734 Thời gian khởi chạy: 2026-11-28 12:29:46
+13252.6s 735 Device: cuda | Events Mode: PHEME 5 sự kiện
+13252.6s 736 Dataset: /kaggle/working/repo/data/processed/pheme_processed.pkl
+13252.6s 737 Text Embeddings: data/processed/text_embeddings_bert.pt
+13252.6s 738 ================================================================================
+13254.7s 739 Đã nạp 5447 threads (min_reactions=1) từ 5 sự kiện: charliehebdo, sydneysiege, ferguson, ottawashooting, germanwings-crash
+13254.7s 740 Đang nạp text embeddings từ: /kaggle/working/repo/data/processed/text_embeddings_bert.pt ...
+13262.3s 741 Đã nạp 104582 text embeddings.
+13262.3s 742 
+13262.3s 743 ================================================================================
+13262.3s 744 🚀 BẮT ĐẦU ABLATION VARIANT: [W/O TEMPORAL GRU]
+13262.3s 745 Mô tả: Giữ Tree Transformer tĩnh, bỏ chiều động lực học thời gian (Static Tree)
+13262.3s 746 Cấu hình: feature_group='all' (dim=12), TreeTransformer=ON, TemporalGRU=OFF
+13262.3s 747 Fusion: GATED | Windows: 8 posts (cumulative)
+13262.3s 748 ================================================================================
+13262.3s 749 
+13262.3s 750 >>> Fold 1/5 - Test Event: [charliehebdo]
+13285.8s 751 Epoch 01/35 * | Train Loss: 0.6959, F1: 0.5269 | Val Loss: 0.6556, F1: 0.6120
+13306.8s 752 Epoch 02/35 * | Train Loss: 0.5993, F1: 0.6584 | Val Loss: 0.5660, F1: 0.6774
+13327.8s 753 Epoch 03/35 * | Train Loss: 0.5182, F1: 0.7593 | Val Loss: 0.5054, F1: 0.7253
+13348.3s 754 Epoch 04/35 * | Train Loss: 0.4814, F1: 0.7746 | Val Loss: 0.4575, F1: 0.7822
+13368.9s 755 Epoch 05/35   | Train Loss: 0.4790, F1: 0.7781 | Val Loss: 0.5527, F1: 0.7395
+13389.6s 756 Epoch 06/35 * | Train Loss: 0.4516, F1: 0.7798 | Val Loss: 0.4232, F1: 0.8139
+13410.1s 757 Epoch 07/35 * | Train Loss: 0.4144, F1: 0.8087 | Val Loss: 0.4199, F1: 0.8015
+13431.2s 758 
+13431.2s 759 [*] [Wu et al. 2025 Checkpoint Selection] Validation loss on dinh 2 epoch lien tiep tai Epoch 8 (Loss: 0.4234, Rel Change: -0.84% < 1.5%). Da khoa checkpoint nay!
+13431.2s 760 Epoch 08/35 * | Train Loss: 0.4035, F1: 0.8120 | Val Loss: 0.4234, F1: 0.8094
+13472.3s 761 Epoch 10/35   | Train Loss: 0.3497, F1: 0.8441 | Val Loss: 0.4610, F1: 0.8052
+13575.0s 762 Epoch 15/35   | Train Loss: 0.2488, F1: 0.8938 | Val Loss: 0.6117, F1: 0.7840
+13575.0s 763 [Early Stopping] Dừng sớm tại Epoch 15. Selected Checkpoint tại Epoch 8 (tiêu chí 'loss_stabilize').
+13575.0s 764 -> Đã nạp checkpoint được chọn tại Epoch 8 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+13580.0s 765 --> Kết quả [charliehebdo]: Acc = 81.32% | Macro-F1 = 76.12%
+13580.0s 766 
+13580.0s 767 >>> Fold 2/5 - Test Event: [sydneysiege]
+13606.2s 768 Epoch 01/35 * | Train Loss: 0.5943, F1: 0.5647 | Val Loss: 0.6977, F1: 0.4575
+13632.1s 769 Epoch 02/35 * | Train Loss: 0.4967, F1: 0.7138 | Val Loss: 0.4951, F1: 0.6313
+13658.6s 770 Epoch 03/35 * | Train Loss: 0.4491, F1: 0.7467 | Val Loss: 0.4686, F1: 0.7594
+13684.9s 771 Epoch 04/35 * | Train Loss: 0.4056, F1: 0.7854 | Val Loss: 0.3771, F1: 0.7847
+13710.5s 772 Epoch 05/35   | Train Loss: 0.3706, F1: 0.8079 | Val Loss: 0.4042, F1: 0.7928
+13841.3s 773 Epoch 10/35   | Train Loss: 0.3004, F1: 0.8517 | Val Loss: 0.4254, F1: 0.8050
+13893.1s 774 [Early Stopping] Dừng sớm tại Epoch 12. Selected Checkpoint tại Epoch 4 (tiêu chí 'loss_stabilize').
+13893.2s 775 -> Đã nạp checkpoint được chọn tại Epoch 4 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+13896.0s 776 --> Kết quả [sydneysiege]: Acc = 72.89% | Macro-F1 = 71.24%
+13896.0s 777 
+13896.0s 778 >>> Fold 3/5 - Test Event: [ferguson]
+13919.6s 779 Epoch 01/35 * | Train Loss: 0.6384, F1: 0.5820 | Val Loss: 0.7615, F1: 0.4601
+13942.8s 780 Epoch 02/35 * | Train Loss: 0.5099, F1: 0.7360 | Val Loss: 0.4523, F1: 0.7636
+13988.1s 781 Epoch 04/35 * | Train Loss: 0.4031, F1: 0.8055 | Val Loss: 0.4193, F1: 0.7875
+14011.0s 782 Epoch 05/35   | Train Loss: 0.3879, F1: 0.8098 | Val Loss: 0.5897, F1: 0.7292
+14079.7s 783 Epoch 08/35 * | Train Loss: 0.3283, F1: 0.8503 | Val Loss: 0.4066, F1: 0.7921
+14124.8s 784 Epoch 10/35   | Train Loss: 0.2920, F1: 0.8675 | Val Loss: 0.4736, F1: 0.7421
+14237.9s 785 Epoch 15/35   | Train Loss: 0.2087, F1: 0.9058 | Val Loss: 0.4908, F1: 0.7928
+14260.2s 786 [Early Stopping] Dừng sớm tại Epoch 16. Selected Checkpoint tại Epoch 8 (tiêu chí 'loss_stabilize').
+14260.3s 787 -> Đã nạp checkpoint được chọn tại Epoch 8 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+14263.7s 788 --> Kết quả [ferguson]: Acc = 62.97% | Macro-F1 = 60.12%
+14263.7s 789 
+14263.7s 790 >>> Fold 4/5 - Test Event: [ottawashooting]
+14292.9s 791 Epoch 01/35 * | Train Loss: 0.6067, F1: 0.5308 | Val Loss: 0.5378, F1: 0.5263
+14321.6s 792 Epoch 02/35 * | Train Loss: 0.4882, F1: 0.6968 | Val Loss: 0.3884, F1: 0.7890
+14408.1s 793 Epoch 05/35 * | Train Loss: 0.4464, F1: 0.7434 | Val Loss: 0.3763, F1: 0.8060
+14552.9s 794 Epoch 10/35 * | Train Loss: 0.3187, F1: 0.8412 | Val Loss: 0.3696, F1: 0.8168
+14697.0s 795 Epoch 15/35   | Train Loss: 0.2511, F1: 0.8711 | Val Loss: 0.5145, F1: 0.7247
+14782.2s 796 [Early Stopping] Dừng sớm tại Epoch 18. Selected Checkpoint tại Epoch 10 (tiêu chí 'loss_stabilize').
+14782.2s 797 -> Đã nạp checkpoint được chọn tại Epoch 10 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+14783.5s 798 --> Kết quả [ottawashooting]: Acc = 67.09% | Macro-F1 = 65.86%
+14783.5s 799 
+14783.5s 800 >>> Fold 5/5 - Test Event: [germanwings-crash]
+14813.7s 801 Epoch 01/35 * | Train Loss: 0.5892, F1: 0.6191 | Val Loss: 0.4649, F1: 0.6964
+14905.9s 802 Epoch 04/35 * | Train Loss: 0.4218, F1: 0.7708 | Val Loss: 0.4550, F1: 0.7693
+14936.5s 803 Epoch 05/35 * | Train Loss: 0.4089, F1: 0.7802 | Val Loss: 0.3971, F1: 0.7985
+15090.6s 804 Epoch 10/35 * | Train Loss: 0.3060, F1: 0.8475 | Val Loss: 0.3963, F1: 0.8060
+15244.1s 805 Epoch 15/35   | Train Loss: 0.2304, F1: 0.8883 | Val Loss: 0.4906, F1: 0.7867
+15335.2s 806 [Early Stopping] Dừng sớm tại Epoch 18. Selected Checkpoint tại Epoch 10 (tiêu chí 'loss_stabilize').
+15335.2s 807 -> Đã nạp checkpoint được chọn tại Epoch 10 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+15335.7s 808 --> Kết quả [germanwings-crash]: Acc = 61.73% | Macro-F1 = 58.31%
+15335.7s 809 
+15335.7s 810 ---------------------------------------------------------------------------
+15335.7s 811 TỔNG KẾT VARIANT [w/o Temporal GRU]:
+15335.7s 812 Mean LOEO Accuracy: 69.20% ± 7.20%
+15335.7s 813 Mean LOEO Macro-F1: 66.33% ± 6.68%
+15335.7s 814 Pooled Accuracy:    72.41%
+15335.7s 815 Pooled Macro-F1:    69.17%
+15335.7s 816 Thời gian thực thi: 34.56 phút
+15335.7s 817 ---------------------------------------------------------------------------
+15335.7s 818 Đã lưu kết quả chi tiết variant tại: /kaggle/working/repo/results/ablation/without_temporal_gru_results.json
+15335.7s 819 
+15335.7s 820 =========================================================================================================
+15335.7s 821 BẢNG TỔNG HỢP KẾT QUẢ ABLATION STUDIES (BÓC TÁCH ĐẶC TRƯNG & THÀNH PHẦN KIẾN TRÚC)
+15335.7s 822 =========================================================================================================
+15335.7s 823 Variant Name                 | Category | Mean Acc (%)     | Mean F1 (%)      | Δ Acc (%)  | Δ F1 (%)
+15335.7s 824 ---------------------------------------------------------------------------------------------------------
+15335.7s 825 UC-TTT (Full Gated)          | baseline | 72.54 ± 5.80     | 69.65 ± 4.00     | 0.00% (Ref) | 0.00% (Ref)
+15335.7s 826 w/o Profile Features         | feature  | 72.18 ± 5.74     | 69.74 ± 4.35     | -0.35%     | +0.09%
+15335.7s 827 w/o Raw Counts               | feature  | 68.66 ± 7.10     | 65.14 ± 7.09     | -3.88%     | -4.51%
+15335.7s 828 w/o Derived Ratios           | feature  | 72.04 ± 5.47     | 68.49 ± 4.84     | -0.50%     | -1.16%
+15335.7s 829 Profile Only                 | feature  | 70.55 ± 4.84     | 67.75 ± 3.52     | -1.99%     | -1.90%
+15335.7s 830 Counts Only                  | feature  | 69.67 ± 7.52     | 64.88 ± 7.51     | -2.86%     | -4.77%
+15335.7s 831 Ratios Only                  | feature  | 70.56 ± 6.28     | 66.95 ± 5.31     | -1.97%     | -2.70%
+15335.7s 832 Source User Only             | feature  | 71.03 ± 7.70     | 66.45 ± 7.45     | -1.51%     | -3.20%
+15335.7s 833 w/o Temporal GRU             | model    | 69.20 ± 7.20     | 66.33 ± 6.68     | -3.34%     | -3.32%
+15335.7s 834 w/o Tree Transformer         | model    | 68.79 ± 7.96     | 63.46 ± 7.14     | -3.75%     | -6.19%
+15335.7s 835 =========================================================================================================
+15335.7s 836 
+15335.7s 837 
+15335.7s 838 🎉 HOÀN THÀNH TOÀN BỘ CHUỖI THỰC NGHIỆM BÓC TÁCH!
+15335.7s 839 📂 File tổng hợp kết quả đã được cập nhật tại: /kaggle/working/repo/results/ablation/ablation_summary.json
+15335.7s 840 👉 Bạn có thể sinh biểu đồ phân tích bằng lệnh:
+15335.7s 841 python experiments/plot_ablation_results.py --input /kaggle/working/repo/results/ablation/ablation_summary.json
+15335.7s 842 
+15340.1s 843 ================================================================================
+15340.1s 844 HỆ THỐNG THỰC NGHIỆM BÓC TÁCH (ABLATION STUDIES) - UC-TTT
+15340.1s 845 Thời gian khởi chạy: 2026-11-28 13:04:33
+15340.1s 846 Device: cuda | Events Mode: PHEME 5 sự kiện
+15340.1s 847 Dataset: /kaggle/working/repo/data/processed/pheme_processed.pkl
+15340.1s 848 Text Embeddings: data/processed/text_embeddings_bert.pt
+15340.1s 849 ================================================================================
+15342.2s 850 Đã nạp 5447 threads (min_reactions=1) từ 5 sự kiện: charliehebdo, sydneysiege, ferguson, ottawashooting, germanwings-crash
+15342.2s 851 Đang nạp text embeddings từ: /kaggle/working/repo/data/processed/text_embeddings_bert.pt ...
+15349.9s 852 Đã nạp 104582 text embeddings.
+15349.9s 853 
+15349.9s 854 ================================================================================
+15349.9s 855 🚀 BẮT ĐẦU ABLATION VARIANT: [W/O TREE TRANSFORMER]
+15349.9s 856 Mô tả: Chỉ dùng GRU chuỗi thời gian, bỏ cấu trúc cây lan truyền
+15349.9s 857 Cấu hình: feature_group='all' (dim=12), TreeTransformer=OFF, TemporalGRU=ON
+15349.9s 858 Fusion: GATED | Windows: 8 posts (cumulative)
+15349.9s 859 ================================================================================
+15349.9s 860 
+15349.9s 861 >>> Fold 1/5 - Test Event: [charliehebdo]
+15356.7s 862 Epoch 01/35 * | Train Loss: 0.6585, F1: 0.5769 | Val Loss: 0.7252, F1: 0.4540
+15360.6s 863 Epoch 02/35 * | Train Loss: 0.5713, F1: 0.6793 | Val Loss: 0.4928, F1: 0.7229
+15368.4s 864 Epoch 04/35 * | Train Loss: 0.4804, F1: 0.7647 | Val Loss: 0.4601, F1: 0.7789
+15372.4s 865 Epoch 05/35 * | Train Loss: 0.4638, F1: 0.7702 | Val Loss: 0.4355, F1: 0.7841
+15383.9s 866 Epoch 08/35 * | Train Loss: 0.4060, F1: 0.8085 | Val Loss: 0.4322, F1: 0.7906
+15387.8s 867 Epoch 09/35 * | Train Loss: 0.3972, F1: 0.8134 | Val Loss: 0.4200, F1: 0.8063
+15391.7s 868 Epoch 10/35   | Train Loss: 0.3670, F1: 0.8312 | Val Loss: 0.4447, F1: 0.8097
+15411.1s 869 Epoch 15/35   | Train Loss: 0.2967, F1: 0.8675 | Val Loss: 0.4362, F1: 0.8102
+15419.0s 870 [Early Stopping] Dừng sớm tại Epoch 17. Selected Checkpoint tại Epoch 9 (tiêu chí 'loss_stabilize').
+15419.0s 871 -> Đã nạp checkpoint được chọn tại Epoch 9 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+15420.7s 872 --> Kết quả [charliehebdo]: Acc = 81.77% | Macro-F1 = 76.82%
+15420.7s 873 
+15420.7s 874 >>> Fold 2/5 - Test Event: [sydneysiege]
+15425.7s 875 Epoch 01/35 * | Train Loss: 0.5942, F1: 0.5466 | Val Loss: 0.4802, F1: 0.6962
+15430.4s 876 Epoch 02/35 * | Train Loss: 0.4508, F1: 0.7349 | Val Loss: 0.4136, F1: 0.7523
+15444.9s 877 Epoch 05/35 * | Train Loss: 0.3674, F1: 0.8043 | Val Loss: 0.3816, F1: 0.8001
+15463.9s 878 
+15463.9s 879 [*] [Wu et al. 2025 Checkpoint Selection] Validation loss on dinh 2 epoch lien tiep tai Epoch 9 (Loss: 0.3998, Rel Change: -4.22% < 1.5%). Da khoa checkpoint nay!
+15463.9s 880 Epoch 09/35 * | Train Loss: 0.2964, F1: 0.8523 | Val Loss: 0.3998, F1: 0.8000
+15468.7s 881 Epoch 10/35   | Train Loss: 0.2860, F1: 0.8519 | Val Loss: 0.4077, F1: 0.8036
+15483.1s 882 [Early Stopping] Dừng sớm tại Epoch 13. Selected Checkpoint tại Epoch 9 (tiêu chí 'loss_stabilize').
+15483.1s 883 -> Đã nạp checkpoint được chọn tại Epoch 9 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+15484.1s 884 --> Kết quả [sydneysiege]: Acc = 72.63% | Macro-F1 = 71.08%
+15484.1s 885 
+15484.1s 886 >>> Fold 3/5 - Test Event: [ferguson]
+15488.9s 887 Epoch 01/35 * | Train Loss: 0.5734, F1: 0.6285 | Val Loss: 0.4722, F1: 0.7567
+15498.0s 888 Epoch 03/35 * | Train Loss: 0.4312, F1: 0.7791 | Val Loss: 0.4255, F1: 0.7883
+15507.2s 889 Epoch 05/35 * | Train Loss: 0.3861, F1: 0.8137 | Val Loss: 0.4201, F1: 0.7835
+15516.5s 890 Epoch 07/35 * | Train Loss: 0.3511, F1: 0.8278 | Val Loss: 0.4121, F1: 0.7852
+15530.1s 891 Epoch 10/35   | Train Loss: 0.3118, F1: 0.8499 | Val Loss: 0.4464, F1: 0.7783
+15539.3s 892 Epoch 12/35 * | Train Loss: 0.2886, F1: 0.8589 | Val Loss: 0.4106, F1: 0.7961
+15553.0s 893 Epoch 15/35   | Train Loss: 0.2399, F1: 0.8913 | Val Loss: 0.4429, F1: 0.7947
+15576.0s 894 Epoch 20/35   | Train Loss: 0.1791, F1: 0.9215 | Val Loss: 0.4827, F1: 0.8038
+15576.0s 895 [Early Stopping] Dừng sớm tại Epoch 20. Selected Checkpoint tại Epoch 12 (tiêu chí 'loss_stabilize').
+15576.0s 896 -> Đã nạp checkpoint được chọn tại Epoch 12 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+15577.1s 897 --> Kết quả [ferguson]: Acc = 72.48% | Macro-F1 = 63.35%
+15577.1s 898 
+15577.1s 899 >>> Fold 4/5 - Test Event: [ottawashooting]
+15582.6s 900 Epoch 01/35 * | Train Loss: 0.5758, F1: 0.5494 | Val Loss: 0.4660, F1: 0.6546
+15593.4s 901 Epoch 03/35 * | Train Loss: 0.4462, F1: 0.7424 | Val Loss: 0.3830, F1: 0.7965
+15604.0s 902 Epoch 05/35   | Train Loss: 0.4196, F1: 0.7591 | Val Loss: 0.4832, F1: 0.7698
+15614.5s 903 Epoch 07/35 * | Train Loss: 0.3698, F1: 0.8017 | Val Loss: 0.3641, F1: 0.8049
+15619.8s 904 Epoch 08/35 * | Train Loss: 0.3616, F1: 0.8038 | Val Loss: 0.3605, F1: 0.8098
+15630.5s 905 Epoch 10/35   | Train Loss: 0.3341, F1: 0.8180 | Val Loss: 0.3931, F1: 0.8112
+15646.5s 906 
+15646.5s 907 [*] [Wu et al. 2025 Checkpoint Selection] Validation loss on dinh 2 epoch lien tiep tai Epoch 13 (Loss: 0.3728, Rel Change: -0.60% < 1.5%). Da khoa checkpoint nay!
+15646.5s 908 Epoch 13/35 * | Train Loss: 0.2892, F1: 0.8477 | Val Loss: 0.3728, F1: 0.8154
+15657.2s 909 Epoch 15/35   | Train Loss: 0.2498, F1: 0.8784 | Val Loss: 0.4456, F1: 0.7570
+15662.6s 910 [Early Stopping] Dừng sớm tại Epoch 16. Selected Checkpoint tại Epoch 13 (tiêu chí 'loss_stabilize').
+15662.6s 911 -> Đã nạp checkpoint được chọn tại Epoch 13 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+15663.1s 912 --> Kết quả [ottawashooting]: Acc = 67.09% | Macro-F1 = 65.76%
+15663.1s 913 
+15663.1s 914 >>> Fold 5/5 - Test Event: [germanwings-crash]
+15669.1s 915 Epoch 01/35 * | Train Loss: 0.5760, F1: 0.6084 | Val Loss: 0.5587, F1: 0.5531
+15674.9s 916 Epoch 02/35 * | Train Loss: 0.4660, F1: 0.7368 | Val Loss: 0.5120, F1: 0.6559
+15680.5s 917 Epoch 03/35 * | Train Loss: 0.4318, F1: 0.7628 | Val Loss: 0.4227, F1: 0.7609
+15686.4s 918 Epoch 04/35 * | Train Loss: 0.3949, F1: 0.7938 | Val Loss: 0.4046, F1: 0.7853
+15692.1s 919 Epoch 05/35   | Train Loss: 0.3865, F1: 0.8001 | Val Loss: 0.4614, F1: 0.7325
+15703.6s 920 Epoch 07/35 * | Train Loss: 0.3549, F1: 0.8167 | Val Loss: 0.3935, F1: 0.7926
+15709.3s 921 Epoch 08/35 * | Train Loss: 0.3651, F1: 0.8134 | Val Loss: 0.3838, F1: 0.7886
+15720.7s 922 Epoch 10/35   | Train Loss: 0.3088, F1: 0.8478 | Val Loss: 0.4638, F1: 0.7567
+15749.5s 923 Epoch 15/35   | Train Loss: 0.2621, F1: 0.8711 | Val Loss: 0.4704, F1: 0.7941
+15755.2s 924 [Early Stopping] Dừng sớm tại Epoch 16. Selected Checkpoint tại Epoch 8 (tiêu chí 'loss_stabilize').
+15755.2s 925 -> Đã nạp checkpoint được chọn tại Epoch 8 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+15755.5s 926 --> Kết quả [germanwings-crash]: Acc = 65.19% | Macro-F1 = 63.02%
+15755.5s 927 
+15755.5s 928 ---------------------------------------------------------------------------
+15755.5s 929 TỔNG KẾT VARIANT [w/o Tree Transformer]:
+15755.5s 930 Mean LOEO Accuracy: 71.83% ± 5.77%
+15755.5s 931 Mean LOEO Macro-F1: 68.01% ± 5.27%
+15755.5s 932 Pooled Accuracy:    74.54%
+15755.5s 933 Pooled Macro-F1:    70.71%
+15755.5s 934 Thời gian thực thi: 6.76 phút
+15755.5s 935 ---------------------------------------------------------------------------
+15755.5s 936 Đã lưu kết quả chi tiết variant tại: /kaggle/working/repo/results/ablation/without_tree_transformer_results.json
+15755.5s 937 
+15755.5s 938 =========================================================================================================
+15755.5s 939 BẢNG TỔNG HỢP KẾT QUẢ ABLATION STUDIES (BÓC TÁCH ĐẶC TRƯNG & THÀNH PHẦN KIẾN TRÚC)
+15755.5s 940 =========================================================================================================
+15755.5s 941 Variant Name                 | Category | Mean Acc (%)     | Mean F1 (%)      | Δ Acc (%)  | Δ F1 (%)
+15755.5s 942 ---------------------------------------------------------------------------------------------------------
+15755.5s 943 UC-TTT (Full Gated)          | baseline | 72.54 ± 5.80     | 69.65 ± 4.00     | 0.00% (Ref) | 0.00% (Ref)
+15755.5s 944 w/o Profile Features         | feature  | 72.18 ± 5.74     | 69.74 ± 4.35     | -0.35%     | +0.09%
+15755.5s 945 w/o Raw Counts               | feature  | 68.66 ± 7.10     | 65.14 ± 7.09     | -3.88%     | -4.51%
+15755.5s 946 w/o Derived Ratios           | feature  | 72.04 ± 5.47     | 68.49 ± 4.84     | -0.50%     | -1.16%
+15755.5s 947 Profile Only                 | feature  | 70.55 ± 4.84     | 67.75 ± 3.52     | -1.99%     | -1.90%
+15755.5s 948 Counts Only                  | feature  | 69.67 ± 7.52     | 64.88 ± 7.51     | -2.86%     | -4.77%
+15755.5s 949 Ratios Only                  | feature  | 70.56 ± 6.28     | 66.95 ± 5.31     | -1.97%     | -2.70%
+15755.5s 950 Source User Only             | feature  | 71.03 ± 7.70     | 66.45 ± 7.45     | -1.51%     | -3.20%
+15755.5s 951 w/o Temporal GRU             | model    | 69.20 ± 7.20     | 66.33 ± 6.68     | -3.34%     | -3.32%
+15755.5s 952 w/o Tree Transformer         | model    | 71.83 ± 5.77     | 68.01 ± 5.27     | -0.71%     | -1.64%
+15755.5s 953 =========================================================================================================
+15755.5s 954 
+15755.5s 955 
+15755.5s 956 🎉 HOÀN THÀNH TOÀN BỘ CHUỖI THỰC NGHIỆM BÓC TÁCH!
+15755.5s 957 📂 File tổng hợp kết quả đã được cập nhật tại: /kaggle/working/repo/results/ablation/ablation_summary.json
+15755.5s 958 👉 Bạn có thể sinh biểu đồ phân tích bằng lệnh:
+15755.5s 959 python experiments/plot_ablation_results.py --input /kaggle/working/repo/results/ablation/ablation_summary.json
+15755.5s 960 
+15757.9s 961 Đang nạp số liệu từ: /kaggle/working/repo/results/ablation/ablation_summary.json ...
+15759.2s 962 ✅ Đã xuất biểu đồ Feature Contribution tại: /kaggle/working/repo/results/figures/ablation_feature_contribution.png
+15760.1s 963 ✅ Đã xuất biểu đồ Comprehensive Summary tại: /kaggle/working/repo/results/figures/ablation_full_summary.png
+15760.5s 964 adding: results/ucttt/ucttt_gated_events5_results.json (deflated 72%)
+15760.5s 965 adding: results/ucttt/ucttt_results.json (deflated 72%)
+15760.5s 966 adding: results/ablation/ablation_summary.json (deflated 80%)
+15760.5s 967 adding: results/ablation/counts_only_results.json (deflated 62%)
+15760.5s 968 adding: results/ablation/profile_only_results.json (deflated 62%)
+15760.5s 969 adding: results/ablation/ratios_only_results.json (deflated 62%)
+15760.5s 970 adding: results/ablation/source_only_results.json (deflated 61%)
+15760.5s 971 adding: results/ablation/without_counts_results.json (deflated 61%)
+15760.5s 972 adding: results/ablation/without_profile_results.json (deflated 62%)
+15760.5s 973 adding: results/ablation/without_ratios_results.json (deflated 61%)
+15760.5s 974 adding: results/ablation/without_temporal_gru_results.json (deflated 61%)
+15760.5s 975 adding: results/ablation/without_tree_transformer_results.json (deflated 62%)
+15760.5s 976 adding: results/ttt_baseline/ttt_baseline_results.json (deflated 72%)
+15760.5s 977 adding: results/figures/ablation_feature_contribution.png (deflated 17%)
+15760.5s 978 adding: results/figures/ablation_full_summary.png (deflated 15%)
+15760.5s 979 adding: results/figures/event_f1_comparison.png (deflated 16%)
+15760.5s 980 adding: results/figures/ucttt_architecture.png (deflated 6%)
+15760.6s 981 ✅ Đã đóng gói xong: /kaggle/working/kaggle_results.zip
+15763.3s 982 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+15763.3s 983 cells[i][c] = re.sub('\\\\\|', '|', cell)
+15763.5s 984 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+15763.5s 985 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+15764.3s 986 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+15764.4s 987 [NbConvertApp] Writing 1200324 bytes to __notebook__.ipynb
+15766.9s 988 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+15767.5s 989 [NbConvertApp] Support files will be in __results___files/
+15767.5s 990 [NbConvertApp] Making directory __results___files
+15767.5s 991 [NbConvertApp] Making directory __results___files
+15767.5s 992 [NbConvertApp] Writing 392467 bytes to __results__.html
