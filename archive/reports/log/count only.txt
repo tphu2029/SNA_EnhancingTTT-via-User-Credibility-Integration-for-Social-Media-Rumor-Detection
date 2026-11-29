@@ -1,0 +1,75 @@
+🚀 BẮT ĐẦU ABLATION VARIANT: [COUNTS ONLY]
+		   Mô tả: Chỉ sử dụng duy nhất nhóm Engagement Counts (5 đặc trưng)
+		   Cấu hình: feature_group='counts_only' (dim=5), TreeTransformer=ON, TemporalGRU=ON
+		   Fusion: RESIDUAL_GATE | Windows: 8 posts (cumulative)
+		================================================================================
+		
+		>>> Fold 1/5 - Test Event: [charliehebdo]
+		    Epoch 01/35 * | Train Loss: 0.6698, F1: 0.5692 | Val Loss: 0.7164, F1: 0.5678
+		    Epoch 02/35 * | Train Loss: 0.6284, F1: 0.6513 | Val Loss: 0.6779, F1: 0.4079
+		    Epoch 03/35 * | Train Loss: 0.5479, F1: 0.7152 | Val Loss: 0.4999, F1: 0.7619
+		    Epoch 05/35 * | Train Loss: 0.5090, F1: 0.7536 | Val Loss: 0.4747, F1: 0.7717
+		    Epoch 07/35 * | Train Loss: 0.4106, F1: 0.8165 | Val Loss: 0.4254, F1: 0.8061
+		    Epoch 10/35   | Train Loss: 0.3457, F1: 0.8496 | Val Loss: 0.6058, F1: 0.7663
+		    Epoch 15/35   | Train Loss: 0.2377, F1: 0.8968 | Val Loss: 0.6374, F1: 0.8153
+		    [Early Stopping] Dừng sớm tại Epoch 15. Selected Checkpoint tại Epoch 7 (tiêu chí 'loss_stabilize').
+		    -> Đã nạp checkpoint được chọn tại Epoch 7 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+		    --> Kết quả [charliehebdo]: Acc = 81.87% | Macro-F1 = 75.43%
+		
+		>>> Fold 2/5 - Test Event: [sydneysiege]
+		    Epoch 01/35 * | Train Loss: 0.6175, F1: 0.5414 | Val Loss: 0.5031, F1: 0.7322
+		    Epoch 02/35 * | Train Loss: 0.4922, F1: 0.7168 | Val Loss: 0.4853, F1: 0.7510
+		    Epoch 03/35 * | Train Loss: 0.4304, F1: 0.7566 | Val Loss: 0.4168, F1: 0.7774
+		    Epoch 05/35 * | Train Loss: 0.4082, F1: 0.7856 | Val Loss: 0.4152, F1: 0.7863
+		    Epoch 09/35 * | Train Loss: 0.3162, F1: 0.8423 | Val Loss: 0.3920, F1: 0.7615
+		    Epoch 10/35   | Train Loss: 0.2997, F1: 0.8502 | Val Loss: 0.4145, F1: 0.8098
+		    Epoch 15/35   | Train Loss: 0.2050, F1: 0.9038 | Val Loss: 0.6168, F1: 0.7980
+		    [Early Stopping] Dừng sớm tại Epoch 17. Selected Checkpoint tại Epoch 9 (tiêu chí 'loss_stabilize').
+		    -> Đã nạp checkpoint được chọn tại Epoch 9 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+		    --> Kết quả [sydneysiege]: Acc = 63.68% | Macro-F1 = 55.01%
+		
+		>>> Fold 3/5 - Test Event: [ferguson]
+		    Epoch 01/35 * | Train Loss: 0.6239, F1: 0.5998 | Val Loss: 0.6729, F1: 0.5752
+		    Epoch 02/35 * | Train Loss: 0.4797, F1: 0.7504 | Val Loss: 0.4605, F1: 0.7439
+		    Epoch 03/35 * | Train Loss: 0.4258, F1: 0.7877 | Val Loss: 0.4426, F1: 0.7837
+		    Epoch 05/35   | Train Loss: 0.3758, F1: 0.8153 | Val Loss: 0.4513, F1: 0.7869
+		    Epoch 07/35 * | Train Loss: 0.3520, F1: 0.8323 | Val Loss: 0.4127, F1: 0.7811
+		    Epoch 10/35   | Train Loss: 0.2963, F1: 0.8617 | Val Loss: 0.4922, F1: 0.7770
+		    Epoch 15/35   | Train Loss: 0.1999, F1: 0.9134 | Val Loss: 0.5422, F1: 0.7776
+		    [Early Stopping] Dừng sớm tại Epoch 15. Selected Checkpoint tại Epoch 7 (tiêu chí 'loss_stabilize').
+		    -> Đã nạp checkpoint được chọn tại Epoch 7 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+		    --> Kết quả [ferguson]: Acc = 72.67% | Macro-F1 = 66.55%
+		
+		>>> Fold 4/5 - Test Event: [ottawashooting]
+		    Epoch 01/35 * | Train Loss: 0.6154, F1: 0.5240 | Val Loss: 0.5296, F1: 0.6630
+		    Epoch 02/35 * | Train Loss: 0.5048, F1: 0.6974 | Val Loss: 0.3953, F1: 0.7881
+		    Epoch 04/35 * | Train Loss: 0.4267, F1: 0.7631 | Val Loss: 0.3844, F1: 0.8016
+		    Epoch 05/35   | Train Loss: 0.4143, F1: 0.7691 | Val Loss: 0.3900, F1: 0.7944
+		    Epoch 06/35 * | Train Loss: 0.3818, F1: 0.7943 | Val Loss: 0.3667, F1: 0.8152
+		    Epoch 08/35 * | Train Loss: 0.3564, F1: 0.8100 | Val Loss: 0.3634, F1: 0.8043
+		    Epoch 10/35   | Train Loss: 0.3504, F1: 0.8167 | Val Loss: 0.4312, F1: 0.8006
+		    Epoch 15/35   | Train Loss: 0.2082, F1: 0.8992 | Val Loss: 0.6448, F1: 0.7064
+		    [Early Stopping] Dừng sớm tại Epoch 16. Selected Checkpoint tại Epoch 8 (tiêu chí 'loss_stabilize').
+		    -> Đã nạp checkpoint được chọn tại Epoch 8 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+		    --> Kết quả [ottawashooting]: Acc = 68.73% | Macro-F1 = 67.91%
+		
+		>>> Fold 5/5 - Test Event: [germanwings-crash]
+		    Epoch 01/35 * | Train Loss: 0.6044, F1: 0.5964 | Val Loss: 0.6551, F1: 0.5839
+		    Epoch 02/35 * | Train Loss: 0.4795, F1: 0.7378 | Val Loss: 0.4083, F1: 0.7800
+		    Epoch 05/35   | Train Loss: 0.3970, F1: 0.7946 | Val Loss: 0.4167, F1: 0.7543
+		    Epoch 08/35 * | Train Loss: 0.3453, F1: 0.8311 | Val Loss: 0.4026, F1: 0.8001
+		    Epoch 10/35   | Train Loss: 0.3026, F1: 0.8521 | Val Loss: 0.5306, F1: 0.7721
+		    Epoch 15/35   | Train Loss: 0.2227, F1: 0.8974 | Val Loss: 0.5257, F1: 0.8167
+		    [Early Stopping] Dừng sớm tại Epoch 16. Selected Checkpoint tại Epoch 8 (tiêu chí 'loss_stabilize').
+		    -> Đã nạp checkpoint được chọn tại Epoch 8 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+		    --> Kết quả [germanwings-crash]: Acc = 66.91% | Macro-F1 = 66.81%
+		
+		---------------------------------------------------------------------------
+		 TỔNG KẾT VARIANT [Counts Only]:
+		 Mean LOEO Accuracy: 70.77% ± 6.26%
+		 Mean LOEO Macro-F1: 66.34% ± 6.54%
+		 Pooled Accuracy:    73.07%
+		 Pooled Macro-F1:    68.44%
+		 Thời gian thực thi: 36.81 phút
+		---------------------------------------------------------------------------
+		

@@ -1,6 +1,10 @@
 """
-Danh sách 5 Ca Thực Nghiệm Tiêu Biểu (PHEME Benchmark 5 Events)
-Tương ứng chính xác 1-1 với 5 sự kiện chuẩn của bài báo Wu et al. (PLOS ONE 2025):
+Danh sách 5 Ca Thực Nghiệm Đối Chứng Tiêu Biểu (PHEME v5 Benchmark — 5,447 luồng)
+Khớp 100% kết quả thực tế từ 10 checkpoint đã xác thực:
+  - TTT Baseline: results/checkpoints/ttt_baseline/ttt_baseline_fold_0..4.pt
+  - UC-TTT Full (Gated): results/checkpoints/ucttt/ucttt_fold_0..4.pt
+
+Mỗi ca đại diện chính xác cho 1 trong 5 sự kiện Leave-One-Event-Out:
   1. Charlie Hebdo (CH) - Fold 0
   2. Sydney Siege (SS) - Fold 4
   3. Ferguson (FG) - Fold 1
@@ -11,52 +15,52 @@ Tương ứng chính xác 1-1 với 5 sự kiện chuẩn của bài báo Wu et 
 PRESET_CASES = [
     {
         "id": "case_charlie_hebdo",
-        "title": "Charlie Hebdo (CH): Vụ tấn công tòa soạn @LadySandersfarm",
-        "category": "Đảo chiều phán đoán (TTT: 76.9% -> UC: 20.8%)",
-        "thread_id": "553569333150896129",
+        "title": "Charlie Hebdo (CH): @aellick — Hiệu chỉnh báo động giả",
+        "category": "False Positive Mitigated (TTT: 71.3% → UC-TTT: 10.3%)",
+        "thread_id": "552808785329549313",
         "event": "charliehebdo",
         "fold": 0,
-        "badge": "Fold 0 (CH): TTT đoán 76.9% -> UC sửa 20.8%",
-        "summary": "Bài đăng khẳng định vụ tấn công khủng bố tòa soạn Charlie Hebdo là có thật ('Wake up, it\\'s real'). TTT gốc bị từ ngữ kích động đánh lừa phán đoán là TIN ĐỒN với độ tự tin 76.9%. UC-TTT phân tích tín hiệu người dùng và mạng lưới phản hồi đã hạ xác suất xuống 20.8%, sửa đúng thành TIN XÁC THỰC.",
+        "badge": "Fold 0 (CH): TTT 71.3% → UC-TTT 10.3%",
+        "summary": "Tài khoản xác minh @aellick (5,761 followers, tick xanh) dẫn lại thông tin từ truyền thông Pháp về vụ tấn công Charlie Hebdo. Do chứa các từ khóa nhạy cảm về bạo lực, TTT Baseline dự đoán nhầm thành Rumour (71.3%). UC-TTT phân bổ 43.4% trọng số cổng Gate cho uy tín người dùng cùng 9 phản hồi, hạ xác suất xuống 10.3% và phân loại đúng Non-rumour.",
     },
     {
         "id": "case_sydney_siege",
-        "title": "Sydney Siege (SS): Nhà báo Guardian @bkjabour",
-        "category": "Xác minh nguồn tin hiện trường (TTT: 56.5% -> UC: 35.9%)",
-        "thread_id": "544384467809230848",
+        "title": "Sydney Siege (SS): @BBCBreaking — Phục hồi tin đồn bị bỏ sót",
+        "category": "False Negative Recovered (TTT: 2.1% → UC-TTT: 77.2%)",
+        "thread_id": "544357563534680064",
         "event": "sydneysiege",
         "fold": 4,
-        "badge": "Fold 4 (SS): TTT đoán 56.5% -> UC sửa 35.9%",
-        "summary": "Phóng viên hiện trường báo cáo thông tin từ Cảnh sát Liên bang Úc (AFP) về việc kẻ bắt giữ con tin đang theo dõi mạng xã hội. TTT gốc dự đoán sai lệch là TIN ĐỒN (56.5%). UC-TTT nhận diện tác giả là phóng viên Guardian tác nghiệp hiện trường, điều chỉnh xác suất về 35.9% và phán đoán đúng TIN XÁC THỰC.",
+        "badge": "Fold 4 (SS): TTT 2.1% → UC-TTT 77.2%",
+        "summary": "Hãng tin @BBCBreaking (12.5M followers, tick xanh) đăng tin nóng chưa kiểm chứng về việc con tin thoát khỏi quán cà phê Lindt ở Sydney. TTT Baseline bỏ sót hoàn toàn (2.1% P(Rumour)). UC-TTT kết hợp cấu trúc cây 10 phản hồi và trọng số Gate 38.6% User đã điều chỉnh xác suất lên 77.2%, nhận diện đúng nhãn Rumour.",
     },
     {
         "id": "case_ferguson",
-        "title": "Ferguson (FG): Bắt đúng tin đồn kích động @inthefade",
-        "category": "Khắc phục bỏ sót tin đồn (TTT: 47.6% -> UC: 72.0%)",
-        "thread_id": "498254929942028288",
+        "title": "Ferguson (FG): @AntonioFrench — Hiệu chỉnh báo động giả",
+        "category": "False Positive Mitigated (TTT: 75.1% → UC-TTT: 16.9%)",
+        "thread_id": "498585089828478977",
         "event": "ferguson",
         "fold": 1,
-        "badge": "Fold 1 (FG): TTT bỏ sót 47.6% -> UC bắt đúng 72.0%",
-        "summary": "Bài đăng lan truyền tin đồn sai sự thật rằng thiếu niên bị cảnh sát bắn 10 phát chỉ vì trộm kẹo. TTT gốc bị đánh lừa bởi cấu trúc câu hỏi han và dự đoán là Tin xác thực (47.6% tin đồn, tức bỏ sót tin đồn). UC-TTT nhận diện đặc trưng tài khoản và phản hồi hoài nghi của cộng đồng, nâng xác suất tin đồn lên 72.0% và bắt chính xác TIN ĐỒN.",
+        "badge": "Fold 1 (FG): TTT 75.1% → UC-TTT 16.9%",
+        "summary": "Nghị sĩ địa phương @AntonioFrench (103.9k followers, tick xanh) cập nhật tình hình biểu tình #Ferguson kèm 19 phản hồi. TTT Baseline phân loại nhầm thành Rumour (75.1%) do văn bản ngắn và chứa từ khóa bạo loạn. UC-TTT sử dụng 40.6% trọng số từ thông tin tác giả xác thực và cây hội thoại, đưa xác suất về 16.9% (Non-rumour).",
     },
     {
         "id": "case_ottawa_shooting",
-        "title": "Ottawa Shooting (OS): Hãng tin @BreakingNews (7.0M Followers)",
-        "category": "Triệt tiêu báo động giả (TTT: 70.4% -> UC: 35.9%)",
-        "thread_id": "524931083797004288",
+        "title": "Ottawa Shooting (OS): @OttawaPolice — Xác minh thông báo công quyền",
+        "category": "False Positive Mitigated (TTT: 70.6% → UC-TTT: 26.9%)",
+        "thread_id": "524983395026497536",
         "event": "ottawashooting",
         "fold": 3,
-        "badge": "Fold 3 (OS): TTT đoán 70.4% -> UC sửa 35.9%",
-        "summary": "Thông tin khẩn xác nhận Thủ tướng Canada Stephen Harper đã an toàn rời khỏi tòa nhà Nghị viện sau vụ xả súng. TTT gốc bị ngữ cảnh xả súng bạo lực đánh lừa dự đoán là TIN ĐỒN (70.4%). UC-TTT nhận diện hãng tin @BreakingNews (7 triệu followers, tick xanh) đã sửa đúng thành TIN XÁC THỰC (35.9%).",
+        "badge": "Fold 3 (OS): TTT 70.6% → UC-TTT 26.9%",
+        "summary": "Tài khoản chính thức Sở Cảnh sát Ottawa @OttawaPolice (33.7k followers, tick xanh) phát khuyến cáo phong tỏa khu vực trung tâm. TTT Baseline bị bối cảnh xả súng chi phối nên dự đoán sai (70.6%). UC-TTT tích hợp độ uy tín tài khoản công quyền (36.9% User Weight) và 18 phản hồi, hiệu chỉnh đúng về Non-rumour (26.9%).",
     },
     {
         "id": "case_germanwings",
-        "title": "Germanwings (GC): Hãng tin @CNN (16.3M Followers)",
-        "category": "Triệt tiêu báo động giả thảm kịch (TTT: 57.4% -> UC: 8.8%)",
-        "thread_id": "581247332282306561",
+        "title": "Germanwings (GC): @itvnews — Phục hồi tin đồn thảm kịch",
+        "category": "False Negative Recovered (TTT: 41.0% → UC-TTT: 83.8%)",
+        "thread_id": "580882674413375488",
         "event": "germanwings-crash",
         "fold": 2,
-        "badge": "Fold 2 (GC): TTT đoán 57.4% -> UC sửa 8.8%",
-        "summary": "Trong thảm họa máy bay rơi Germanwings, tweet hỏi đáp trực tiếp của @CNN bị TTT gốc báo động giả là TIN ĐỒN (57.4%) do chứa từ khóa tai nạn máy bay rơi. UC-TTT kết hợp độ uy tín tối thượng của @CNN (16.3M followers, tick xanh) và phản hồi thực tế đã hạ xác suất tin đồn xuống 8.8%, phục hồi đúng nhãn TIN XÁC THỰC.",
+        "badge": "Fold 2 (GC): TTT 41.0% → UC-TTT 83.8%",
+        "summary": "Kênh @itvnews (618k followers, tick xanh) dẫn thông tin sơ bộ chưa kiểm chứng về việc phi công bị khóa ngoài buồng lái. Văn phong báo chí chuẩn mực khiến TTT Baseline bỏ sót (41.0%). Nhờ tổng hợp 14 phản hồi tranh luận dưới cây cùng Gated Fusion (35.7% User / 64.3% Text), UC-TTT nâng xác suất lên 83.8% (Rumour).",
     },
 ]
