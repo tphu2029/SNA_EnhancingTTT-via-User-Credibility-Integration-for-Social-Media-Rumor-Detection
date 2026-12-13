@@ -496,6 +496,7 @@ def print_summary_table(summary_data: Dict[str, Any]):
         "without_temporal_gru",
         "without_tree_transformer",
     ]
+    order += [k for k in variants if k not in order]  # gồm cả các biến thể chạy kèm --use_stance (hậu tố _stance)
 
     for k in order:
         if k not in variants:
