@@ -161,7 +161,7 @@ def parse_args():
         "--use_stance",
         action="store_true",
         default=False,
-        help="Tích hợp tín hiệu thái độ phản hồi (support/deny/query/comment, suy ra bằng luật từ khóa) vào mô hình",
+        help="Tích hợp 5 tín hiệu thái độ & cảm xúc (support/deny/query/emotion/comment) qua Gated Attention",
     )
     parser.add_argument("--save_checkpoints", action="store_true", default=True)
     parser.add_argument(
@@ -189,7 +189,7 @@ def main():
     print(f"Epochs: {args.epochs} | Batch size: {args.batch_size} | LR: {args.lr} | Patience: {args.patience}")
     print(f"Architecture: d_model={args.d_model}, nhead={args.nhead}, layers={args.num_tree_layers}, windows={args.num_time_windows}")
     print(f"use_user_credibility: True (12 User Credibility Features Enabled)")
-    print(f"use_stance: {args.use_stance}" + (" (4 tín hiệu thái độ: support/deny/query/comment)" if args.use_stance else ""))
+    print(f"use_stance: {args.use_stance}" + (" (5 tín hiệu Gated: support/deny/query/emotion/comment)" if args.use_stance else ""))
 
     os.makedirs(args.output_dir, exist_ok=True)
     checkpoint_dir = str(ROOT / "results/checkpoints/ucttt")

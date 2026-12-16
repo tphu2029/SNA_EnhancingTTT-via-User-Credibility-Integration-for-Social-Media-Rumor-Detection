@@ -80,7 +80,7 @@ class PHEMETreeDataset(Dataset):
         window_size=8,
         window_mode="fixed_posts", 
         feature_group="all",        # 'all', 'without_profile', 'without_counts', 'without_ratios', 'profile_only', 'counts_only', 'ratios_only', 'source_only'
-        use_stance=False,           # True: them tin hieu thai do [support, deny, query, comment] cho tung node
+        use_stance=False,           # True: them 5 tin hieu thai do & cam xuc [support, deny, query, emotion, comment] cho tung node
     ):
         self.threads = threads_data
         self.emb = text_embeddings
@@ -149,7 +149,7 @@ class PHEMETreeDataset(Dataset):
             "num_nodes": n,
         }
         if self.use_stance:
-            # [N, 4]: node 0 (tweet goc) co dinh la support, cac phan hoi suy ra bang luat tu khoa
+            # [N, 5]: node 0 (tweet goc) co dinh la support, cac phan hoi suy ra bang luat tu khoa phan bien & cam xuc
             item["node_stance"] = torch.from_numpy(
                 np.stack([stance_vector(x.get("text", ""), is_source=(i == 0)) for i, x in enumerate(nodes)])
             )
@@ -203,7 +203,7 @@ def collate_tree_batch(batch):
         "thread_ids": [b["thread_id"] for b in batch],
     }
     if use_stance:
-        out["stance_features"] = stance              # [B, N, 4] [support, deny, query, comment]
+        out["stance_features"] = stance              # [B, N, 5] [support, deny, query, emotion, comment]
     return out
 
 

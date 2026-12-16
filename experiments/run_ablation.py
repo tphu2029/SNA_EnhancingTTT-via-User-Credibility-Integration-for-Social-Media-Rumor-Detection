@@ -620,7 +620,7 @@ def parse_args():
         "--use_stance",
         action="store_true",
         default=False,
-        help="Tích hợp tín hiệu thái độ phản hồi (support/deny/query/comment, suy ra bằng luật từ khóa) vào mô hình",
+        help="Tích hợp 5 tín hiệu thái độ & cảm xúc (support/deny/query/emotion/comment) qua Gated Attention",
     )
     parser.add_argument("--save_checkpoints", action="store_true", default=True)
     parser.add_argument("--device", type=str, default="cuda" if torch.cuda.is_available() else "cpu")
