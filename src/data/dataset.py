@@ -7,6 +7,10 @@ from torch.utils.data import Dataset
 
 from src.data.stance_signals import stance_vector, STANCE_DIM
 from src.data.interaction_features import extract_interaction_features, INTERACTION_DIM
+from src.data.veracity_labels import (
+    extract_veracity_label,
+    extract_misinformation_binary_label,
+)
 
 NUM_WINDOWS = 4
 MAX_DEPTH = 99                      # SinusoidalPositionalEncoding(max_len=100)
@@ -152,6 +156,8 @@ class PHEMETreeDataset(Dataset):
             "num_windows": num_win,
             "adj_mask": torch.from_numpy(adj),
             "label": int(th["label"]),
+            "veracity_label": extract_veracity_label(th),
+            "misinfo_label": extract_misinformation_binary_label(th),
             "event": th["event"],
             "thread_id": th["thread_id"],
             "num_nodes": n,
@@ -206,6 +212,8 @@ def collate_tree_batch(batch):
         "attention_mask": adj,                       # ten theo issue (cung tensor)
         "node_padding_mask": padding,                # [B, N] True = padding
         "labels": torch.tensor([b["label"] for b in batch], dtype=torch.long),
+        "veracity_labels": torch.tensor([b.get("veracity_label", -100) for b in batch], dtype=torch.long),
+        "misinfo_labels": torch.tensor([b.get("misinfo_label", 0) for b in batch], dtype=torch.long),
         "num_nodes": torch.tensor([b["num_nodes"] for b in batch]),
         "events": [b["event"] for b in batch],
         "thread_ids": [b["thread_id"] for b in batch],

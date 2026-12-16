@@ -1,0 +1,106 @@
+{
+  "distribution": {
+    "total_threads": 5447,
+    "total_rumours": 1863,
+    "overall": {
+      "Non-rumour": 3584,
+      "False (Misinformation)": 360,
+      "True": 963,
+      "Unverified": 540
+    },
+    "per_event": {
+      "charliehebdo": {
+        "Non-rumour": 1555,
+        "False (Misinformation)": 114,
+        "True": 186,
+        "Unverified": 147
+      },
+      "ferguson": {
+        "Non-rumour": 753,
+        "False (Misinformation)": 6,
+        "True": 10,
+        "Unverified": 241
+      },
+      "germanwings-crash": {
+        "Non-rumour": 203,
+        "False (Misinformation)": 86,
+        "True": 85,
+        "Unverified": 31
+      },
+      "ottawashooting": {
+        "Non-rumour": 400,
+        "False (Misinformation)": 70,
+        "True": 318,
+        "Unverified": 69
+      },
+      "sydneysiege": {
+        "Non-rumour": 673,
+        "False (Misinformation)": 84,
+        "True": 364,
+        "Unverified": 52
+      }
+    }
+  },
+  "spread_metrics": {
+    "Non-rumour": {
+      "count": 3584,
+      "mean_reactions": 18.96,
+      "median_reactions": 15.0,
+      "mean_max_depth": 4.02,
+      "median_first_reply_min": 1.72,
+      "median_reply_min": 29.27,
+      "source_verified_pct": 51.37,
+      "median_source_followers": 53942.0,
+      "self_reply_pct": 3.88,
+      "reaction_support_pct": 0.23,
+      "reaction_deny_pct": 1.93,
+      "reaction_query_pct": 1.85,
+      "reaction_emotion_pct": 5.69
+    },
+    "False (Misinformation)": {
+      "count": 360,
+      "mean_reactions": 14.01,
+      "median_reactions": 11.0,
+      "mean_max_depth": 3.26,
+      "median_first_reply_min": 1.84,
+      "median_reply_min": 15.5,
+      "source_verified_pct": 61.94,
+      "median_source_followers": 150697.6,
+      "self_reply_pct": 2.21,
+      "reaction_support_pct": 0.57,
+      "reaction_deny_pct": 3.88,
+      "reaction_query_pct": 2.8,
+      "reaction_emotion_pct": 7.42
+    },
+    "True": {
+      "count": 963,
+      "mean_reactions": 14.73,
+      "median_reactions": 12.0,
+      "mean_max_depth": 3.11,
+      "median_first_reply_min": 1.53,
+      "median_reply_min": 13.83,
+      "source_verified_pct": 76.12,
+      "median_source_followers": 307094.0,
+      "self_reply_pct": 1.16,
+      "reaction_support_pct": 1.46,
+      "reaction_deny_pct": 1.8,
+      "reaction_query_pct": 2.43,
+      "reaction_emotion_pct": 11.69
+    },
+    "Unverified": {
+      "count": 540,
+      "mean_reactions": 18.95,
+      "median_reactions": 15.0,
+      "mean_max_depth": 4.04,
+      "median_first_reply_min": 0.76,
+      "median_reply_min": 16.04,
+      "source_verified_pct": 57.96,
+      "median_source_followers": 106332.5,
+      "self_reply_pct": 4.56,
+      "reaction_support_pct": 1.07,
+      "reaction_deny_pct": 3.65,
+      "reaction_query_pct": 2.81,
+      "reaction_emotion_pct": 3.81
+    }
+  }
+}
