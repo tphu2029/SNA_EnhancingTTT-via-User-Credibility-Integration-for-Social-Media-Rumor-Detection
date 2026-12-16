@@ -6,6 +6,7 @@ import torch
 from torch.utils.data import Dataset
 
 from src.data.stance_signals import stance_vector, STANCE_DIM
+from src.data.interaction_features import extract_interaction_features, INTERACTION_DIM
 
 NUM_WINDOWS = 4
 MAX_DEPTH = 99                      # SinusoidalPositionalEncoding(max_len=100)
@@ -81,6 +82,7 @@ class PHEMETreeDataset(Dataset):
         window_mode="fixed_posts", 
         feature_group="all",        # 'all', 'without_profile', 'without_counts', 'without_ratios', 'profile_only', 'counts_only', 'ratios_only', 'source_only'
         use_stance=False,           # True: them 5 tin hieu thai do & cam xuc [support, deny, query, emotion, comment] cho tung node
+        use_interaction_features=False,  # True: noi them 3 dac trung tuong tac [log_delta_t_min, cos_sim_to_root, is_self_reply] vao node_users
     ):
         self.threads = threads_data
         self.emb = text_embeddings
@@ -90,6 +92,7 @@ class PHEMETreeDataset(Dataset):
         self.k = num_windows if num_windows is not None else NUM_WINDOWS
         self.feature_group = feature_group
         self.use_stance = use_stance
+        self.use_interaction_features = use_interaction_features
 
     def __len__(self):
         return len(self.threads)
@@ -122,6 +125,11 @@ class PHEMETreeDataset(Dataset):
 
         parent, depth, reach = build_tree(nodes, th["edges"])
         times = np.array([_parse_time(x.get("created_at")) for x in nodes])
+
+        if self.use_interaction_features:
+            # Noi 3 dac trung tuong tac [log_delta_t_min, cos_sim_to_root, is_self_reply] vao nhanh User/Node Gate
+            inter_np = extract_interaction_features(nodes, times, text)
+            user = torch.cat([user.float(), torch.from_numpy(inter_np)], dim=-1)
 
         if self.window_mode == "fixed_posts":
             win = paper_time_windows(times, window_size=self.window_size)
