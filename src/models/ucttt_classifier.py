@@ -4,6 +4,8 @@ import torch.nn as nn
 from typing import Optional, Dict, Any, List
 
 from src.models.user_encoder import UserCredibilityEncoder
+from src.models.stance_encoder import StanceEncoder
+from src.data.stance_signals import STANCE_DIM
 from src.models.tree_transformer import TreeTransformer
 from src.models.temporal_gru import TemporalGRU
 
@@ -48,12 +50,15 @@ class UserCredibilityTemporalTreeTransformer(nn.Module):
         use_tree_transformer: bool = True,  # Bóc tách kiến trúc: Bật/tắt Tree Transformer
         use_temporal_gru: bool = True,      # Bóc tách kiến trúc: Bật/tắt Temporal GRU
         dropout: float = 0.2,
+        use_stance: bool = False,           # Tích hợp tín hiệu thái độ phản hồi (support/deny/query/emotion/comment)
+        stance_input_dim: int = STANCE_DIM, # Chiều vector thái độ & cảm xúc (5 chiều)
     ):
         super().__init__()
         self.use_user_credibility = use_user_credibility
         self.use_root_user_shortcut = use_root_user_shortcut
         self.use_tree_transformer = use_tree_transformer
         self.use_temporal_gru = use_temporal_gru
+        self.use_stance = use_stance
         self.num_time_windows = num_time_windows
         self.d_model = d_model
         self.nhead = nhead
@@ -80,6 +85,16 @@ class UserCredibilityTemporalTreeTransformer(nn.Module):
                 fusion_type=fusion_type,
             )
             
+        # 3b. Stance Encoder (tùy chọn): mã hóa thái độ & cảm xúc, dung hợp qua Gated Attention
+        if self.use_stance:
+            self.stance_encoder = StanceEncoder(
+                input_dim=stance_input_dim,
+                hidden_dim=64,
+                output_dim=d_model,
+                dropout=dropout,
+                fusion_type="gated",
+            )
+
         # 4. Tree Transformer (6 layers, 12 heads, dim_feedforward=2048 theo Wu et al. 2025)
         if self.use_tree_transformer:
             ff_dim = dim_feedforward if dim_feedforward is not None else min(d_model * 4, 2048)
@@ -130,6 +145,7 @@ class UserCredibilityTemporalTreeTransformer(nn.Module):
         adj_mask: Optional[torch.Tensor] = None,    # [B, N, N]
         node_padding_mask: Optional[torch.Tensor] = None, # [B, N] (True là padding)
         num_windows: Optional[torch.Tensor] = None, # [B] số cửa sổ thực tế của từng thread
+        stance_features: Optional[torch.Tensor] = None, # [B, N, 5] thái độ & cảm xúc (chỉ dùng khi use_stance=True)
     ) -> torch.Tensor:
         batch_size, num_nodes, _ = text_features.shape
         
@@ -147,6 +163,10 @@ class UserCredibilityTemporalTreeTransformer(nn.Module):
             u_all = self.user_encoder.encode_user(user_features)
             root_user_emb = u_all[:, 0, :]
             h_node = self.user_encoder(user_features, text_repr=h_node)
+
+        # 3b. Tích hợp tín hiệu thái độ & cảm xúc qua Gated Attention Fusion (nếu bật)
+        if self.use_stance and stance_features is not None:
+            h_node = self.stance_encoder(stance_features, node_repr=h_node)
             
         # 4. Đi qua Tree Transformer (nếu bật) hoặc giữ node representation nguyên thủy
         if self.use_tree_transformer:

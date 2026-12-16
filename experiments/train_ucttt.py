@@ -157,6 +157,12 @@ def parse_args():
     parser.add_argument("--device", type=str, default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--folds", type=str, default="all", help="'all' hoặc chỉ số fold cụ thể (ví dụ '0,1')")
     parser.add_argument("--min_reactions", type=int, default=1, help="Số phản hồi tối thiểu để giữ thread (mặc định 1 chuẩn Wu et al. 2025: 5,447 threads)")
+    parser.add_argument(
+        "--use_stance",
+        action="store_true",
+        default=False,
+        help="Tích hợp 5 tín hiệu thái độ & cảm xúc (support/deny/query/emotion/comment) qua Gated Attention",
+    )
     parser.add_argument("--save_checkpoints", action="store_true", default=True)
     parser.add_argument(
         "--baseline_results_path",
@@ -183,6 +189,7 @@ def main():
     print(f"Epochs: {args.epochs} | Batch size: {args.batch_size} | LR: {args.lr} | Patience: {args.patience}")
     print(f"Architecture: d_model={args.d_model}, nhead={args.nhead}, layers={args.num_tree_layers}, windows={args.num_time_windows}")
     print(f"use_user_credibility: True (12 User Credibility Features Enabled)")
+    print(f"use_stance: {args.use_stance}" + (" (5 tín hiệu Gated: support/deny/query/emotion/comment)" if args.use_stance else ""))
 
     os.makedirs(args.output_dir, exist_ok=True)
     checkpoint_dir = str(ROOT / "results/checkpoints/ucttt")
@@ -266,9 +273,9 @@ def main():
 
         print(f"    Threads count: Train={len(train_threads)}, Val={len(val_threads)}, Test={len(test_threads)}")
 
-        train_ds = PHEMETreeDataset(train_threads, embeddings, num_windows=args.num_time_windows, window_size=args.window_size, window_mode=args.window_mode)
-        val_ds = PHEMETreeDataset(val_threads, embeddings, num_windows=args.num_time_windows, window_size=args.window_size, window_mode=args.window_mode)
-        test_ds = PHEMETreeDataset(test_threads, embeddings, num_windows=args.num_time_windows, window_size=args.window_size, window_mode=args.window_mode)
+        train_ds = PHEMETreeDataset(train_threads, embeddings, num_windows=args.num_time_windows, window_size=args.window_size, window_mode=args.window_mode, use_stance=args.use_stance)
+        val_ds = PHEMETreeDataset(val_threads, embeddings, num_windows=args.num_time_windows, window_size=args.window_size, window_mode=args.window_mode, use_stance=args.use_stance)
+        test_ds = PHEMETreeDataset(test_threads, embeddings, num_windows=args.num_time_windows, window_size=args.window_size, window_mode=args.window_mode, use_stance=args.use_stance)
 
         train_loader = DataLoader(
             train_ds, batch_size=args.batch_size, shuffle=True,
@@ -309,12 +316,13 @@ def main():
             window_aggregation=args.window_aggregation,
             use_root_user_shortcut=args.use_root_user_shortcut,
             dropout=args.dropout,
+            use_stance=args.use_stance,
         ).to(device)
 
         optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
         scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs, eta_min=1e-6)
 
-        ckpt_path = os.path.join(checkpoint_dir, f"ucttt_{args.fusion_type}_mode{args.events_mode}_fold_{fold_idx}.pt")
+        ckpt_path = os.path.join(checkpoint_dir, f"ucttt_{args.fusion_type}{'_stance' if args.use_stance else ''}_mode{args.events_mode}_fold_{fold_idx}.pt")
         early_stopping = EarlyStopping(
             patience=args.patience,
             mode=args.checkpoint_criterion,
@@ -425,7 +433,7 @@ def main():
         delta_pooled_f1 = float(pooled_metrics["macro_f1"] - baseline_data["pooled"]["macro_f1"])
 
     summary = {
-        "model_name": f"User-Credibility Temporal Tree Transformer (UC-TTT, Fusion: {args.fusion_type.upper()})",
+        "model_name": f"User-Credibility Temporal Tree Transformer (UC-TTT, Fusion: {args.fusion_type.upper()}{' + Stance' if args.use_stance else ''})",
         "use_user_credibility": True,
         "fusion_type": args.fusion_type,
         "date": time.strftime("%Y-%m-%d %H:%M:%S"),
@@ -438,6 +446,7 @@ def main():
             "window_size": args.window_size,
             "gru_hidden_dim": args.gru_hidden_dim,
             "user_input_dim": args.user_input_dim,
+            "use_stance": args.use_stance,
             "fusion_type": args.fusion_type,
             "dropout": args.dropout,
             "lr": args.lr,
@@ -467,17 +476,17 @@ def main():
     }
 
     # Lưu kết quả
-    fusion_res_file = os.path.join(args.output_dir, f"ucttt_{args.fusion_type}_events{args.events_mode}_results.json")
+    fusion_res_file = os.path.join(args.output_dir, f"ucttt_{args.fusion_type}{'_stance' if args.use_stance else ''}_events{args.events_mode}_results.json")
     with open(fusion_res_file, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2, ensure_ascii=False)
 
     # Đồng thời lưu file theo mode tại results/
-    root_events_file = str(ROOT / f"results/ucttt_{args.fusion_type}_events{args.events_mode}_results.json")
+    root_events_file = str(ROOT / f"results/ucttt_{args.fusion_type}{'_stance' if args.use_stance else ''}_events{args.events_mode}_results.json")
     with open(root_events_file, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2, ensure_ascii=False)
 
     # Đồng thời lưu file chuẩn results/ucttt_results.json và results/ucttt/ucttt_results.json khi mode 5
-    if args.events_mode == "5":
+    if args.events_mode == "5" and not args.use_stance:  # không ghi đè file chuẩn khi chạy biến thể stance
         for rp in [str(ROOT / "results/ucttt_results.json"), os.path.join(args.output_dir, "ucttt_results.json")]:
             with open(rp, "w", encoding="utf-8") as f:
                 json.dump(summary, f, indent=2, ensure_ascii=False)
