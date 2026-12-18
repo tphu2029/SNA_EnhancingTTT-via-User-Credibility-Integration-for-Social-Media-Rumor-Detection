@@ -608,33 +608,69 @@ def main():
             </div>
             """, unsafe_allow_html=True)
 
+        stage2_proto_options = []
+        if ms2.get("cv5_available"):
+            stage2_proto_options.append("Giám sát trong sự kiện (5-Fold CV — AUROC 0.885, Lift@5% 8.18×)")
+        if ms2.get("loeo_available"):
+            stage2_proto_options.append("Sự kiện mới hoàn toàn (5-Fold LOEO — 2-Stage Hybrid NLI)")
+
+        selected_s2_proto = st.radio(
+            "Kịch bản đánh giá Tầng 2 (Misinformation / Veracity):",
+            stage2_proto_options,
+            horizontal=True,
+            key="stage2_protocol_radio",
+        )
+        use_cv5_view = selected_s2_proto.startswith("Giám sát trong sự kiện")
+
         c_m1, c_m2 = st.columns(2)
-        with c_m1:
-            if ms2.get("ttt"):
-                _render_stage2_card(
-                    "Multi-Task TTT Baseline (Tầng 2)",
-                    "Không có User Credibility / Context3D / Stance",
-                    ms2["ttt"],
-                    "#94a3b8",
-                )
-            else:
-                st.info("Chưa có file kết quả Multi-Task TTT Baseline trong `results/misinformation/`.")
-        with c_m2:
-            if ms2.get("ucttt"):
-                uc_tag = ms2.get("ucttt_model_tag", "Multi-Task UC-TTT")
-                uc_sub = (
-                    "2-Stage UC-TTT + NLI Crowd-Debunking + Credibility-Weighted SNA"
-                    if "2-Stage" in uc_tag
-                    else "User Credibility 12-d + Context3D + Gated Stance/Emotion"
-                )
-                _render_stage2_card(
-                    f"Mô hình Đề xuất Tầng 2 ({uc_tag})",
-                    uc_sub,
-                    ms2["ucttt"],
-                    "#60a5fa",
-                )
-            else:
-                st.info("Chưa có file kết quả Multi-Task UC-TTT trong `results/misinformation/`.")
+        if use_cv5_view:
+            with c_m1:
+                if ms2.get("cv5_ttt"):
+                    _render_stage2_card(
+                        "Multi-Task TTT Baseline (5-Fold CV)",
+                        "Văn bản BERT + Cây lan truyền (KHÔNG User Credibility, KHÔNG NLI)",
+                        ms2["cv5_ttt"],
+                        "#94a3b8",
+                    )
+                else:
+                    st.info("Chưa có file kết quả Multi-Task TTT CV5.")
+            with c_m2:
+                if ms2.get("cv5_ucttt"):
+                    _render_stage2_card(
+                        "Multi-Task UC-TTT + NLI Crowd-Debunking (5-Fold CV)",
+                        "12-d User Credibility + 5-d DeBERTa-v3-FEVER NLI Gated (93.46% E2E Acc • 88.53% AUROC)",
+                        ms2["cv5_ucttt"],
+                        "#60a5fa",
+                    )
+                else:
+                    st.info("Chưa có file kết quả Multi-Task UC-TTT + NLI CV5.")
+        else:
+            with c_m1:
+                if ms2.get("ttt"):
+                    _render_stage2_card(
+                        "Multi-Task TTT Baseline (5-Fold LOEO)",
+                        "Không có User Credibility / Context3D / NLI",
+                        ms2["ttt"],
+                        "#94a3b8",
+                    )
+                else:
+                    st.info("Chưa có file kết quả Multi-Task TTT Baseline LOEO.")
+            with c_m2:
+                if ms2.get("ucttt"):
+                    uc_tag = ms2.get("ucttt_model_tag", "Multi-Task UC-TTT")
+                    uc_sub = (
+                        "2-Stage UC-TTT + NLI Crowd-Debunking + Credibility-Weighted SNA"
+                        if "2-Stage" in uc_tag
+                        else "User Credibility 12-d + Context3D + Gated Stance/Emotion"
+                    )
+                    _render_stage2_card(
+                        f"Mô hình Đề xuất Tầng 2 ({uc_tag})",
+                        uc_sub,
+                        ms2["ucttt"],
+                        "#60a5fa",
+                    )
+                else:
+                    st.info("Chưa có file kết quả Multi-Task UC-TTT LOEO.")
     else:
         st.info(
             f"**Nhãn Veracity thật của luồng này (PHEME):** `{gt_4name}` "

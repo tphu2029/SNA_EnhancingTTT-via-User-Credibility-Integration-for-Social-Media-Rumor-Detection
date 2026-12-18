@@ -897,6 +897,7 @@ class RumorDetectionDemoEngine:
         search_dirs = [
             self.root_dir / "results" / "misinformation",
             self.root_dir / "results" / "misinfo_outputs",
+            self.root_dir / "results" / "misinfo_cv5_outputs",
             self.root_dir / "results" / "stage2_misinformation",
         ]
         for sdir in search_dirs:
@@ -904,17 +905,19 @@ class RumorDetectionDemoEngine:
                 continue
             for res_file in sorted(sdir.glob("*_results.json")):
                 fname = res_file.name
-                slot = "ucttt" if "_ucttt_" in fname else ("ttt" if "_ttt_" in fname else None)
-                if slot is None:
+                is_cv5 = ("stratified_cv" in fname) or ("cv5" in sdir.name.lower())
+                base_slot = "ucttt" if "_ucttt_" in fname else ("ttt" if "_ttt_" in fname else None)
+                if base_slot is None:
                     continue
+                slot = f"cv5_{base_slot}" if is_cv5 else base_slot
                 try:
                     with open(res_file, "r", encoding="utf-8") as f:
                         summary = json.load(f)
                 except Exception:
                     continue
 
-                # Ưu tiên bản có đầy đủ nhất (ctx+stance > ucttt thuần) nếu cùng slot
-                if slot in self.misinfo_summary_meta and "_ctx_stance" not in fname:
+                # Ưu tiên bản có đầy đủ nhất (nli / ctx_stance > ucttt thuần) nếu cùng slot
+                if slot in self.misinfo_summary_meta and ("_nli_" not in fname and "_ctx_stance" not in fname):
                     continue
 
                 run_tag = summary.get("run_tag", fname.replace("_results.json", ""))
@@ -926,6 +929,7 @@ class RumorDetectionDemoEngine:
                     str(fl.get("fold_name", "")): float(fl.get("val_tuned_misinfo_threshold", 0.5))
                     for fl in summary.get("folds", [])
                 }
+                mean_thresh = float(np.mean(list(fold_thresh_by_event.values()))) if fold_thresh_by_event else 0.5
 
                 self.misinfo_summary_meta[slot] = {
                     "run_tag": run_tag,
@@ -933,6 +937,7 @@ class RumorDetectionDemoEngine:
                     "predictions_path": str(pred_file.relative_to(self.root_dir)).replace("\\", "/") if pred_file.exists() else "",
                     "summary": summary,
                     "fold_thresholds": fold_thresh_by_event,
+                    "mean_threshold": mean_thresh,
                     "hyperparameters": summary.get("hyperparameters", {}),
                 }
 
@@ -1085,14 +1090,17 @@ class RumorDetectionDemoEngine:
         misinfo_gt = extract_misinformation_binary_label(thread)
         telemetry = self.compute_thread_spread_telemetry(thread)
 
-        slot_preds: Dict[str, Optional[Dict[str, Any]]] = {"ucttt": None, "ttt": None}
+        slot_preds: Dict[str, Optional[Dict[str, Any]]] = {
+            "ucttt": None, "ttt": None, "cv5_ucttt": None, "cv5_ttt": None
+        }
 
-        for slot in ("ucttt", "ttt"):
+        for slot in ("ucttt", "ttt", "cv5_ucttt", "cv5_ttt"):
             meta = self.misinfo_summary_meta.get(slot) or {}
-            thresh = float((meta.get("fold_thresholds") or {}).get(event_name, 0.25))
+            default_th = float(meta.get("mean_threshold", 0.25))
+            thresh = float((meta.get("fold_thresholds") or {}).get(event_name, default_th))
 
-            # Ưu tiên 1: Live checkpoint inference (.pt)
-            loaded = self._load_misinfo_checkpoint_model(slot, fold_idx)
+            # Ưu tiên 1: Live checkpoint inference (.pt) — chỉ cho slot LOEO
+            loaded = self._load_misinfo_checkpoint_model(slot, fold_idx) if not slot.startswith("cv5_") else None
             if loaded is not None:
                 model, rel_path, cfg = loaded
                 if inputs is None:
@@ -1176,8 +1184,12 @@ class RumorDetectionDemoEngine:
                     "source_path": meta.get("predictions_path", ""),
                 }
 
+        cv5_avail = (slot_preds["cv5_ucttt"] is not None) or (slot_preds["cv5_ttt"] is not None)
+        loeo_avail = (slot_preds["ucttt"] is not None) or (slot_preds["ttt"] is not None)
         return {
-            "available": (slot_preds["ucttt"] is not None) or (slot_preds["ttt"] is not None),
+            "available": loeo_avail or cv5_avail,
+            "cv5_available": cv5_avail,
+            "loeo_available": loeo_avail,
             "ground_truth_veracity": v_gt,
             "ground_truth_veracity_name": VERACITY_3CLASS_NAMES[v_gt] if v_gt != IGNORE_VERACITY_INDEX else "Non-rumour",
             "ground_truth_4class": four_gt,
@@ -1185,7 +1197,10 @@ class RumorDetectionDemoEngine:
             "is_misinformation_gt": bool(misinfo_gt == 1),
             "ucttt": slot_preds["ucttt"],
             "ttt": slot_preds["ttt"],
+            "cv5_ucttt": slot_preds["cv5_ucttt"],
+            "cv5_ttt": slot_preds["cv5_ttt"],
             "ucttt_model_tag": (self.misinfo_summary_meta.get("ucttt") or {}).get("run_tag", "Multi-Task UC-TTT"),
+            "cv5_ucttt_model_tag": (self.misinfo_summary_meta.get("cv5_ucttt") or {}).get("run_tag", "Multi-Task UC-TTT + NLI (CV5)"),
             "using_real_nli": self.nli_scores is not None,
             "top_debunking_replies": get_top_debunking_replies(thread, nli_scores=self.nli_scores, top_k=3),
             "spread_telemetry": telemetry,
