@@ -170,6 +170,7 @@ def plot_early_misinfo_figure(time_results: Dict[str, Any], spread_stats: Dict[s
         ax2.text(b.get_x() + b.get_width() / 2, val + 0.4, f"{val:.1f}%\n(Vir={vir:.2f})", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
     ax2.set_xticks(np.arange(len(cls_names)))
     ax2.set_xticklabels(short_lbls)
+    ax2.set_ylim(0, max(cwc_vals) * 1.22)
     ax2.set_ylabel("Credibility-Weighted Contradiction (%)")
     ax2.set_title("B. Tín hiệu Bác bỏ có Trọng số Uy tín & Structural Virality")
     ax2.grid(True, axis="y", alpha=0.25)

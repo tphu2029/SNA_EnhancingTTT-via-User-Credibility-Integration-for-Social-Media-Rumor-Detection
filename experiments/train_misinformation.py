@@ -466,6 +466,8 @@ def parse_args():
                         help="Bổ sung 3 đặc trưng ngữ cảnh tương tác (log_delta_t_min, cos_sim_to_root, is_self_reply)")
     parser.add_argument("--use_stance", action="store_true", default=False,
                         help="Bổ sung 5 tín hiệu thái độ & cảm xúc Gated (support/deny/query/emotion/comment)")
+    parser.add_argument("--nli_path", type=str, default=None,
+                        help="Đường dẫn tới nli_stance_scores.pt (DeBERTa-v3-FEVER): khi truyền sẽ thay regex stance bằng 5-d NLI + Credibility-Weighted Debunking")
     parser.add_argument("--loss_weight_veracity", type=float, default=1.0,
                         help="Trọng số lambda của Veracity loss trong Multi-task: L = L_rumour + lambda * L_veracity")
     parser.add_argument("--veracity_weight_mode", type=str, choices=["sqrt", "balanced", "none"], default="sqrt",
@@ -547,9 +549,19 @@ def main():
     device = torch.device(args.device)
 
     use_user = not args.no_user_credibility
+    nli_scores = None
+    use_nli = False
+    if args.nli_path and os.path.exists(args.nli_path):
+        from src.data.misinfo_features import load_nli_scores
+        nli_scores = load_nli_scores(args.nli_path)
+        use_nli = True
+        args.use_stance = True
     effective_user_dim = args.user_input_dim + (INTERACTION_DIM if args.use_interaction_features else 0)
     backbone_tag = "ucttt" if use_user else "ttt"
-    variant_suffix = ("_ctx" if args.use_interaction_features else "") + ("_stance" if args.use_stance else "")
+    variant_suffix = (
+        ("_ctx" if args.use_interaction_features else "")
+        + ("_nli" if use_nli else ("_stance" if args.use_stance else ""))
+    )
     run_tag = f"{args.task}_{backbone_tag}_{args.fusion_type}{variant_suffix}_{args.eval_protocol}_e{args.events_mode}"
 
     print("=" * 84)
@@ -557,7 +569,7 @@ def main():
     print("=" * 84)
     print(f"Device: {device} ({torch.cuda.get_device_name(0) if torch.cuda.is_available() and device.type == 'cuda' else 'CPU'})")
     print(f"Task: {args.task} | Protocol: {args.eval_protocol} | Backbone: {backbone_tag.upper()} (user={use_user}, dim={effective_user_dim})")
-    print(f"Features: Context3D={args.use_interaction_features} | Stance5D={args.use_stance} | WeightMode={args.veracity_weight_mode} | Focal={args.use_focal_loss}")
+    print(f"Features: Context3D={args.use_interaction_features} | Stance5D={args.use_stance} | RealNLI={use_nli} ({len(nli_scores) if nli_scores else 0} pairs) | WeightMode={args.veracity_weight_mode} | Focal={args.use_focal_loss}")
 
     os.makedirs(args.output_dir, exist_ok=True)
     ckpt_dir = str(ROOT / "results/checkpoints/misinformation")
@@ -612,6 +624,7 @@ def main():
             window_mode=args.window_mode,
             use_stance=args.use_stance,
             use_interaction_features=args.use_interaction_features,
+            nli_scores=nli_scores,
         )
         train_loader = DataLoader(PHEMETreeDataset(train_threads, embeddings, **ds_kwargs), batch_size=args.batch_size, shuffle=True, collate_fn=collate_tree_batch)
         val_loader = DataLoader(PHEMETreeDataset(val_threads, embeddings, **ds_kwargs), batch_size=args.batch_size, shuffle=False, collate_fn=collate_tree_batch)
