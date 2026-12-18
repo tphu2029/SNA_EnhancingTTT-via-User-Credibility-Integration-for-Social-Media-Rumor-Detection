@@ -16,7 +16,23 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.data.dataset import build_tree, paper_time_windows, _parse_time
+from src.data.interaction_features import extract_interaction_features, INTERACTION_DIM
+from src.data.misinfo_features import (
+    compute_structural_virality,
+    get_top_debunking_replies,
+    load_nli_scores,
+)
+from src.data.stance_signals import stance_vector, STANCE_DIM
 from src.data.user_feature_builder import UserCredibilityExtractor as TrainUserExtractor
+from src.data.veracity_labels import (
+    IGNORE_VERACITY_INDEX,
+    VERACITY_3CLASS_NAMES,
+    VERACITY_4CLASS_NAMES,
+    extract_four_class_label,
+    extract_misinformation_binary_label,
+    extract_veracity_label,
+)
+from src.models.multitask_ucttt import MultiTaskUCTTT
 from src.models.ucttt_classifier import UserCredibilityTemporalTreeTransformer
 from demo.utils import UserCredibilityExtractor, TextEmbeddingExtractor, parse_twitter_datetime
 
@@ -106,6 +122,13 @@ class RumorDetectionDemoEngine:
         self.model_cache: Dict[int, Tuple[UserCredibilityTemporalTreeTransformer, UserCredibilityTemporalTreeTransformer]] = {}
         # Ablation checkpoint cache: (variant_key, event_name) -> (model, checkpoint_rel_path)
         self.ablation_cache: Dict[Tuple[str, str], Tuple[UserCredibilityTemporalTreeTransformer, str]] = {}
+        # Stage-2 Misinformation / Veracity caches (tự động nạp khi có file từ Kaggle)
+        self.misinfo_oof_preds: Dict[str, Dict[str, Dict[str, Any]]] = {}
+        self.misinfo_summary_meta: Dict[str, Dict[str, Any]] = {}
+        self.misinfo_ckpt_cache: Dict[Tuple[str, int], Tuple[MultiTaskUCTTT, str, Dict[str, Any]]] = {}
+        self.misinfo_spread_data: Optional[Dict[str, Any]] = None
+        self.nli_scores: Optional[Dict[str, np.ndarray]] = None
+        self._misinfo_scanned: bool = False
 
     def load_data(self):
         """Tải dữ liệu PHEME đã tiền xử lý và precomputed BERT embeddings."""
@@ -467,7 +490,8 @@ class RumorDetectionDemoEngine:
                 "status": impact_status,
                 "title": impact_title,
                 "description": impact_desc,
-            }
+            },
+            "misinformation_stage2": self.predict_misinformation_stage2(thread, fold_idx=fold_idx, inputs=inputs),
         }
 
     def get_ablation_benchmark_data(self) -> Dict[str, Any]:
@@ -837,3 +861,341 @@ class RumorDetectionDemoEngine:
             self.predict_ablation_variant(thread, vk, fold_idx=fold_idx, inputs=inputs)
             for vk in order
         ]
+
+    # =========================================================================
+    # TẦNG 2: PHÁT HIỆN THÔNG TIN SAI LỆCH (MISINFORMATION / VERACITY VERIFICATION)
+    # =========================================================================
+    def load_misinformation_artifacts(self, force_reload: bool = False) -> Dict[str, Any]:
+        """Tự động quét kết quả & checkpoint Tầng 2 (Multi-Task UC-TTT & TTT) trong results/misinformation/."""
+        if self._misinfo_scanned and not force_reload:
+            return self.misinfo_summary_meta
+
+        self.misinfo_oof_preds = {}
+        self.misinfo_summary_meta = {}
+        if force_reload:
+            self.misinfo_ckpt_cache = {}
+
+        # 1. Tải thống kê Spread of Misinformation & điểm NLI Crowd-Debunking (nếu có)
+        spread_path = self.root_dir / "results" / "misinformation_spread_analysis.json"
+        if spread_path.exists():
+            try:
+                with open(spread_path, "r", encoding="utf-8") as f:
+                    self.misinfo_spread_data = json.load(f)
+            except Exception:
+                self.misinfo_spread_data = None
+
+        nli_path = self.root_dir / "data" / "processed" / "nli_stance_scores.pt"
+        if nli_path.exists():
+            try:
+                self.nli_scores = load_nli_scores(str(nli_path))
+            except Exception:
+                self.nli_scores = None
+        else:
+            self.nli_scores = None
+
+        # 2. Quét các file *_results.json và *_predictions.json từ Kaggle / Stage-2 NLI Benchmark
+        search_dirs = [
+            self.root_dir / "results" / "misinformation",
+            self.root_dir / "results" / "misinfo_outputs",
+            self.root_dir / "results" / "stage2_misinformation",
+        ]
+        for sdir in search_dirs:
+            if not sdir.exists():
+                continue
+            for res_file in sorted(sdir.glob("*_results.json")):
+                fname = res_file.name
+                slot = "ucttt" if "_ucttt_" in fname else ("ttt" if "_ttt_" in fname else None)
+                if slot is None:
+                    continue
+                try:
+                    with open(res_file, "r", encoding="utf-8") as f:
+                        summary = json.load(f)
+                except Exception:
+                    continue
+
+                # Ưu tiên bản có đầy đủ nhất (ctx+stance > ucttt thuần) nếu cùng slot
+                if slot in self.misinfo_summary_meta and "_ctx_stance" not in fname:
+                    continue
+
+                run_tag = summary.get("run_tag", fname.replace("_results.json", ""))
+                pred_file = sdir / f"{run_tag}_predictions.json"
+                if not pred_file.exists():
+                    pred_file = res_file.with_name(fname.replace("_results.json", "_predictions.json"))
+
+                fold_thresh_by_event = {
+                    str(fl.get("fold_name", "")): float(fl.get("val_tuned_misinfo_threshold", 0.5))
+                    for fl in summary.get("folds", [])
+                }
+
+                self.misinfo_summary_meta[slot] = {
+                    "run_tag": run_tag,
+                    "results_path": str(res_file.relative_to(self.root_dir)).replace("\\", "/"),
+                    "predictions_path": str(pred_file.relative_to(self.root_dir)).replace("\\", "/") if pred_file.exists() else "",
+                    "summary": summary,
+                    "fold_thresholds": fold_thresh_by_event,
+                    "hyperparameters": summary.get("hyperparameters", {}),
+                }
+
+                if pred_file.exists():
+                    try:
+                        with open(pred_file, "r", encoding="utf-8") as f:
+                            pred_list = json.load(f)
+                        self.misinfo_oof_preds[slot] = {str(p["thread_id"]): p for p in pred_list}
+                    except Exception:
+                        pass
+
+        # 2b. Ưu tiên nạp kết quả Tầng 2 nâng cấp NLI Crowd-Debunking (stage2_best_ucttt_nli_predictions.json) nếu có
+        s2_dir = self.root_dir / "results" / "stage2_misinformation"
+        s2_pred = s2_dir / "stage2_best_ucttt_nli_predictions.json"
+        s2_res = s2_dir / "stage2_benchmark_results.json"
+        if s2_pred.exists():
+            try:
+                with open(s2_pred, "r", encoding="utf-8") as f:
+                    pred_list = json.load(f)
+                fold_th = {}
+                best_mk = "hybrid_bert_sna_nli"
+                if s2_res.exists():
+                    with open(s2_res, "r", encoding="utf-8") as f:
+                        bm = json.load(f)
+                    best_mk = bm.get("best_e2e_model") or best_mk
+                    fold_th = (bm.get("task_c_end_to_end_2stage", {}).get(best_mk, {}) or {}).get("fold_thresholds", {})
+                self.misinfo_oof_preds["ucttt"] = {str(p["thread_id"]): p for p in pred_list}
+                self.misinfo_summary_meta["ucttt"] = {
+                    "run_tag": f"2-Stage UC-TTT + {best_mk}",
+                    "results_path": str(s2_res.relative_to(self.root_dir)).replace("\\", "/") if s2_res.exists() else "",
+                    "predictions_path": str(s2_pred.relative_to(self.root_dir)).replace("\\", "/"),
+                    "summary": {},
+                    "fold_thresholds": fold_th,
+                    "hyperparameters": {"use_nli": self.nli_scores is not None},
+                }
+            except Exception:
+                pass
+
+        self._misinfo_scanned = True
+        return self.misinfo_summary_meta
+
+    def _find_misinfo_checkpoint(self, slot: str, fold_idx: int) -> Optional[Path]:
+        """Tìm file checkpoint .pt của Multi-Task Misinformation cho slot ('ucttt' hoặc 'ttt') và fold_idx."""
+        ckpt_dir = self.root_dir / "results" / "checkpoints" / "misinformation"
+        if not ckpt_dir.exists():
+            return None
+        cands = sorted(ckpt_dir.glob(f"multitask_{slot}_*_fold_{fold_idx}.pt"))
+        if not cands:
+            return None
+        # Ưu tiên bản có ctx_stance nếu tồn tại nhiều biến thể
+        for c in cands:
+            if "_ctx_stance_" in c.name:
+                return c
+        return cands[0]
+
+    def _load_misinfo_checkpoint_model(
+        self, slot: str, fold_idx: int
+    ) -> Optional[Tuple[MultiTaskUCTTT, str, Dict[str, Any]]]:
+        cache_key = (slot, fold_idx)
+        if cache_key in self.misinfo_ckpt_cache:
+            return self.misinfo_ckpt_cache[cache_key]
+
+        ckpt_path = self._find_misinfo_checkpoint(slot, fold_idx)
+        if ckpt_path is None:
+            return None
+
+        meta_hp = (self.misinfo_summary_meta.get(slot) or {}).get("hyperparameters", {})
+        fname = ckpt_path.name
+        use_user = bool(meta_hp.get("use_user_credibility", slot == "ucttt"))
+        use_ctx = bool(meta_hp.get("use_interaction_features", "_ctx" in fname))
+        use_stance = bool(meta_hp.get("use_stance", "_stance" in fname))
+        user_dim = int(meta_hp.get("user_input_dim", 12 + (INTERACTION_DIM if use_ctx else 0)))
+
+        model = MultiTaskUCTTT(
+            text_input_dim=768,
+            user_input_dim=user_dim,
+            d_model=int(meta_hp.get("d_model", 768)),
+            nhead=int(meta_hp.get("nhead", 12)),
+            num_tree_layers=int(meta_hp.get("num_tree_layers", 6)),
+            num_time_windows=8,
+            gru_hidden_dim=128,
+            fc_hidden_dim=600,
+            veracity_hidden_dim=384,
+            num_veracity_classes=3,
+            use_user_credibility=use_user,
+            fusion_type=str(meta_hp.get("fusion_type", "gated")),
+            window_aggregation="cumulative",
+            use_stance=use_stance,
+        ).to(self.device)
+
+        ckpt = torch.load(ckpt_path, map_location=self.device, weights_only=False)
+        state = ckpt["model_state_dict"] if isinstance(ckpt, dict) and "model_state_dict" in ckpt else ckpt
+        model.load_state_dict(state)
+        model.eval()
+
+        rel_path = str(ckpt_path.relative_to(self.root_dir)).replace("\\", "/")
+        cfg = {"use_user": use_user, "use_ctx": use_ctx, "use_stance": use_stance}
+        self.misinfo_ckpt_cache[cache_key] = (model, rel_path, cfg)
+        return model, rel_path, cfg
+
+    def compute_thread_spread_telemetry(self, thread: Dict[str, Any]) -> Dict[str, Any]:
+        """Tính nhanh chỉ số lan truyền & thái độ phản biện (Deny/Query/Emotion/Δt) của luồng hiện tại."""
+        src = thread["source_tweet"]
+        reacs = list(thread.get("reactions", []))
+        nodes = [src] + reacs
+        parent, depths, _ = build_tree(nodes, thread.get("edges", []))
+        times = np.array([_parse_time(x.get("created_at")) for x in nodes], dtype=np.float64)
+        dt_min = np.maximum((times[1:] - times[0]) / 60.0, 0.0) if len(times) > 1 else np.array([0.0])
+        virality = compute_structural_virality(parent)
+
+        stance_sum = np.zeros(STANCE_DIM, dtype=np.float64)
+        for r in reacs:
+            stance_sum += stance_vector(r.get("text", ""), is_source=False)
+        n_r = max(len(reacs), 1)
+        return {
+            "num_reactions": len(reacs),
+            "max_depth": int(depths.max()) if len(depths) > 0 else 0,
+            "structural_virality": round(float(virality), 2),
+            "median_reply_min": round(float(np.median(dt_min)), 1),
+            "deny_count": int(stance_sum[1]),
+            "query_count": int(stance_sum[2]),
+            "emotion_count": int(stance_sum[3]),
+            "deny_pct": round(float(stance_sum[1] / n_r * 100.0), 2),
+            "query_pct": round(float(stance_sum[2] / n_r * 100.0), 2),
+            "support_pct": round(float(stance_sum[0] / n_r * 100.0), 2),
+            "emotion_pct": round(float(stance_sum[3] / n_r * 100.0), 2),
+        }
+
+    def predict_misinformation_stage2(
+        self,
+        thread: Dict[str, Any],
+        fold_idx: Optional[int] = None,
+        inputs: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        """Suy luận Tầng 2: Misinformation / Veracity (False / True / Unverified) + P(Misinformation).
+
+        Ưu tiên: (1) Suy luận trực tiếp từ checkpoint MultiTaskUCTTT (.pt) nếu có;
+                 (2) Nạp xác suất Out-of-Fold thật từ *_predictions.json (Kaggle);
+                 (3) Nếu chưa nạp kết quả Kaggle, vẫn trả về nhãn thật PHEME Veracity & Spread telemetry.
+        """
+        self.load_misinformation_artifacts(force_reload=False)
+
+        tid = str(thread.get("thread_id", ""))
+        event_name = thread.get("event") or FOLD_EVENT_MAP.get(fold_idx if fold_idx is not None else 3, "ottawashooting")
+        if fold_idx is None:
+            fold_idx = EVENT_FOLD_MAP.get(event_name, 3)
+
+        v_gt = extract_veracity_label(thread)
+        four_gt = extract_four_class_label(thread)
+        misinfo_gt = extract_misinformation_binary_label(thread)
+        telemetry = self.compute_thread_spread_telemetry(thread)
+
+        slot_preds: Dict[str, Optional[Dict[str, Any]]] = {"ucttt": None, "ttt": None}
+
+        for slot in ("ucttt", "ttt"):
+            meta = self.misinfo_summary_meta.get(slot) or {}
+            thresh = float((meta.get("fold_thresholds") or {}).get(event_name, 0.25))
+
+            # Ưu tiên 1: Live checkpoint inference (.pt)
+            loaded = self._load_misinfo_checkpoint_model(slot, fold_idx)
+            if loaded is not None:
+                model, rel_path, cfg = loaded
+                if inputs is None:
+                    inputs = self._prepare_thread_tensors(thread)
+                u_feat = inputs["user_features"]
+                if cfg["use_ctx"]:
+                    inter_np = extract_interaction_features(
+                        inputs["nodes"], inputs["timestamps"], inputs["text_features"][0].detach().cpu()
+                    )
+                    inter_t = torch.from_numpy(inter_np).unsqueeze(0).to(self.device)
+                    u_feat = torch.cat([u_feat, inter_t], dim=-1)
+
+                stance_t = None
+                if cfg["use_stance"]:
+                    st_np = np.stack([
+                        stance_vector(x.get("text", ""), is_source=(i == 0))
+                        for i, x in enumerate(inputs["nodes"])
+                    ])
+                    stance_t = torch.from_numpy(st_np).unsqueeze(0).to(self.device)
+
+                with torch.no_grad():
+                    out = model(
+                        text_features=inputs["text_features"],
+                        depths=inputs["depths"],
+                        user_features=u_feat if cfg["use_user"] else None,
+                        time_window_assignments=inputs["time_window_assignments"],
+                        adj_mask=inputs["adj_mask"],
+                        node_padding_mask=inputs["node_padding_mask"],
+                        num_windows=inputs["num_windows"],
+                        stance_features=stance_t,
+                    )
+                    probs = MultiTaskUCTTT.compute_joint_probabilities(out["rumour_logits"], out["veracity_logits"])
+
+                rp = probs["rumour_probs"][0].cpu().numpy()
+                vp = probs["veracity_cond_probs"][0].cpu().numpy()
+                fp = probs["four_class_probs"][0].cpu().numpy()
+                p_misinfo = float(probs["misinfo_joint_prob"][0].item())
+                v_pred = int(np.argmax(vp))
+                f_pred = int(np.argmax(fp))
+                slot_preds[slot] = {
+                    "p_rumour": float(rp[1]),
+                    "p_false_given_rumour": float(vp[0]),
+                    "p_true_given_rumour": float(vp[1]),
+                    "p_unverified_given_rumour": float(vp[2]),
+                    "p_misinfo_joint": p_misinfo,
+                    "veracity_pred": v_pred,
+                    "veracity_pred_name": VERACITY_3CLASS_NAMES[v_pred],
+                    "four_class_pred": f_pred,
+                    "four_class_pred_name": VERACITY_4CLASS_NAMES[f_pred],
+                    "misinfo_pred": int(p_misinfo >= thresh),
+                    "threshold": thresh,
+                    "source_type": "live_checkpoint",
+                    "source_path": rel_path,
+                }
+                continue
+
+            # Ưu tiên 2: Out-of-fold predictions thật từ Kaggle (*_predictions.json)
+            oof_map = self.misinfo_oof_preds.get(slot)
+            if oof_map and tid in oof_map:
+                rec = oof_map[tid]
+                vp = [
+                    float(rec["p_false_given_rumour"]),
+                    float(rec["p_true_given_rumour"]),
+                    float(rec["p_unverified_given_rumour"]),
+                ]
+                v_pred = int(np.argmax(vp))
+                f_pred = int(rec.get("four_class_pred", 0))
+                slot_preds[slot] = {
+                    "p_rumour": float(rec["p_rumour"]),
+                    "p_false_given_rumour": vp[0],
+                    "p_true_given_rumour": vp[1],
+                    "p_unverified_given_rumour": vp[2],
+                    "p_misinfo_joint": float(rec["p_misinfo_joint"]),
+                    "veracity_pred": v_pred,
+                    "veracity_pred_name": VERACITY_3CLASS_NAMES[v_pred],
+                    "four_class_pred": f_pred,
+                    "four_class_pred_name": VERACITY_4CLASS_NAMES[f_pred],
+                    "misinfo_pred": int(rec["misinfo_pred"]),
+                    "threshold": thresh,
+                    "source_type": "oof_predictions",
+                    "source_path": meta.get("predictions_path", ""),
+                }
+
+        return {
+            "available": (slot_preds["ucttt"] is not None) or (slot_preds["ttt"] is not None),
+            "ground_truth_veracity": v_gt,
+            "ground_truth_veracity_name": VERACITY_3CLASS_NAMES[v_gt] if v_gt != IGNORE_VERACITY_INDEX else "Non-rumour",
+            "ground_truth_4class": four_gt,
+            "ground_truth_4class_name": VERACITY_4CLASS_NAMES[four_gt],
+            "is_misinformation_gt": bool(misinfo_gt == 1),
+            "ucttt": slot_preds["ucttt"],
+            "ttt": slot_preds["ttt"],
+            "ucttt_model_tag": (self.misinfo_summary_meta.get("ucttt") or {}).get("run_tag", "Multi-Task UC-TTT"),
+            "using_real_nli": self.nli_scores is not None,
+            "top_debunking_replies": get_top_debunking_replies(thread, nli_scores=self.nli_scores, top_k=3),
+            "spread_telemetry": telemetry,
+            "spread_benchmark": self.misinfo_spread_data,
+        }
+
+    def get_misinformation_benchmark_data(self) -> Dict[str, Any]:
+        """Trả về kết quả đối chứng Multi-Task Misinformation (nếu có) + bảng Spread of Misinformation."""
+        self.load_misinformation_artifacts(force_reload=False)
+        return {
+            "models": self.misinfo_summary_meta,
+            "spread_analysis": self.misinfo_spread_data,
+        }

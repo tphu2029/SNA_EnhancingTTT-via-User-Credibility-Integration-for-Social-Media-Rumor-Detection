@@ -181,3 +181,54 @@ def test_multitask_train_and_eval_smoke():
     assert ev["resolved_veracity_metrics"]["auroc"] is not None
     assert ev["misinfo_e2e_metrics"]["auroc"] is not None
     assert len(ev["predictions"]) == len(threads)
+
+
+def test_demo_stage2_auto_loads_kaggle_predictions(tmp_path):
+    """Kiểm chứng Demo engine tự nạp file *_results.json + *_predictions.json từ Kaggle ngay khi giải nén."""
+    import json
+    from demo.inference_engine import RumorDetectionDemoEngine
+
+    th = _make_thread("544380899639689216", 1, {"is_rumour": "rumour", "misinformation": "1", "true": "0"}, event="sydneysiege")
+    mis_dir = tmp_path / "results" / "misinformation"
+    mis_dir.mkdir(parents=True)
+
+    run_tag = "multitask_ucttt_gated_ctx_stance_loeo_e5"
+    (mis_dir / f"{run_tag}_results.json").write_text(
+        json.dumps({
+            "run_tag": run_tag,
+            "hyperparameters": {"use_user_credibility": True, "use_interaction_features": True, "use_stance": True},
+            "folds": [{"fold_name": "sydneysiege", "val_tuned_misinfo_threshold": 0.28}],
+        }),
+        encoding="utf-8",
+    )
+    (mis_dir / f"{run_tag}_predictions.json").write_text(
+        json.dumps([{
+            "thread_id": "544380899639689216",
+            "event": "sydneysiege",
+            "rumour_true": 1,
+            "veracity_true": 0,
+            "four_class_true": 1,
+            "misinfo_true": 1,
+            "p_rumour": 0.82,
+            "p_false_given_rumour": 0.65,
+            "p_true_given_rumour": 0.25,
+            "p_unverified_given_rumour": 0.10,
+            "p_misinfo_joint": 0.533,
+            "four_class_pred": 1,
+            "misinfo_pred": 1,
+        }]),
+        encoding="utf-8",
+    )
+
+    eng = RumorDetectionDemoEngine(device="cpu")
+    eng.root_dir = tmp_path
+    res = eng.predict_misinformation_stage2(th, fold_idx=4)
+
+    assert res["available"] is True
+    assert res["is_misinformation_gt"] is True
+    assert res["ucttt"] is not None
+    assert abs(res["ucttt"]["p_misinfo_joint"] - 0.533) < 1e-6
+    assert res["ucttt"]["misinfo_pred"] == 1
+    assert res["ucttt"]["threshold"] == 0.28
+    assert res["spread_telemetry"]["deny_count"] == 1
+    assert res["spread_telemetry"]["query_count"] == 1

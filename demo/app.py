@@ -16,6 +16,7 @@ if str(ROOT) not in sys.path:
 from demo.inference_engine import RumorDetectionDemoEngine, EVENT_FOLD_MAP, LABEL_NAMES
 from demo.preset_cases import PRESET_CASES
 from demo.utils import parse_twitter_datetime, UserCredibilityExtractor
+from src.data.veracity_labels import extract_four_class_label
 
 # Cấu hình trang Streamlit
 st.set_page_config(
@@ -144,12 +145,12 @@ def render_header():
     st.markdown(f"""
     <div class="main-header">
         <div style="display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
-            <span class="badge-pill" style="font-weight: 700; color: #60a5fa;">HỆ THỐNG ĐỐI CHỨNG THỰC NGHIỆM</span>
-            <span class="badge-pill" style="color: #34d399; font-weight: 600;">PHEME v5 (5,447 LUỒNG • 5-FOLD LOEO)</span>
-            <span class="badge-pill" style="color: #a78bfa; font-weight: 600;">55 CHECKPOINTS ĐÃ XÁC THỰC (11 MÔ HÌNH GATED)</span>
+            <span class="badge-pill" style="font-weight: 700; color: #60a5fa;">HỆ THỐNG 2 TẦNG: RUMOUR → MISINFORMATION</span>
+            <span class="badge-pill" style="color: #34d399; font-weight: 600;">PHEME v5 (5,447 LUỒNG • 360 MISINFO / 963 TRUE / 540 UNVERIFIED)</span>
+            <span class="badge-pill" style="color: #a78bfa; font-weight: 600;">55 CHECKPOINTS TẦNG 1 + MULTI-TASK VERACITY TẦNG 2</span>
         </div>
-        <h1>Phát Hiện Tin Đồn Mạng Xã Hội: UC-TTT (Gated) vs. TTT Baseline</h1>
-        <p>Đánh giá đối chứng trực tiếp giữa <b>Temporal Tree Transformer (Wu et al., PLOS ONE 2025 — 67.40% Mean F1)</b> và mô hình đề xuất <b>UC-TTT Full Gated (72.54% Mean Acc / 69.65% Mean F1)</b> tích hợp 12 đặc trưng uy tín người dùng trên từng nút cây.</p>
+        <h1>Phát Hiện Tin Đồn &amp; Thông Tin Sai Lệch: UC-TTT (Gated) vs. TTT Baseline</h1>
+        <p>Hệ thống đối chứng 2 tầng trên chuẩn PHEME v5: <b>Tầng 1 (Rumour Detection)</b> giữa TTT Baseline (67.40% F1) và <b>UC-TTT Full Gated (72.54% Acc / 69.65% F1)</b>; kết hợp <b>Tầng 2 (Misinformation / Veracity Verification)</b> phân tách <i>False (Misinformation) / True / Unverified</i> qua kiến trúc <b>Multi-Task UC-TTT</b>.</p>
         <div class="badge-bar">
             <span class="badge-pill">BERT-base (768-d max-pool)</span>
             <span class="badge-pill">Tree Transformer (6L / 12H)</span>
@@ -180,6 +181,9 @@ def main():
         ]
     )
     st.sidebar.caption("Phạm vi đối chuẩn: Tập PHEME v5 chuẩn hóa (5,447 luồng tiếng Anh, min_reactions ≥ 1, đánh giá 5-Fold LOEO).")
+    if st.sidebar.button("Quét lại kết quả Tầng 2 (Misinformation)", use_container_width=True):
+        engine.load_misinformation_artifacts(force_reload=True)
+        st.rerun()
 
     selected_thread = None
     active_fold = 3
@@ -237,11 +241,28 @@ def main():
         threads_in_event = engine.get_threads_for_event(event_name, min_replies=1)
         st.sidebar.write(f"Số lượng threads chuẩn (≥1 phản hồi): **{len(threads_in_event)}**")
         
-        filter_label = st.sidebar.selectbox("Lọc theo nhãn:", ["Tất cả", "Chỉ Tin đồn (Rumour)", "Chỉ Tin xác thực (Non-rumour)"])
-        if filter_label == "Chỉ Tin đồn (Rumour)":
+        filter_label = st.sidebar.selectbox(
+            "Lọc theo nhãn thực tế (PHEME Veracity):",
+            [
+                "Tất cả",
+                "Chỉ Tin sai lệch — Misinformation (False)",
+                "Chỉ Tin đồn đúng sự thật (True Rumour)",
+                "Chỉ Tin đồn chưa kiểm chứng (Unverified)",
+                "Chỉ Tin đồn (Tất cả Rumour)",
+                "Chỉ Tin xác thực (Non-rumour)",
+            ],
+        )
+        if filter_label == "Chỉ Tin sai lệch — Misinformation (False)":
+            threads_in_event = [th for th in threads_in_event if extract_four_class_label(th) == 1]
+        elif filter_label == "Chỉ Tin đồn đúng sự thật (True Rumour)":
+            threads_in_event = [th for th in threads_in_event if extract_four_class_label(th) == 2]
+        elif filter_label == "Chỉ Tin đồn chưa kiểm chứng (Unverified)":
+            threads_in_event = [th for th in threads_in_event if extract_four_class_label(th) == 3]
+        elif filter_label == "Chỉ Tin đồn (Tất cả Rumour)":
             threads_in_event = [th for th in threads_in_event if th["label"] == 1]
         elif filter_label == "Chỉ Tin xác thực (Non-rumour)":
             threads_in_event = [th for th in threads_in_event if th["label"] == 0]
+        st.sidebar.caption(f"Khớp bộ lọc hiện tại: **{len(threads_in_event)}** luồng")
             
         thread_options = [
             f"ID: {th['thread_id']} | @{(th['source_tweet'].get('raw_user') or th['source_tweet'].get('user') or {}).get('screen_name', 'user')} ({len(th['reactions'])} phản hồi)"
@@ -310,6 +331,13 @@ def main():
         
     with col_claim:
         gt_col = "#f87171" if results["ground_truth"] == 1 else "#34d399"
+        ms2_head = results.get("misinformation_stage2", {})
+        ver_gt_name = ms2_head.get("ground_truth_4class_name", results["ground_truth_name"])
+        ver_gt_col = (
+            "#ef4444" if ms2_head.get("ground_truth_4class") == 1
+            else ("#38bdf8" if ms2_head.get("ground_truth_4class") == 2
+                  else ("#f59e0b" if ms2_head.get("ground_truth_4class") == 3 else "#34d399"))
+        )
         st.markdown(f"""
         <div class="ui-card">
             <div class="ui-card-title">Nội dung bài đăng gốc (Source Claim)</div>
@@ -317,7 +345,8 @@ def main():
             <div style="display: flex; gap: 20px; font-size: 13px; flex-wrap: wrap; margin-bottom: 10px;">
                 <span><b>Thời điểm:</b> {src['created_at']}</span>
                 <span><b>Sự kiện:</b> {results['event']}</span>
-                <span><b>Nhãn thực tế:</b> <b style="color: {gt_col};">{results['ground_truth_name']}</b></span>
+                <span><b>Tầng 1 (Rumour):</b> <b style="color: {gt_col};">{results['ground_truth_name']}</b></span>
+                <span><b>Tầng 2 (Veracity):</b> <b style="color: {ver_gt_col};">{ver_gt_name}</b></span>
             </div>
             <div class="ui-subbox" style="display: flex; gap: 22px; font-size: 13px; flex-wrap: wrap;">
                 <span><b>Tổng số nút (Nodes):</b> {results['num_nodes']}</span>
@@ -519,6 +548,147 @@ def main():
                 for item in all_11
             ])
             st.dataframe(df_11, use_container_width=True, hide_index=True)
+
+    # =========================================================================
+    # MỤC 2B: TẦNG 2 — KIỂM CHỨNG THÔNG TIN SAI LỆCH (MISINFORMATION / VERACITY)
+    # =========================================================================
+    st.subheader("2b. Tầng 2 — Phát hiện Thông tin Sai lệch (Misinformation / Veracity — Multi-Task UC-TTT)")
+    ms2 = results.get("misinformation_stage2", {})
+    telem = ms2.get("spread_telemetry", {})
+    gt_misinfo = ms2.get("is_misinformation_gt", False)
+    gt_4name = ms2.get("ground_truth_4class_name", "Non-rumour")
+
+    if ms2.get("available"):
+        def _render_stage2_card(title: str, subtitle: str, pred_obj: dict, accent: str):
+            p_f = pred_obj["p_false_given_rumour"] * 100.0
+            p_t = pred_obj["p_true_given_rumour"] * 100.0
+            p_u = pred_obj["p_unverified_given_rumour"] * 100.0
+            p_m = pred_obj["p_misinfo_joint"] * 100.0
+            is_alert = bool(pred_obj["misinfo_pred"] == 1)
+            alert_color = "#ef4444" if is_alert else "#34d399"
+            alert_text = "CẢNH BÁO MISINFORMATION (SAI LỆCH)" if is_alert else "Không phải tin sai lệch"
+            ok_misinfo = (is_alert == gt_misinfo)
+            ok_html = (
+                '<span style="color:#34d399; font-weight:700;">Khớp nhãn Misinformation thật</span>'
+                if ok_misinfo
+                else '<span style="color:#f87171; font-weight:700;">Chưa khớp nhãn Misinformation thật</span>'
+            )
+            src_label = "Checkpoint sống (.pt)" if pred_obj["source_type"] == "live_checkpoint" else "Out-of-Fold LOEO thật (Kaggle)"
+            st.markdown(f"""
+            <div class="ui-card" style="border-top: 4px solid {accent};">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                    <div>
+                        <div style="font-weight:700; font-size:15px; color:{accent};">{title}</div>
+                        <div class="muted-note">{subtitle}</div>
+                    </div>
+                    <span style="background:{alert_color}26; color:{alert_color}; padding:4px 12px; border-radius:16px; font-weight:700; font-size:12.5px;">
+                        {alert_text}
+                    </span>
+                </div>
+                <div class="ui-subbox" style="margin:12px 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <span><b>Xác suất Tin sai lệch toàn cục</b> <code>P(R) × P(False|R)</code>:</span>
+                    <span style="font-size:18px; font-weight:800; color:{alert_color};">{p_m:.2f}%</span>
+                </div>
+                <div style="margin:8px 0; font-size:13px;">
+                    <div style="display:flex; justify-content:space-between;"><span>Head 2 — P(False / Misinformation | Rumour):</span><b style="color:#ef4444;">{p_f:.2f}%</b></div>
+                    <div class="progress-track"><div style="background:#ef4444; width:{p_f}%; height:100%;"></div></div>
+                </div>
+                <div style="margin:8px 0; font-size:13px;">
+                    <div style="display:flex; justify-content:space-between;"><span>Head 2 — P(True Rumour | Rumour):</span><b style="color:#38bdf8;">{p_t:.2f}%</b></div>
+                    <div class="progress-track"><div style="background:#38bdf8; width:{p_t}%; height:100%;"></div></div>
+                </div>
+                <div style="margin:8px 0; font-size:13px;">
+                    <div style="display:flex; justify-content:space-between;"><span>Head 2 — P(Unverified | Rumour):</span><b style="color:#f59e0b;">{p_u:.2f}%</b></div>
+                    <div class="progress-track"><div style="background:#f59e0b; width:{p_u}%; height:100%;"></div></div>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:12.5px; flex-wrap:wrap; gap:6px;">
+                    <span>Kết luận 4 lớp: <b>{pred_obj['four_class_pred_name']}</b> &nbsp;|&nbsp; {ok_html}</span>
+                    <span class="muted-note">Ngưỡng val: {pred_obj['threshold']*100:.1f}% • {src_label}</span>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+
+        c_m1, c_m2 = st.columns(2)
+        with c_m1:
+            if ms2.get("ttt"):
+                _render_stage2_card(
+                    "Multi-Task TTT Baseline (Tầng 2)",
+                    "Không có User Credibility / Context3D / Stance",
+                    ms2["ttt"],
+                    "#94a3b8",
+                )
+            else:
+                st.info("Chưa có file kết quả Multi-Task TTT Baseline trong `results/misinformation/`.")
+        with c_m2:
+            if ms2.get("ucttt"):
+                uc_tag = ms2.get("ucttt_model_tag", "Multi-Task UC-TTT")
+                uc_sub = (
+                    "2-Stage UC-TTT + NLI Crowd-Debunking + Credibility-Weighted SNA"
+                    if "2-Stage" in uc_tag
+                    else "User Credibility 12-d + Context3D + Gated Stance/Emotion"
+                )
+                _render_stage2_card(
+                    f"Mô hình Đề xuất Tầng 2 ({uc_tag})",
+                    uc_sub,
+                    ms2["ucttt"],
+                    "#60a5fa",
+                )
+            else:
+                st.info("Chưa có file kết quả Multi-Task UC-TTT trong `results/misinformation/`.")
+    else:
+        st.info(
+            f"**Nhãn Veracity thật của luồng này (PHEME):** `{gt_4name}` "
+            f"({'ĐÂY LÀ MISINFORMATION — Rumour nhưng False' if gt_misinfo else 'Không phải Misinformation'}). "
+            "\n\n**Trạng thái mô hình Tầng 2:** Đang chờ kết quả từ Kaggle (`feat/misinformation-veracity`). "
+            "Khi chạy xong, chỉ cần giải nén `misinformation_results.zip` vào thư mục `results/misinformation/` "
+            "(hoặc chép file `.pt` vào `results/checkpoints/misinformation/`) rồi bấm nút **\"Quét lại kết quả Tầng 2\"** ở thanh bên trái — giao diện sẽ tự động hiển thị dự đoán thật của cả **Multi-Task TTT** và **Multi-Task UC-TTT**!"
+        )
+
+    # Top-3 Bằng chứng Cộng đồng Bác bỏ (NLI Contradiction × Uy tín tác giả)
+    top_debunks = ms2.get("top_debunking_replies", [])
+    if top_debunks:
+        nli_badge = "NLI DeBERTa-v3-FEVER thật" if ms2.get("using_real_nli") else "Fallback Stance (chưa nạp nli_stance_scores.pt)"
+        with st.expander(f"Top {len(top_debunks)} Bằng chứng Cộng đồng Bác bỏ (Credibility-Weighted Debunking — {nli_badge})", expanded=bool(gt_misinfo)):
+            for rank_i, rep in enumerate(top_debunks, 1):
+                v_tag = '<span style="color:#34d399; font-weight:700;">[Tick xanh]</span>' if rep["verified"] else '<span class="muted-note">[Chưa xác minh]</span>'
+                c_pct = rep["p_contradict"] * 100.0
+                c_col = "#ef4444" if c_pct >= 60 else ("#f59e0b" if c_pct >= 35 else "#94a3b8")
+                st.markdown(f"""
+                <div class="stage-card" style="border-left: 4px solid {c_col};">
+                    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
+                        <span><b>#{rank_i} @{rep['screen_name']}</b> {v_tag} • {rep['followers_count']:,} followers • +{rep['delta_t_min']} phút</span>
+                        <span>P(Bác bỏ): <b style="color:{c_col};">{c_pct:.1f}%</b> &nbsp;|&nbsp; Điểm uy tín×bác bỏ: <b>{rep['debunk_score']:.2f}</b></span>
+                    </div>
+                    <div style="font-style:italic; opacity:0.95;">"{rep['text']}"</div>
+                </div>
+                """, unsafe_allow_html=True)
+
+    # Tín hiệu lan truyền & phản biện của luồng hiện tại đối chiếu chuẩn Spread of Misinformation PHEME v5
+    with st.expander("Phân tích Lan truyền & Phản biện của luồng này vs. Chuẩn Spread of Misinformation (PHEME v5)"):
+        t_c1, t_c2, t_c3, t_c4, t_c5 = st.columns(5)
+        t_c1.metric("Phản biện (Deny%)", f"{telem.get('deny_pct', 0.0):.2f}%", f"{telem.get('deny_count', 0)} bài")
+        t_c2.metric("Chất vấn (Query%)", f"{telem.get('query_pct', 0.0):.2f}%", f"{telem.get('query_count', 0)} bài")
+        t_c3.metric("Structural Virality", f"{telem.get('structural_virality', 0.0):.2f}", "Chỉ số Wiener")
+        t_c4.metric("Trung vị Δt phản hồi", f"{telem.get('median_reply_min', 0.0):.1f} phút")
+        t_c5.metric("Độ sâu cây cực đại", f"{telem.get('max_depth', 0)} tầng")
+
+        spread_bench = ms2.get("spread_benchmark")
+        if spread_bench and "spread_metrics" in spread_bench:
+            rows = []
+            for k_name, m in spread_bench["spread_metrics"].items():
+                rows.append({
+                    "Nhóm nhãn PHEME v5": k_name,
+                    "Số luồng": m["count"],
+                    "Med phản hồi": m["median_reactions"],
+                    "Độ sâu TB": m["mean_max_depth"],
+                    "Med Δt (phút)": m["median_reply_min"],
+                    "Tick xanh (%)": f"{m['source_verified_pct']:.1f}%",
+                    "Deny (%)": f"{m['reaction_deny_pct']:.2f}%",
+                    "Query (%)": f"{m['reaction_query_pct']:.2f}%",
+                    "Emotion (%)": f"{m['reaction_emotion_pct']:.2f}%",
+                })
+            st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+            st.caption("Insight Spread of Misinformation (5,447 luồng): Tin sai lệch (False) có tỷ lệ phản biện Deny% cao gấp 2.16× tin đồn đúng (3.88% vs 1.80%), tác giả tick xanh thấp hơn (61.9% vs 76.1%) và tốc độ phản hồi nhanh gần gấp đôi Non-rumour (15.5 vs 29.3 phút).")
 
     # =========================================================================
     # MỤC 3: PHÂN TÍCH CỔNG GATED ATTENTION & 12 ĐẶC TRƯNG

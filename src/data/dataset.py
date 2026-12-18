@@ -87,6 +87,7 @@ class PHEMETreeDataset(Dataset):
         feature_group="all",        # 'all', 'without_profile', 'without_counts', 'without_ratios', 'profile_only', 'counts_only', 'ratios_only', 'source_only'
         use_stance=False,           # True: them 5 tin hieu thai do & cam xuc [support, deny, query, emotion, comment] cho tung node
         use_interaction_features=False,  # True: noi them 3 dac trung tuong tac [log_delta_t_min, cos_sim_to_root, is_self_reply] vao node_users
+        nli_scores=None,            # Optional dict reply_id -> [p_entail, p_contradict, p_neutral] cho UC-TTT + NLI
     ):
         self.threads = threads_data
         self.emb = text_embeddings
@@ -97,6 +98,7 @@ class PHEMETreeDataset(Dataset):
         self.feature_group = feature_group
         self.use_stance = use_stance
         self.use_interaction_features = use_interaction_features
+        self.nli_scores = nli_scores
 
     def __len__(self):
         return len(self.threads)
@@ -163,10 +165,15 @@ class PHEMETreeDataset(Dataset):
             "num_nodes": n,
         }
         if self.use_stance:
-            # [N, 5]: node 0 (tweet goc) co dinh la support, cac phan hoi suy ra bang luat tu khoa phan bien & cam xuc
-            item["node_stance"] = torch.from_numpy(
-                np.stack([stance_vector(x.get("text", ""), is_source=(i == 0)) for i, x in enumerate(nodes)])
-            )
+            if self.nli_scores is not None:
+                from src.data.misinfo_features import build_node_nli_matrix
+                # [N, 5]: [p_entail, p_contradict, p_neutral, cred_x_contradict_norm, is_source]
+                item["node_stance"] = torch.from_numpy(build_node_nli_matrix(th, self.nli_scores))
+            else:
+                # [N, 5]: node 0 (tweet goc) co dinh la support, cac phan hoi suy ra bang luat tu khoa phan bien & cam xuc
+                item["node_stance"] = torch.from_numpy(
+                    np.stack([stance_vector(x.get("text", ""), is_source=(i == 0)) for i, x in enumerate(nodes)])
+                )
         return item
 
 
