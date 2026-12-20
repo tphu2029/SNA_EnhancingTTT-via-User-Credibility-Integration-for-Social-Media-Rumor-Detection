@@ -5,6 +5,8 @@ import numpy as np
 import torch
 from torch.utils.data import Dataset
 
+from src.data.stance_signals import stance_vector, STANCE_DIM
+
 NUM_WINDOWS = 4
 MAX_DEPTH = 99                      # SinusoidalPositionalEncoding(max_len=100)
 _TIME_FMT = "%a %b %d %H:%M:%S %z %Y"
@@ -76,8 +78,9 @@ class PHEMETreeDataset(Dataset):
         user_feature_extractor=None,
         num_windows=None,
         window_size=8,
-        window_mode="fixed_posts",  # 'fixed_posts' (chuan bai bao Wu et al. 2025) hoac 'fixed_windows' (cu)
+        window_mode="fixed_posts", 
         feature_group="all",        # 'all', 'without_profile', 'without_counts', 'without_ratios', 'profile_only', 'counts_only', 'ratios_only', 'source_only'
+        use_stance=False,           # True: them 5 tin hieu thai do & cam xuc [support, deny, query, emotion, comment] cho tung node
     ):
         self.threads = threads_data
         self.emb = text_embeddings
@@ -86,6 +89,7 @@ class PHEMETreeDataset(Dataset):
         self.window_size = window_size
         self.k = num_windows if num_windows is not None else NUM_WINDOWS
         self.feature_group = feature_group
+        self.use_stance = use_stance
 
     def __len__(self):
         return len(self.threads)
@@ -131,7 +135,7 @@ class PHEMETreeDataset(Dataset):
         adj = related | same_win                               # True = duoc attend
 
         edges = [(int(parent[i]), i) for i in range(1, n)]
-        return {
+        item = {
             "node_texts_emb": text,
             "node_users": user.float(),
             "tree_structure": {"edges": edges, "depth": torch.from_numpy(depth)},
@@ -144,6 +148,12 @@ class PHEMETreeDataset(Dataset):
             "thread_id": th["thread_id"],
             "num_nodes": n,
         }
+        if self.use_stance:
+            # [N, 5]: node 0 (tweet goc) co dinh la support, cac phan hoi suy ra bang luat tu khoa phan bien & cam xuc
+            item["node_stance"] = torch.from_numpy(
+                np.stack([stance_vector(x.get("text", ""), is_source=(i == 0)) for i, x in enumerate(nodes)])
+            )
+        return item
 
 
 def collate_tree_batch(batch):
@@ -159,6 +169,8 @@ def collate_tree_batch(batch):
     padding = torch.ones(B, max_n, dtype=torch.bool)           # True = node padding
     adj = torch.zeros(B, max_n, max_n, dtype=torch.bool)       # True = duoc attend
     num_windows_list = []
+    use_stance = "node_stance" in batch[0]
+    stance = torch.zeros(B, max_n, STANCE_DIM) if use_stance else None
 
     for b, item in enumerate(batch):
         n = item["num_nodes"]
@@ -168,13 +180,15 @@ def collate_tree_batch(batch):
         windows[b, :n] = item["time_windows"]
         padding[b, :n] = False
         adj[b, :n, :n] = item["adj_mask"]
+        if use_stance:
+            stance[b, :n] = item["node_stance"]
         nw = item.get("num_windows", int(item["time_windows"].max().item()) + 1 if n > 0 else 1)
         num_windows_list.append(nw)
 
     idx = torch.arange(max_n)
     adj[:, idx, idx] = True        # node padding tu attend chinh no, tranh softmax ra NaN
 
-    return {
+    out = {
         "text_features": text,                       # [B, N, D_text]
         "user_features": user,                       # [B, N, 12]
         "depths": depths,                            # [B, N]
@@ -188,6 +202,9 @@ def collate_tree_batch(batch):
         "events": [b["event"] for b in batch],
         "thread_ids": [b["thread_id"] for b in batch],
     }
+    if use_stance:
+        out["stance_features"] = stance              # [B, N, 5] [support, deny, query, emotion, comment]
+    return out
 
 
 def to_additive_mask(adj_mask, nhead, dtype=torch.float32):
