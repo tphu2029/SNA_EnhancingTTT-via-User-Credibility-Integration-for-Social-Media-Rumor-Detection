@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.data.dataset import PHEMETreeDataset, collate_tree_batch
+from src.data.interaction_features import INTERACTION_DIM
 from src.data.user_feature_builder import UserCredibilityExtractor
 from src.models.ucttt_classifier import UserCredibilityTemporalTreeTransformer
 from src.training.engine import EarlyStopping, train_one_epoch, evaluate_epoch
@@ -175,6 +176,9 @@ def split_stratified_loeo(threads, test_event, val_ratio=0.30, seed=42):
 def run_single_variant_loeo(variant_cfg: Dict[str, Any], args, threads, embeddings, events_list: List[str]) -> Dict[str, Any]:
     variant_key = variant_cfg["variant_key"]
     display_name = variant_cfg["display_name"]
+    if args.use_interaction_features:
+        variant_key = f"{variant_key}_ctx"
+        display_name = f"{display_name} + Context3D"
     if args.use_stance:
         # Biến thể chạy kèm tín hiệu thái độ: đổi tên để không ghi đè kết quả gốc
         variant_key = f"{variant_key}_stance"
@@ -183,7 +187,7 @@ def run_single_variant_loeo(variant_cfg: Dict[str, Any], args, threads, embeddin
     model_component = variant_cfg["model_component"]
 
     device = torch.device(args.device)
-    user_input_dim = UserCredibilityExtractor.get_feature_dim(feature_group)
+    user_input_dim = UserCredibilityExtractor.get_feature_dim(feature_group) + (INTERACTION_DIM if args.use_interaction_features else 0)
     use_tree_transformer = (model_component != "without_tree_transformer")
     use_temporal_gru = (model_component != "without_temporal_gru")
 
@@ -226,17 +230,20 @@ def run_single_variant_loeo(variant_cfg: Dict[str, Any], args, threads, embeddin
         train_ds = PHEMETreeDataset(
             train_th, embeddings, num_windows=args.num_time_windows,
             window_size=args.window_size, window_mode=args.window_mode,
-            feature_group=feature_group, use_stance=args.use_stance
+            feature_group=feature_group, use_stance=args.use_stance,
+            use_interaction_features=args.use_interaction_features
         )
         val_ds = PHEMETreeDataset(
             val_th, embeddings, num_windows=args.num_time_windows,
             window_size=args.window_size, window_mode=args.window_mode,
-            feature_group=feature_group, use_stance=args.use_stance
+            feature_group=feature_group, use_stance=args.use_stance,
+            use_interaction_features=args.use_interaction_features
         )
         test_ds = PHEMETreeDataset(
             test_th, embeddings, num_windows=args.num_time_windows,
             window_size=args.window_size, window_mode=args.window_mode,
-            feature_group=feature_group, use_stance=args.use_stance
+            feature_group=feature_group, use_stance=args.use_stance,
+            use_interaction_features=args.use_interaction_features
         )
 
         train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True, collate_fn=collate_tree_batch)
@@ -360,6 +367,7 @@ def run_single_variant_loeo(variant_cfg: Dict[str, Any], args, threads, embeddin
         "description": variant_cfg["description"],
         "feature_group": feature_group,
         "user_input_dim": user_input_dim,
+        "use_interaction_features": args.use_interaction_features,
         "use_stance": args.use_stance,
         "model_component": model_component,
         "events_mode": args.events_mode,
@@ -621,6 +629,12 @@ def parse_args():
         action="store_true",
         default=False,
         help="Tích hợp 5 tín hiệu thái độ & cảm xúc (support/deny/query/emotion/comment) qua Gated Attention",
+    )
+    parser.add_argument(
+        "--use_interaction_features",
+        action="store_true",
+        default=False,
+        help="Bổ sung 3 đặc trưng tương tác cấp luồng (log_delta_t_min, cos_sim_to_root, is_self_reply) vào nhánh User/Node Gate",
     )
     parser.add_argument("--save_checkpoints", action="store_true", default=True)
     parser.add_argument("--device", type=str, default="cuda" if torch.cuda.is_available() else "cpu")
