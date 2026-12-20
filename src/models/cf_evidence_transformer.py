@@ -17,6 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
 from src.data.dataset import _parse_time
 from src.data.misinfo_features import (
@@ -96,8 +97,33 @@ def format_credibility_filtered_thread(
     return " </s> ".join(parts)
 
 
+class _GradientReversalFn(torch.autograd.Function):
+    """Gradient Reversal Layer (Ganin et al. DANN / DEAR TACL 2025) cho học bất biến sự kiện."""
+
+    @staticmethod
+    def forward(ctx, x: torch.Tensor, lambd: float) -> torch.Tensor:
+        ctx.lambd = float(lambd)
+        return x.view_as(x)
+
+    @staticmethod
+    def backward(ctx, grad_output: torch.Tensor):
+        return -ctx.lambd * grad_output, None
+
+
+def grad_reverse(x: torch.Tensor, lambd: float = 1.0) -> torch.Tensor:
+    return _GradientReversalFn.apply(x, lambd)
+
+
+def compute_disentanglement_ortho_loss(z_inv: torch.Tensor, z_evt: torch.Tensor) -> torch.Tensor:
+    """Ép nhánh bất biến sự kiện (z_inv) trực giao với nhánh đặc thù sự kiện (z_evt) bằng cosine bình phương."""
+    zi = F.normalize(z_inv.float(), p=2, dim=-1, eps=1e-6)
+    ze = F.normalize(z_evt.float(), p=2, dim=-1, eps=1e-6)
+    cos_sim = (zi * ze).sum(dim=-1)
+    return (cos_sim ** 2).mean()
+
+
 class CredibilityFilteredEvidenceNet(nn.Module):
-    """Fine-tuned Twitter-RoBERTa / DeBERTa-v3 + Gated SNA Fusion + Multi-Task Rumour & Veracity Heads."""
+    """Fine-tuned Twitter-RoBERTa / DeBERTa-v3 + Gated SNA Fusion + Optional DEAR Event-Agnostic Disentanglement."""
 
     def __init__(
         self,
@@ -108,11 +134,49 @@ class CredibilityFilteredEvidenceNet(nn.Module):
         dropout: float = 0.2,
         veracity_dropout: float = 0.3,
         num_veracity_classes: int = 3,
+        use_event_adversarial: bool = False,
+        num_events: int = 5,
     ):
         super().__init__()
         self.encoder = encoder
         self.hidden_size = hidden_size
         self.use_sna_features = use_sna_features
+        self.use_event_adversarial = use_event_adversarial
+        self.num_events = num_events
+
+        if self.use_event_adversarial:
+            # Nhánh tách biệt biểu diễn theo tinh thần DEAR (TACL 2025):
+            #   - inv_proj: biểu diễn bất biến sự kiện (qua GRL đánh lừa bộ phân loại sự kiện)
+            #   - evt_proj: biểu diễn đặc thù sự kiện (hút từ vựng/ngữ cảnh sự kiện ra khỏi z_inv qua Ortho Loss)
+            self.inv_proj = nn.Sequential(
+                nn.Linear(hidden_size, hidden_size),
+                nn.LayerNorm(hidden_size),
+                nn.GELU(),
+                nn.Dropout(dropout),
+            )
+            self.inv_norm = nn.LayerNorm(hidden_size)
+            self.evt_proj = nn.Sequential(
+                nn.Linear(hidden_size, 256),
+                nn.LayerNorm(256),
+                nn.GELU(),
+                nn.Dropout(dropout),
+                nn.Linear(256, hidden_size),
+                nn.LayerNorm(hidden_size),
+            )
+            self.adv_event_head = nn.Sequential(
+                nn.Linear(hidden_size, 256),
+                nn.LayerNorm(256),
+                nn.GELU(),
+                nn.Dropout(dropout),
+                nn.Linear(256, num_events),
+            )
+            self.spec_event_head = nn.Sequential(
+                nn.Linear(hidden_size, 256),
+                nn.LayerNorm(256),
+                nn.GELU(),
+                nn.Dropout(dropout),
+                nn.Linear(256, num_events),
+            )
 
         if self.use_sna_features:
             self.sna_proj = nn.Sequential(
@@ -151,6 +215,8 @@ class CredibilityFilteredEvidenceNet(nn.Module):
         use_sna_features: bool = True,
         dropout: float = 0.2,
         veracity_dropout: float = 0.3,
+        use_event_adversarial: bool = False,
+        num_events: int = 5,
     ) -> "CredibilityFilteredEvidenceNet":
         from transformers import AutoModel
         encoder = AutoModel.from_pretrained(backbone_name)
@@ -162,6 +228,8 @@ class CredibilityFilteredEvidenceNet(nn.Module):
             use_sna_features=use_sna_features,
             dropout=dropout,
             veracity_dropout=veracity_dropout,
+            use_event_adversarial=use_event_adversarial,
+            num_events=num_events,
         )
 
     def get_param_groups(self, lr_encoder: float = 2e-5, lr_head: float = 2e-4, weight_decay: float = 0.01) -> List[Dict[str, Any]]:
@@ -188,6 +256,7 @@ class CredibilityFilteredEvidenceNet(nn.Module):
         input_ids: torch.Tensor,
         attention_mask: torch.Tensor,
         sna_features: Optional[torch.Tensor] = None,
+        grl_lambda: float = 0.0,
     ) -> Dict[str, torch.Tensor]:
         enc_out = self.encoder(input_ids=input_ids, attention_mask=attention_mask)
         # Masked mean pooling trên toàn bộ token hợp lệ (ổn định hơn riêng [CLS] cho văn bản nhiều bằng chứng)
@@ -195,17 +264,33 @@ class CredibilityFilteredEvidenceNet(nn.Module):
         mask = attention_mask.unsqueeze(-1).float()
         h_text = (last_hidden * mask).sum(dim=1) / mask.sum(dim=1).clamp(min=1e-6)
 
+        adv_event_logits = None
+        spec_event_logits = None
+        z_inv = h_text
+        z_evt = None
+        if self.use_event_adversarial:
+            z_inv = self.inv_norm(h_text + self.inv_proj(h_text))
+            z_evt = self.evt_proj(h_text)
+            adv_event_logits = self.adv_event_head(grad_reverse(z_inv, grl_lambda))
+            spec_event_logits = self.spec_event_head(z_evt)
+
         if self.use_sna_features and sna_features is not None:
             h_sna = self.sna_proj(sna_features)
-            alpha = torch.sigmoid(self.gate_layer(torch.cat([h_text, h_sna], dim=-1)))
-            h_fused = self.fusion_norm((1.0 - alpha) * h_text + alpha * h_sna)
+            alpha = torch.sigmoid(self.gate_layer(torch.cat([z_inv, h_sna], dim=-1)))
+            h_fused = self.fusion_norm((1.0 - alpha) * z_inv + alpha * h_sna)
         else:
-            h_fused = h_text
+            h_fused = z_inv
 
-        return {
+        out = {
             "rumour_logits": self.rumour_head(h_fused),
             "veracity_logits": self.veracity_head(h_fused),
         }
+        if self.use_event_adversarial:
+            out["adv_event_logits"] = adv_event_logits
+            out["spec_event_logits"] = spec_event_logits
+            out["z_inv"] = z_inv
+            out["z_evt"] = z_evt
+        return out
 
     @staticmethod
     def compute_joint_probabilities(

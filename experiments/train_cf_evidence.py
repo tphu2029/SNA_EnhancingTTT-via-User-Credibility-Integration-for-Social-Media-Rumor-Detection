@@ -58,6 +58,7 @@ from src.data.veracity_labels import (
 )
 from src.models.cf_evidence_transformer import (
     CredibilityFilteredEvidenceNet,
+    compute_disentanglement_ortho_loss,
     format_credibility_filtered_thread,
 )
 from src.utils.metrics import (
@@ -75,6 +76,9 @@ def set_seed(seed: int = 42):
         torch.cuda.manual_seed_all(seed)
 
 
+IGNORE_EVENT_INDEX = -100
+
+
 class CFEvidenceDataset(Dataset):
     """Pre-tokenized dataset siêu nhanh (không re-tokenize mỗi epoch)."""
 
@@ -87,6 +91,7 @@ class CFEvidenceDataset(Dataset):
         m_labels: np.ndarray,
         thread_ids: List[str],
         events: List[str],
+        event_ids: Optional[np.ndarray] = None,
     ):
         self.input_ids = encodings["input_ids"]
         self.attention_mask = encodings["attention_mask"]
@@ -94,6 +99,9 @@ class CFEvidenceDataset(Dataset):
         self.r_labels = torch.from_numpy(np.asarray(r_labels, dtype=np.int64))
         self.v_labels = torch.from_numpy(np.asarray(v_labels, dtype=np.int64))
         self.m_labels = torch.from_numpy(np.asarray(m_labels, dtype=np.int64))
+        if event_ids is None:
+            event_ids = np.full(len(thread_ids), IGNORE_EVENT_INDEX, dtype=np.int64)
+        self.event_ids = torch.from_numpy(np.asarray(event_ids, dtype=np.int64))
         self.thread_ids = thread_ids
         self.events = events
 
@@ -108,6 +116,7 @@ class CFEvidenceDataset(Dataset):
             "r_label": self.r_labels[idx],
             "v_label": self.v_labels[idx],
             "m_label": self.m_labels[idx],
+            "event_id": self.event_ids[idx],
             "thread_id": self.thread_ids[idx],
             "event": self.events[idx],
         }
@@ -123,6 +132,12 @@ def make_warmup_cosine_scheduler(optimizer, num_warmup_steps: int, num_training_
     return torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
 
 
+def dann_grl_lambda(progress: float, max_lambda: float) -> float:
+    """Lịch tăng dần trơn DANN: λ(p) = λ_max * (2 / (1 + exp(-10*p)) - 1), p ∈ [0, 1]."""
+    p = min(max(float(progress), 0.0), 1.0)
+    return float(max_lambda) * (2.0 / (1.0 + math.exp(-10.0 * p)) - 1.0)
+
+
 def train_one_epoch_cf(
     model: CredibilityFilteredEvidenceNet,
     loader: DataLoader,
@@ -134,12 +149,20 @@ def train_one_epoch_cf(
     loss_weight_v: float,
     grad_accum_steps: int,
     device: torch.device,
+    ev_crit: Optional[nn.Module] = None,
+    event_adv_lambda: float = 0.0,
+    event_loss_weight: float = 0.2,
+    event_ortho_weight: float = 0.1,
+    epoch_idx: int = 0,
+    total_epochs: int = 1,
 ) -> float:
     model.train()
     use_amp = device.type == "cuda"
+    use_adv = bool(getattr(model, "use_event_adversarial", False)) and (ev_crit is not None)
     total_loss = 0.0
     n_samples = 0
     optimizer.zero_grad()
+    num_batches = max(len(loader), 1)
 
     for step, batch in enumerate(loader, start=1):
         input_ids = batch["input_ids"].to(device, non_blocking=True)
@@ -147,21 +170,35 @@ def train_one_epoch_cf(
         sna = batch["sna_features"].to(device, non_blocking=True)
         r_y = batch["r_label"].to(device, non_blocking=True)
         v_y = batch["v_label"].to(device, non_blocking=True)
+        ev_y = batch["event_id"].to(device, non_blocking=True) if use_adv else None
 
-        if use_amp:
-            with torch.amp.autocast("cuda", dtype=torch.float16):
-                out = model(input_ids=input_ids, attention_mask=attention_mask, sna_features=sna)
-                r_loss = r_crit(out["rumour_logits"], r_y)
-                has_v = (v_y != IGNORE_VERACITY_INDEX).any()
-                v_loss = v_crit(out["veracity_logits"], v_y) if has_v else (out["veracity_logits"].sum() * 0.0)
-                loss = (r_loss + loss_weight_v * v_loss) / grad_accum_steps
-            scaler.scale(loss).backward()
-        else:
-            out = model(input_ids=input_ids, attention_mask=attention_mask, sna_features=sna)
+        prog = (float(epoch_idx) + float(step - 1) / float(num_batches)) / float(max(total_epochs, 1))
+        cur_grl = dann_grl_lambda(prog, event_adv_lambda) if use_adv else 0.0
+
+        def _compute_batch_loss():
+            out = model(
+                input_ids=input_ids,
+                attention_mask=attention_mask,
+                sna_features=sna,
+                grl_lambda=cur_grl,
+            )
             r_loss = r_crit(out["rumour_logits"], r_y)
             has_v = (v_y != IGNORE_VERACITY_INDEX).any()
             v_loss = v_crit(out["veracity_logits"], v_y) if has_v else (out["veracity_logits"].sum() * 0.0)
-            loss = (r_loss + loss_weight_v * v_loss) / grad_accum_steps
+            total_b = r_loss + loss_weight_v * v_loss
+            if use_adv and ev_y is not None and (ev_y != IGNORE_EVENT_INDEX).any():
+                l_adv = ev_crit(out["adv_event_logits"], ev_y)
+                l_spec = ev_crit(out["spec_event_logits"], ev_y)
+                l_ortho = compute_disentanglement_ortho_loss(out["z_inv"], out["z_evt"])
+                total_b = total_b + event_loss_weight * (l_adv + l_spec) + event_ortho_weight * l_ortho
+            return total_b / grad_accum_steps
+
+        if use_amp:
+            with torch.amp.autocast("cuda", dtype=torch.float16):
+                loss = _compute_batch_loss()
+            scaler.scale(loss).backward()
+        else:
+            loss = _compute_batch_loss()
             loss.backward()
 
         bs = len(r_y)
@@ -326,6 +363,16 @@ def parse_args():
     parser.add_argument("--max_replies", type=int, default=5, help="Số phản hồi bằng chứng uy tín tối đa đưa vào prompt")
     parser.add_argument("--max_length", type=int, default=256)
     parser.add_argument("--no_sna", action="store_true", default=False, help="Tắt nhánh 48-d SNA Gate để đối chứng ablation")
+    parser.add_argument("--use_event_adversarial", action="store_true", default=False,
+                        help="Bật tách biệt bất biến sự kiện DEAR-style (GRL + Event-Specific Branch + Ortho Loss)")
+    parser.add_argument("--event_adv_lambda", type=float, default=0.15,
+                        help="Hệ số cực đại λ của Gradient Reversal Layer (DANN schedule)")
+    parser.add_argument("--event_loss_weight", type=float, default=0.20,
+                        help="Trọng số hàm mất mát phân loại sự kiện (L_adv + L_spec)")
+    parser.add_argument("--event_ortho_weight", type=float, default=0.10,
+                        help="Trọng số hàm mất mát trực giao giữa nhánh bất biến và nhánh đặc thù sự kiện")
+    parser.add_argument("--run_suffix", type=str, default="",
+                        help="Hậu tố tùy chọn cho tên file output để không ghi đè kết quả cũ")
     parser.add_argument("--epochs", type=int, default=8)
     parser.add_argument("--batch_size", type=int, default=16)
     parser.add_argument("--grad_accum", type=int, default=2)
@@ -349,13 +396,19 @@ def main():
 
     use_sna = not args.no_sna
     short_bb = "twroberta" if "twitter-roberta" in args.backbone.lower() else ("deberta" if "deberta" in args.backbone.lower() else "encoder")
-    run_tag = f"cf_{short_bb}_{'sna_nli' if use_sna else 'textonly'}_{args.eval_protocol}_e{args.events_mode}"
+    dear_tag = "_dear" if args.use_event_adversarial else ""
+    suf_tag = f"_{args.run_suffix.strip('_')}" if args.run_suffix.strip() else ""
+    run_tag = f"cf_{short_bb}_{'sna_nli' if use_sna else 'textonly'}{dear_tag}_{args.eval_protocol}_e{args.events_mode}{suf_tag}"
 
     print("=" * 88)
     print(f" END-TO-END FINE-TUNING: CREDIBILITY-FILTERED EVIDENCE TRANSFORMER [{run_tag}]")
     print("=" * 88)
     print(f"Device: {device} ({torch.cuda.get_device_name(0) if torch.cuda.is_available() and device.type == 'cuda' else 'CPU'})")
-    print(f"Backbone: {args.backbone} | Protocol: {args.eval_protocol} | SNA48={use_sna} | MaxLen={args.max_length} | TopK_Replies={args.max_replies}")
+    print(
+        f"Backbone: {args.backbone} | Protocol: {args.eval_protocol} | SNA48={use_sna} | "
+        f"DEAR_Adv={args.use_event_adversarial} (lam={args.event_adv_lambda}, ev_w={args.event_loss_weight}, ortho_w={args.event_ortho_weight}) | "
+        f"MaxLen={args.max_length} | TopK_Replies={args.max_replies}"
+    )
 
     os.makedirs(args.output_dir, exist_ok=True)
     with open(args.data_path, "rb") as f:
@@ -381,7 +434,12 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(args.backbone)
     folds = build_folds(threads, protocol=args.eval_protocol, val_ratio=args.val_ratio, seed=args.seed)
 
-    def _build_ds(split_threads: List[Dict[str, Any]], scaler_obj: StandardScaler, fit_scaler: bool) -> CFEvidenceDataset:
+    def _build_ds(
+        split_threads: List[Dict[str, Any]],
+        scaler_obj: StandardScaler,
+        fit_scaler: bool,
+        event_to_idx: Optional[Dict[str, int]] = None,
+    ) -> CFEvidenceDataset:
         tids = [str(th["thread_id"]) for th in split_threads]
         evs = [str(th["event"]) for th in split_threads]
         texts = [prompts_by_id[tid] for tid in tids]
@@ -392,7 +450,11 @@ def main():
         r_y = np.array([int(th["label"]) for th in split_threads], dtype=np.int64)
         v_y = np.array([extract_veracity_label(th) for th in split_threads], dtype=np.int64)
         m_y = np.array([extract_misinformation_binary_label(th) for th in split_threads], dtype=np.int64)
-        return CFEvidenceDataset(enc, sna_mat, r_y, v_y, m_y, tids, evs)
+        if event_to_idx is not None:
+            ev_ids = np.array([event_to_idx.get(e, IGNORE_EVENT_INDEX) for e in evs], dtype=np.int64)
+        else:
+            ev_ids = None
+        return CFEvidenceDataset(enc, sna_mat, r_y, v_y, m_y, tids, evs, event_ids=ev_ids)
 
     all_fold_results = []
     all_predictions = []
@@ -404,10 +466,14 @@ def main():
         tr_th, val_th, te_th = fold["train_threads"], fold["val_threads"], fold["test_threads"]
         print(f"\n>>> FOLD {fold_idx + 1}/{len(folds)} [{fold_name}] | Train={len(tr_th)}, Val={len(val_th)}, Test={len(te_th)}")
 
+        train_events_sorted = sorted({str(th["event"]) for th in tr_th})
+        event_to_idx = {ev: i for i, ev in enumerate(train_events_sorted)}
+        num_train_events = max(len(train_events_sorted), 2)
+
         scaler_sna = StandardScaler()
-        tr_ds = _build_ds(tr_th, scaler_sna, fit_scaler=True)
-        val_ds = _build_ds(val_th, scaler_sna, fit_scaler=False)
-        te_ds = _build_ds(te_th, scaler_sna, fit_scaler=False)
+        tr_ds = _build_ds(tr_th, scaler_sna, fit_scaler=True, event_to_idx=event_to_idx)
+        val_ds = _build_ds(val_th, scaler_sna, fit_scaler=False, event_to_idx=event_to_idx)
+        te_ds = _build_ds(te_th, scaler_sna, fit_scaler=False, event_to_idx=event_to_idx)
 
         tr_loader = DataLoader(tr_ds, batch_size=args.batch_size, shuffle=True, num_workers=2, pin_memory=(device.type == "cuda"))
         val_loader = DataLoader(val_ds, batch_size=args.batch_size * 2, shuffle=False, num_workers=2, pin_memory=(device.type == "cuda"))
@@ -418,11 +484,14 @@ def main():
             backbone_name=args.backbone,
             sna_input_dim=len(SNA_WITH_NLI_NAMES),
             use_sna_features=use_sna,
+            use_event_adversarial=args.use_event_adversarial,
+            num_events=num_train_events,
         ).to(device)
 
         r_crit = nn.CrossEntropyLoss(label_smoothing=args.label_smoothing)
         v_w = compute_class_weights([extract_veracity_label(th) for th in tr_th], num_classes=3, mode="sqrt").to(device)
         v_crit = nn.CrossEntropyLoss(weight=v_w, ignore_index=IGNORE_VERACITY_INDEX, label_smoothing=args.label_smoothing)
+        ev_crit = nn.CrossEntropyLoss(ignore_index=IGNORE_EVENT_INDEX) if args.use_event_adversarial else None
 
         optimizer = torch.optim.AdamW(model.get_param_groups(args.lr_encoder, args.lr_head, args.weight_decay))
         steps_per_ep = math.ceil(len(tr_loader) / max(args.grad_accum, 1))
@@ -440,6 +509,12 @@ def main():
             tr_loss = train_one_epoch_cf(
                 model, tr_loader, optimizer, scheduler, amp_scaler,
                 r_crit, v_crit, args.loss_weight_veracity, args.grad_accum, device,
+                ev_crit=ev_crit,
+                event_adv_lambda=args.event_adv_lambda,
+                event_loss_weight=args.event_loss_weight,
+                event_ortho_weight=args.event_ortho_weight,
+                epoch_idx=ep - 1,
+                total_epochs=args.epochs,
             )
             val_res = evaluate_cf(model, val_loader, r_crit, v_crit, args.loss_weight_veracity, device)
             vr_f1 = val_res["rumour_metrics"]["macro_f1"]
@@ -529,6 +604,10 @@ def main():
         "eval_protocol": args.eval_protocol,
         "use_sna_features": use_sna,
         "using_real_nli": nli_scores is not None,
+        "use_event_adversarial": bool(args.use_event_adversarial),
+        "event_adv_lambda": float(args.event_adv_lambda) if args.use_event_adversarial else 0.0,
+        "event_loss_weight": float(args.event_loss_weight) if args.use_event_adversarial else 0.0,
+        "event_ortho_weight": float(args.event_ortho_weight) if args.use_event_adversarial else 0.0,
         "date": time.strftime("%Y-%m-%d %H:%M:%S"),
         "dataset_distribution": summarize_veracity_distribution(threads),
         "pooled": {
