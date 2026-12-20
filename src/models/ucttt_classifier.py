@@ -127,7 +127,8 @@ class UserCredibilityTemporalTreeTransformer(nn.Module):
         classifier_in_dim = gru_hidden_dim + d_model
         if self.use_user_credibility and self.use_root_user_shortcut:
             classifier_in_dim += d_model
-            
+        self.repr_dim = classifier_in_dim
+
         self.classifier = nn.Sequential(
             nn.Linear(classifier_in_dim, fc_hidden_dim),
             nn.LayerNorm(fc_hidden_dim),
@@ -136,7 +137,7 @@ class UserCredibilityTemporalTreeTransformer(nn.Module):
             nn.Linear(fc_hidden_dim, num_classes),
         )
 
-    def forward(
+    def extract_representation(
         self,
         text_features: torch.Tensor,                # [B, N, text_input_dim]
         depths: torch.Tensor,                       # [B, N]
@@ -247,11 +248,32 @@ class UserCredibilityTemporalTreeTransformer(nn.Module):
                 h_static = h_tree.mean(dim=1)
             h_temporal = self.static_proj(h_static)
         
-        # 6. Ghép root representation + temporal representation + root user shortcut -> phân loại
+        # 6. Ghép root representation + temporal representation + root user shortcut
         features_to_cat = [root_repr, h_temporal]
         if self.use_user_credibility and self.use_root_user_shortcut and root_user_emb is not None:
             features_to_cat.append(root_user_emb)
             
-        fused_graph = torch.cat(features_to_cat, dim=-1)
-        logits = self.classifier(fused_graph)
-        return logits
+        return torch.cat(features_to_cat, dim=-1)
+
+    def forward(
+        self,
+        text_features: torch.Tensor,                # [B, N, text_input_dim]
+        depths: torch.Tensor,                       # [B, N]
+        user_features: Optional[torch.Tensor] = None, # [B, N, user_input_dim]
+        time_window_assignments: Optional[torch.Tensor] = None, # [B, N] (window index)
+        adj_mask: Optional[torch.Tensor] = None,    # [B, N, N]
+        node_padding_mask: Optional[torch.Tensor] = None, # [B, N] (True là padding)
+        num_windows: Optional[torch.Tensor] = None, # [B] số cửa sổ thực tế của từng thread
+        stance_features: Optional[torch.Tensor] = None, # [B, N, 5] thái độ & cảm xúc (chỉ dùng khi use_stance=True)
+    ) -> torch.Tensor:
+        fused_graph = self.extract_representation(
+            text_features=text_features,
+            depths=depths,
+            user_features=user_features,
+            time_window_assignments=time_window_assignments,
+            adj_mask=adj_mask,
+            node_padding_mask=node_padding_mask,
+            num_windows=num_windows,
+            stance_features=stance_features,
+        )
+        return self.classifier(fused_graph)
