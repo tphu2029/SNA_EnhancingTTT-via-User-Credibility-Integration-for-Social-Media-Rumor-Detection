@@ -115,3 +115,16 @@ def test_demo_engine_loads_shap_summary_and_signature_case():
     assert len(exp["top_factors"]) == 8
     assert exp["top_factors"][0]["feature"] == "nli_max_contradict"
 
+
+def test_preset_cases_match_report_signature_ids():
+    from demo.preset_cases import MISINFO_PRESET_CASES, STAGE1_PRESET_CASES
+
+    assert len(MISINFO_PRESET_CASES) == 5
+    assert len(STAGE1_PRESET_CASES) == 5
+    m_ids = [c["thread_id"] for c in MISINFO_PRESET_CASES]
+    # 3 ca tiêu biểu trong Bảng 6 & Hình 5 Báo cáo Final phải đứng đầu tiên
+    assert m_ids[:3] == ["544277852968210432", "552978476605923328", "581300992194572288"]
+    # Ca 4 (Ottawa LOEO DEAR-GRL) tự bật giao thức LOEO
+    assert MISINFO_PRESET_CASES[3]["default_protocol"] == "loeo"
+
+
