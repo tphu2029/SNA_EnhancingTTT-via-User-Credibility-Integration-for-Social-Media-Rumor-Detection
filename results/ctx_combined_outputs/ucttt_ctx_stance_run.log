@@ -1,0 +1,131 @@
+================================================================================
+ HUẤN LUYỆN MÔ HÌNH ĐỀ XUẤT: UC-TTT (User-Credibility Temporal Tree Transformer)
+================================================================================
+Device: cuda (Tesla T4)
+Events Mode: 5 sự kiện | Fusion Strategy: [GATED + Context3D + Stance]
+Epochs: 35 | Batch size: 32 | LR: 4.2e-05 | Patience: 8
+Architecture: d_model=768, nhead=12, layers=6, windows=8
+use_user_credibility: True (effective_user_dim=15)
+use_interaction_features: True (+3: log_delta_t_min, cos_sim_to_root, is_self_reply)
+use_stance: True (5 tín hiệu Gated: support/deny/query/emotion/comment)
+
+[1/3] Đang nạp dữ liệu PHEME và Text Embeddings...
+Lọc PHEME v5 (5 sự kiện đối chứng Wu et al. 2025): 5,802 threads.
+Lọc min_reactions >= 1 (chuẩn cây lan truyền Wu et al. 2025): còn 5,447 threads.
+Loaded 104,582 embeddings tensors.
+Đã tạo 5 LOEO folds trải trên 5 sự kiện: charliehebdo, ferguson, germanwings-crash, ottawashooting, sydneysiege
+Đã nạp kết quả đối chứng Baseline 3 (Pooled F1: 69.78%)
+
+----------------------------------------------------------------------
+>>> FOLD 1/5: TEST EVENT = [charliehebdo] | VAL = [Stratified 30% train pool]
+    Train events: ferguson, germanwings-crash, ottawashooting, sydneysiege
+    Threads count: Train=2413, Val=1032, Test=2002
+  Epoch 01/35 * | Train Loss: 0.6714, Acc: 0.5972, F1: 0.5516 | Val Loss: 0.6145, Acc: 0.6696, F1: 0.6549
+  Epoch 02/35 * | Train Loss: 0.6238, Acc: 0.6573, F1: 0.6359 | Val Loss: 0.5048, Acc: 0.7539, F1: 0.7475
+  Epoch 03/35 * | Train Loss: 0.5052, Acc: 0.7571, F1: 0.7488 | Val Loss: 0.4847, Acc: 0.7607, F1: 0.7384
+  Epoch 04/35 * | Train Loss: 0.4757, Acc: 0.7791, F1: 0.7695 | Val Loss: 0.4581, Acc: 0.7888, F1: 0.7795
+  Epoch 05/35   | Train Loss: 0.4489, Acc: 0.7953, F1: 0.7879 | Val Loss: 0.5308, Acc: 0.7771, F1: 0.7507
+  Epoch 06/35 * | Train Loss: 0.4425, Acc: 0.7982, F1: 0.7907 | Val Loss: 0.4323, Acc: 0.8081, F1: 0.8048
+  Epoch 10/35   | Train Loss: 0.3577, Acc: 0.8442, F1: 0.8386 | Val Loss: 0.4628, Acc: 0.8101, F1: 0.8085
+  [Early Stopping] Đạt ngưỡng kiên nhẫn tại epoch 14. Selected Checkpoint tại Epoch 6 (tiêu chí 'loss_stabilize').
+  -> Đã nạp checkpoint được chọn tại Epoch 6 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+  >>> KẾT QUẢ FOLD 1 (Test Event: charliehebdo, Time: 340.8s):
+      Accuracy: 0.8292
+      Macro-F1: 0.7750 (P: 0.7580, R: 0.8040)
+        - Non-rumour: F1=0.8854, P=0.9244, R=0.8495
+        - Rumour: F1=0.6647, P=0.5916, R=0.7584
+      [Đối chứng Baseline 3] F1 gốc: 75.12% -> UC-TTT: 77.50% (+2.39%)
+
+----------------------------------------------------------------------
+>>> FOLD 2/5: TEST EVENT = [ferguson] | VAL = [Stratified 30% train pool]
+    Train events: charliehebdo, germanwings-crash, ottawashooting, sydneysiege
+    Threads count: Train=3107, Val=1330, Test=1010
+  Epoch 01/35 * | Train Loss: 0.6299, Acc: 0.6447, F1: 0.5633 | Val Loss: 0.6079, Acc: 0.6932, F1: 0.6918
+  Epoch 02/35 * | Train Loss: 0.5148, Acc: 0.7467, F1: 0.7227 | Val Loss: 0.5434, Acc: 0.7504, F1: 0.7491
+  Epoch 03/35 * | Train Loss: 0.4347, Acc: 0.7950, F1: 0.7780 | Val Loss: 0.4186, Acc: 0.7947, F1: 0.7908
+  Epoch 04/35 * | Train Loss: 0.4353, Acc: 0.8005, F1: 0.7858 | Val Loss: 0.4106, Acc: 0.8053, F1: 0.8001
+  Epoch 05/35   | Train Loss: 0.4052, Acc: 0.8124, F1: 0.7989 | Val Loss: 0.4263, Acc: 0.8165, F1: 0.8100
+  Epoch 06/35 * | Train Loss: 0.3813, Acc: 0.8281, F1: 0.8158 | Val Loss: 0.4026, Acc: 0.8180, F1: 0.8136
+  Epoch 08/35 * | Train Loss: 0.3289, Acc: 0.8545, F1: 0.8436 | Val Loss: 0.3673, Acc: 0.8383, F1: 0.8273
+  Epoch 10/35   | Train Loss: 0.2910, Acc: 0.8796, F1: 0.8706 | Val Loss: 0.4297, Acc: 0.8195, F1: 0.8147
+  Epoch 15/35   | Train Loss: 0.2146, Acc: 0.9089, F1: 0.9020 | Val Loss: 0.7399, Acc: 0.8045, F1: 0.7738
+  [Early Stopping] Đạt ngưỡng kiên nhẫn tại epoch 16. Selected Checkpoint tại Epoch 8 (tiêu chí 'loss_stabilize').
+  -> Đã nạp checkpoint được chọn tại Epoch 8 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+  >>> KẾT QUẢ FOLD 2 (Test Event: ferguson, Time: 439.6s):
+      Accuracy: 0.7248
+      Macro-F1: 0.6665 (P: 0.6590, R: 0.6847)
+        - Non-rumour: F1=0.8059, P=0.8498, R=0.7663
+        - Rumour: F1=0.5272, P=0.4683, R=0.6031
+      [Đối chứng Baseline 3] F1 gốc: 63.30% -> UC-TTT: 66.65% (+3.35%)
+
+----------------------------------------------------------------------
+>>> FOLD 3/5: TEST EVENT = [germanwings-crash] | VAL = [Stratified 30% train pool]
+    Train events: charliehebdo, ferguson, ottawashooting, sydneysiege
+    Threads count: Train=3530, Val=1512, Test=405
+  Epoch 01/35 * | Train Loss: 0.6093, Acc: 0.6734, F1: 0.5690 | Val Loss: 0.5043, Acc: 0.7533, F1: 0.7321
+  Epoch 02/35 * | Train Loss: 0.4889, Acc: 0.7601, F1: 0.7189 | Val Loss: 0.4166, Acc: 0.8102, F1: 0.7781
+  Epoch 05/35   | Train Loss: 0.4189, Acc: 0.8045, F1: 0.7770 | Val Loss: 0.4308, Acc: 0.8194, F1: 0.7887
+  Epoch 06/35 * | Train Loss: 0.3730, Acc: 0.8340, F1: 0.8117 | Val Loss: 0.3839, Acc: 0.8214, F1: 0.8057
+  Epoch 08/35 * | Train Loss: 0.3426, Acc: 0.8419, F1: 0.8210 | Val Loss: 0.3641, Acc: 0.8360, F1: 0.8157
+  Epoch 10/35   | Train Loss: 0.3306, Acc: 0.8567, F1: 0.8377 | Val Loss: 0.3743, Acc: 0.8300, F1: 0.8049
+  Epoch 15/35   | Train Loss: 0.2317, Acc: 0.9031, F1: 0.8902 | Val Loss: 0.4683, Acc: 0.8082, F1: 0.7981
+  [Early Stopping] Đạt ngưỡng kiên nhẫn tại epoch 16. Selected Checkpoint tại Epoch 8 (tiêu chí 'loss_stabilize').
+  -> Đã nạp checkpoint được chọn tại Epoch 8 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+  >>> KẾT QUẢ FOLD 3 (Test Event: germanwings-crash, Time: 574.3s):
+      Accuracy: 0.6568
+      Macro-F1: 0.6381 (P: 0.6963, R: 0.6562)
+        - Non-rumour: F1=0.7203, P=0.6088, R=0.8818
+        - Rumour: F1=0.5559, P=0.7838, R=0.4307
+      [Đối chứng Baseline 3] F1 gốc: 62.89% -> UC-TTT: 63.81% (+0.92%)
+
+----------------------------------------------------------------------
+>>> FOLD 4/5: TEST EVENT = [ottawashooting] | VAL = [Stratified 30% train pool]
+    Train events: charliehebdo, ferguson, germanwings-crash, sydneysiege
+    Threads count: Train=3214, Val=1376, Test=857
+  Epoch 01/35 * | Train Loss: 0.6015, Acc: 0.6808, F1: 0.5386 | Val Loss: 0.5475, Acc: 0.7173, F1: 0.5067
+  Epoch 02/35 * | Train Loss: 0.4851, Acc: 0.7601, F1: 0.7020 | Val Loss: 0.3999, Acc: 0.8169, F1: 0.7802
+  Epoch 04/35 * | Train Loss: 0.4268, Acc: 0.8037, F1: 0.7682 | Val Loss: 0.3758, Acc: 0.8183, F1: 0.7929
+  Epoch 05/35   | Train Loss: 0.4010, Acc: 0.8195, F1: 0.7889 | Val Loss: 0.3819, Acc: 0.8125, F1: 0.7578
+  Epoch 07/35 * | Train Loss: 0.3720, Acc: 0.8264, F1: 0.7965 | Val Loss: 0.3653, Acc: 0.8299, F1: 0.8001
+  Epoch 08/35 * | Train Loss: 0.3499, Acc: 0.8398, F1: 0.8152 | Val Loss: 0.3600, Acc: 0.8372, F1: 0.8118
+  Epoch 10/35   | Train Loss: 0.3265, Acc: 0.8503, F1: 0.8255 | Val Loss: 0.3821, Acc: 0.8103, F1: 0.7951
+  Epoch 15/35   | Train Loss: 0.2370, Acc: 0.8983, F1: 0.8811 | Val Loss: 0.5608, Acc: 0.8350, F1: 0.8082
+  [Early Stopping] Đạt ngưỡng kiên nhẫn tại epoch 16. Selected Checkpoint tại Epoch 8 (tiêu chí 'loss_stabilize').
+  -> Đã nạp checkpoint được chọn tại Epoch 8 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+  >>> KẾT QUẢ FOLD 4 (Test Event: ottawashooting, Time: 529.2s):
+      Accuracy: 0.7071
+      Macro-F1: 0.7026 (P: 0.7413, R: 0.7185)
+        - Non-rumour: F1=0.7394, P=0.6323, R=0.8900
+        - Rumour: F1=0.6658, P=0.8503, R=0.5470
+      [Đối chứng Baseline 3] F1 gốc: 70.78% -> UC-TTT: 70.26% (-0.53%)
+
+----------------------------------------------------------------------
+>>> FOLD 5/5: TEST EVENT = [sydneysiege] | VAL = [Stratified 30% train pool]
+    Train events: charliehebdo, ferguson, germanwings-crash, ottawashooting
+    Threads count: Train=2993, Val=1281, Test=1173
+  Epoch 01/35 * | Train Loss: 0.6039, Acc: 0.6846, F1: 0.5546 | Val Loss: 0.4936, Acc: 0.7541, F1: 0.6615
+  Epoch 02/35 * | Train Loss: 0.4991, Acc: 0.7638, F1: 0.7184 | Val Loss: 0.4417, Acc: 0.7963, F1: 0.7339
+  Epoch 03/35 * | Train Loss: 0.4273, Acc: 0.7932, F1: 0.7594 | Val Loss: 0.3878, Acc: 0.8189, F1: 0.7919
+  Epoch 05/35 * | Train Loss: 0.3630, Acc: 0.8293, F1: 0.8052 | Val Loss: 0.3792, Acc: 0.8322, F1: 0.8055
+  Epoch 10/35 * | Train Loss: 0.2976, Acc: 0.8707, F1: 0.8518 | Val Loss: 0.3716, Acc: 0.8431, F1: 0.8089
+  Epoch 15/35   | Train Loss: 0.2156, Acc: 0.9108, F1: 0.8979 | Val Loss: 0.3994, Acc: 0.8517, F1: 0.8311
+  [Early Stopping] Đạt ngưỡng kiên nhẫn tại epoch 18. Selected Checkpoint tại Epoch 10 (tiêu chí 'loss_stabilize').
+  -> Đã nạp checkpoint được chọn tại Epoch 10 (tiêu chí 'loss_stabilize') để đánh giá Test set.
+  >>> KẾT QUẢ FOLD 5 (Test Event: sydneysiege, Time: 503.7s):
+      Accuracy: 0.6454
+      Macro-F1: 0.5786 (P: 0.6684, R: 0.5997)
+        - Non-rumour: F1=0.7463, P=0.6329, R=0.9094
+        - Rumour: F1=0.4108, P=0.7039, R=0.2900
+      [Đối chứng Baseline 3] F1 gốc: 64.90% -> UC-TTT: 57.86% (-7.05%)
+
+================================================================================
+ TỔNG KẾT BENCHMARK LOEO: UC-TTT (Fusion Strategy: GATED)
+================================================================================
+Tổng thời gian chạy: 2394.5s (39.91 phút)
+Mean LOEO Accuracy : 71.26% ± 6.54%
+Mean LOEO Macro-F1 : 67.22% ± 6.55%
+Pooled Accuracy    : 73.82% (+0.61% so với Baseline 3)
+Pooled Macro-F1    : 69.41% (-0.37% so với Baseline 3)
+
+Chi tiết kết quả lưu tại: /kaggle/working/repo/results/ucttt/ucttt_gated_ctx_stance_events5_results.json
+================================================================================

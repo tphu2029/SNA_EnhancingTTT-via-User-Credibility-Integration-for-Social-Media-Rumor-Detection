@@ -1,0 +1,197 @@
+{
+  "using_real_nli": true,
+  "time_horizons": {
+    "15 phút": {
+      "sna_lgbm_no_nli": {
+        "macro_f1": 0.5129,
+        "false_f1": 0.289,
+        "auroc": 0.5157,
+        "auprc": 0.2868,
+        "accuracy": 0.6159
+      },
+      "sna_lgbm_nli": {
+        "macro_f1": 0.5315,
+        "false_f1": 0.3063,
+        "auroc": 0.5146,
+        "auprc": 0.2898,
+        "accuracy": 0.6396
+      }
+    },
+    "30 phút": {
+      "sna_lgbm_no_nli": {
+        "macro_f1": 0.5136,
+        "false_f1": 0.2921,
+        "auroc": 0.4993,
+        "auprc": 0.2853,
+        "accuracy": 0.6144
+      },
+      "sna_lgbm_nli": {
+        "macro_f1": 0.5194,
+        "false_f1": 0.2939,
+        "auroc": 0.5068,
+        "auprc": 0.2954,
+        "accuracy": 0.6251
+      }
+    },
+    "60 phút": {
+      "sna_lgbm_no_nli": {
+        "macro_f1": 0.5155,
+        "false_f1": 0.2828,
+        "auroc": 0.5012,
+        "auprc": 0.3015,
+        "accuracy": 0.6274
+      },
+      "sna_lgbm_nli": {
+        "macro_f1": 0.5271,
+        "false_f1": 0.2947,
+        "auroc": 0.5172,
+        "auprc": 0.3223,
+        "accuracy": 0.6412
+      }
+    },
+    "120 phút": {
+      "sna_lgbm_no_nli": {
+        "macro_f1": 0.5271,
+        "false_f1": 0.2947,
+        "auroc": 0.5147,
+        "auprc": 0.3126,
+        "accuracy": 0.6412
+      },
+      "sna_lgbm_nli": {
+        "macro_f1": 0.5278,
+        "false_f1": 0.3059,
+        "auroc": 0.5274,
+        "auprc": 0.3181,
+        "accuracy": 0.632
+      }
+    },
+    "Toàn luồng": {
+      "sna_lgbm_no_nli": {
+        "macro_f1": 0.5113,
+        "false_f1": 0.2738,
+        "auroc": 0.5113,
+        "auprc": 0.291,
+        "accuracy": 0.6266
+      },
+      "sna_lgbm_nli": {
+        "macro_f1": 0.5223,
+        "false_f1": 0.2949,
+        "auroc": 0.5241,
+        "auprc": 0.2987,
+        "accuracy": 0.6305
+      }
+    }
+  },
+  "reaction_horizons": {
+    "5 phản hồi": {
+      "sna_lgbm_no_nli": {
+        "macro_f1": 0.5219,
+        "false_f1": 0.2973,
+        "auroc": 0.5213,
+        "auprc": 0.3029,
+        "accuracy": 0.6274
+      },
+      "sna_lgbm_nli": {
+        "macro_f1": 0.5273,
+        "false_f1": 0.3016,
+        "auroc": 0.5193,
+        "auprc": 0.2942,
+        "accuracy": 0.635
+      }
+    },
+    "10 phản hồi": {
+      "sna_lgbm_no_nli": {
+        "macro_f1": 0.5181,
+        "false_f1": 0.2903,
+        "auroc": 0.5103,
+        "auprc": 0.2907,
+        "accuracy": 0.6259
+      },
+      "sna_lgbm_nli": {
+        "macro_f1": 0.523,
+        "false_f1": 0.3073,
+        "auroc": 0.5262,
+        "auprc": 0.2991,
+        "accuracy": 0.6205
+      }
+    },
+    "20 phản hồi": {
+      "sna_lgbm_no_nli": {
+        "macro_f1": 0.5163,
+        "false_f1": 0.2806,
+        "auroc": 0.5009,
+        "auprc": 0.2907,
+        "accuracy": 0.6312
+      },
+      "sna_lgbm_nli": {
+        "macro_f1": 0.5114,
+        "false_f1": 0.2782,
+        "auroc": 0.5214,
+        "auprc": 0.2956,
+        "accuracy": 0.6228
+      }
+    },
+    "Toàn luồng": {
+      "sna_lgbm_no_nli": {
+        "macro_f1": 0.5113,
+        "false_f1": 0.2738,
+        "auroc": 0.5113,
+        "auprc": 0.291,
+        "accuracy": 0.6266
+      },
+      "sna_lgbm_nli": {
+        "macro_f1": 0.5223,
+        "false_f1": 0.2949,
+        "auroc": 0.5241,
+        "auprc": 0.2987,
+        "accuracy": 0.6305
+      }
+    }
+  },
+  "spread_dynamics_4class": {
+    "Non-rumour": {
+      "count": 3584,
+      "mean_structural_virality": 2.822,
+      "median_structural_virality": 2.147,
+      "mean_nli_contradict": 0.1945,
+      "mean_cred_weighted_contradict": 0.1904,
+      "mean_frac_strong_contradict": 0.1486,
+      "mean_debunk_escalation": 0.012,
+      "pct_threads_with_strong_debunk": 59.49,
+      "median_first_debunk_min_when_present": 9.2
+    },
+    "False (Misinformation)": {
+      "count": 360,
+      "mean_structural_virality": 2.467,
+      "median_structural_virality": 2.079,
+      "mean_nli_contradict": 0.1684,
+      "mean_cred_weighted_contradict": 0.1669,
+      "mean_frac_strong_contradict": 0.123,
+      "mean_debunk_escalation": 0.0221,
+      "pct_threads_with_strong_debunk": 58.06,
+      "median_first_debunk_min_when_present": 9.2
+    },
+    "True": {
+      "count": 963,
+      "mean_structural_virality": 2.448,
+      "median_structural_virality": 1.987,
+      "mean_nli_contradict": 0.1463,
+      "mean_cred_weighted_contradict": 0.1442,
+      "mean_frac_strong_contradict": 0.1011,
+      "mean_debunk_escalation": -0.0042,
+      "pct_threads_with_strong_debunk": 52.54,
+      "median_first_debunk_min_when_present": 6.0
+    },
+    "Unverified": {
+      "count": 540,
+      "mean_structural_virality": 2.713,
+      "median_structural_virality": 2.141,
+      "mean_nli_contradict": 0.1807,
+      "mean_cred_weighted_contradict": 0.174,
+      "mean_frac_strong_contradict": 0.1338,
+      "mean_debunk_escalation": 0.0127,
+      "pct_threads_with_strong_debunk": 58.89,
+      "median_first_debunk_min_when_present": 6.0
+    }
+  }
+}

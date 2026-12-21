@@ -145,12 +145,12 @@ def render_header():
     st.markdown(f"""
     <div class="main-header">
         <div style="display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
-            <span class="badge-pill" style="font-weight: 700; color: #60a5fa;">HỆ THỐNG 2 TẦNG: RUMOUR → MISINFORMATION</span>
+            <span class="badge-pill" style="font-weight: 700; color: #60a5fa;">HỆ THỐNG 2 GIAI ĐOẠN: RUMOUR → MISINFORMATION</span>
             <span class="badge-pill" style="color: #34d399; font-weight: 600;">PHEME v5 (5,447 LUỒNG • 360 MISINFO / 963 TRUE / 540 UNVERIFIED)</span>
-            <span class="badge-pill" style="color: #a78bfa; font-weight: 600;">55 CHECKPOINTS TẦNG 1 + MULTI-TASK VERACITY TẦNG 2</span>
+            <span class="badge-pill" style="color: #a78bfa; font-weight: 600;">55 CHECKPOINTS UC-TTT + END-TO-END CF-TWITTER-ROBERTA</span>
         </div>
-        <h1>Phát Hiện Tin Đồn &amp; Thông Tin Sai Lệch: UC-TTT (Gated) vs. TTT Baseline</h1>
-        <p>Hệ thống đối chứng 2 tầng trên chuẩn PHEME v5: <b>Tầng 1 (Rumour Detection)</b> giữa TTT Baseline (67.40% F1) và <b>UC-TTT Full Gated (72.54% Acc / 69.65% F1)</b>; kết hợp <b>Tầng 2 (Misinformation / Veracity Verification)</b> phân tách <i>False (Misinformation) / True / Unverified</i> qua kiến trúc <b>Multi-Task UC-TTT</b>.</p>
+        <h1>Phát Hiện Tin Đồn &amp; Thông Tin Sai Lệch: UC-TTT &amp; CF-Twitter-RoBERTa + SNA + NLI</h1>
+        <p>Hệ thống đối chứng 2 giai đoạn trên chuẩn PHEME v5: <b>Giai đoạn 1 (Rumour Detection LOEO)</b> giữa TTT Baseline (67.40% F1) và <b>UC-TTT Full Gated (75.18% Pool Acc / 69.65% ± 4.00% Mean F1)</b>; kế thừa đặc trưng Uy tín &amp; SNA sang <b>Giai đoạn 2 (Misinformation Detection End-to-End)</b> bằng <b>CF-Twitter-RoBERTa + Top-5 DeBERTa-NLI + 48-d SNA + DEAR-GRL</b> (95.32% E2E Acc CV5 • 0.734 AUROC &amp; Lift@5% 2.73× LOEO).</p>
         <div class="badge-bar">
             <span class="badge-pill">BERT-base (768-d max-pool)</span>
             <span class="badge-pill">Tree Transformer (6L / 12H)</span>
@@ -550,16 +550,21 @@ def main():
             st.dataframe(df_11, use_container_width=True, hide_index=True)
 
     # =========================================================================
-    # MỤC 2B: TẦNG 2 — KIỂM CHỨNG THÔNG TIN SAI LỆCH (MISINFORMATION / VERACITY)
+    # MỤC 2B: GIAI ĐOẠN 2 — BÀI TOÁN CHÍNH MISINFORMATION / VERACITY DETECTION
     # =========================================================================
-    st.subheader("2b. Tầng 2 — Phát hiện Thông tin Sai lệch (Misinformation / Veracity — Multi-Task UC-TTT)")
+    st.subheader("2b. Bài toán chính — Phát hiện Thông tin Sai lệch (CF-Twitter-RoBERTa + 48-d SNA + DeBERTa-NLI)")
+    st.caption(
+        "Kế thừa tư tưởng Uy tín người dùng & cấu trúc SNA từ UC-TTT (Mục 2), mô hình Giai đoạn 2 hợp nhất 48 đặc trưng SNA với Top-5 bằng chứng bác bỏ DeBERTa-NLI "
+        "và huấn luyện đồng bộ End-to-End cả Head 1 P(Rumour) lẫn Head 2 P(Veracity|Rumour) nhằm tránh lệch thang xác suất khi ghép cứng hai mô hình rời."
+    )
     ms2 = results.get("misinformation_stage2", {})
     telem = ms2.get("spread_telemetry", {})
     gt_misinfo = ms2.get("is_misinformation_gt", False)
     gt_4name = ms2.get("ground_truth_4class_name", "Non-rumour")
 
     if ms2.get("available"):
-        def _render_stage2_card(title: str, subtitle: str, pred_obj: dict, accent: str):
+        def _render_stage2_card(title: str, subtitle: str, pred_obj: dict, accent: str, proto_label: str = "CV5"):
+            p_r = pred_obj.get("p_rumour", 0.0) * 100.0
             p_f = pred_obj["p_false_given_rumour"] * 100.0
             p_t = pred_obj["p_true_given_rumour"] * 100.0
             p_u = pred_obj["p_unverified_given_rumour"] * 100.0
@@ -573,7 +578,11 @@ def main():
                 if ok_misinfo
                 else '<span style="color:#f87171; font-weight:700;">Chưa khớp nhãn Misinformation thật</span>'
             )
-            src_label = "Checkpoint sống (.pt)" if pred_obj["source_type"] == "live_checkpoint" else "Out-of-Fold LOEO thật (Kaggle)"
+            src_label = (
+                "Checkpoint sống (.pt)"
+                if pred_obj["source_type"] == "live_checkpoint"
+                else f"Out-of-Fold {proto_label} thật (Kaggle)"
+            )
             st.markdown(f"""
             <div class="ui-card" style="border-top: 4px solid {accent};">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
@@ -586,8 +595,12 @@ def main():
                     </span>
                 </div>
                 <div class="ui-subbox" style="margin:12px 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                    <span><b>Xác suất Tin sai lệch toàn cục</b> <code>P(R) × P(False|R)</code>:</span>
+                    <span><b>Xác suất Tin sai lệch toàn cục</b> <code>P(R) × P(False|R) = {p_r:.1f}% × {p_f:.1f}%</code>:</span>
                     <span style="font-size:18px; font-weight:800; color:{alert_color};">{p_m:.2f}%</span>
+                </div>
+                <div style="margin:8px 0 10px 0; padding-bottom:8px; border-bottom:1px dashed rgba(148,163,184,0.25); font-size:13px;">
+                    <div style="display:flex; justify-content:space-between;"><span><b>Head 1 — P(Rumour)</b> (của chính mô hình này):</span><b style="color:#a78bfa;">{p_r:.2f}%</b></div>
+                    <div class="progress-track"><div style="background:#a78bfa; width:{p_r}%; height:100%;"></div></div>
                 </div>
                 <div style="margin:8px 0; font-size:13px;">
                     <div style="display:flex; justify-content:space-between;"><span>Head 2 — P(False / Misinformation | Rumour):</span><b style="color:#ef4444;">{p_f:.2f}%</b></div>
@@ -610,12 +623,18 @@ def main():
 
         stage2_proto_options = []
         if ms2.get("cv5_available"):
-            stage2_proto_options.append("Giám sát trong sự kiện (5-Fold CV — AUROC 0.885, Lift@5% 8.18×)")
+            stage2_proto_options.append("Giám sát trong sự kiện (5-Fold CV — 95.3% Acc, AUROC 0.918, Lift@5% 10.74×)")
         if ms2.get("loeo_available"):
-            stage2_proto_options.append("Sự kiện mới hoàn toàn (5-Fold LOEO — 2-Stage Hybrid NLI)")
+            loeo_tag = ms2.get("ucttt_model_tag", "")
+            loeo_lbl = (
+                "Sự kiện mới hoàn toàn (5-Fold LOEO — DEAR-GRL: AUROC 0.734, Lift@5% 2.73×, Top-10% Rec 27.5%)"
+                if "DEAR" in loeo_tag
+                else "Sự kiện mới hoàn toàn (5-Fold LOEO — AUROC 0.731, Lift@5% 2.23×)"
+            )
+            stage2_proto_options.append(loeo_lbl)
 
         selected_s2_proto = st.radio(
-            "Kịch bản đánh giá Tầng 2 (Misinformation / Veracity):",
+            "Kịch bản đánh giá Bài toán chính (Misinformation / Veracity):",
             stage2_proto_options,
             horizontal=True,
             key="stage2_protocol_radio",
@@ -628,49 +647,63 @@ def main():
                 if ms2.get("cv5_ttt"):
                     _render_stage2_card(
                         "Multi-Task TTT Baseline (5-Fold CV)",
-                        "Văn bản BERT + Cây lan truyền (KHÔNG User Credibility, KHÔNG NLI)",
+                        "Frozen BERT + Cây lan truyền (KHÔNG User Credibility, KHÔNG NLI)",
                         ms2["cv5_ttt"],
                         "#94a3b8",
+                        proto_label="CV5",
                     )
                 else:
                     st.info("Chưa có file kết quả Multi-Task TTT CV5.")
             with c_m2:
                 if ms2.get("cv5_ucttt"):
+                    cv5_tag = ms2.get("cv5_ucttt_model_tag", "CF-Twitter-RoBERTa + SNA + NLI")
+                    cv5_sub = (
+                        "End-to-End Fine-tuned Twitter-RoBERTa + Top-5 Debunking Evidence + 48-d SNA Gate (95.32% Acc • 0.918 AUROC)"
+                        if "CF-Twitter" in cv5_tag
+                        else "12-d User Credibility + 5-d DeBERTa-v3-FEVER NLI Gated"
+                    )
                     _render_stage2_card(
-                        "Multi-Task UC-TTT + NLI Crowd-Debunking (5-Fold CV)",
-                        "12-d User Credibility + 5-d DeBERTa-v3-FEVER NLI Gated (93.46% E2E Acc • 88.53% AUROC)",
+                        f"Mô hình Đề xuất: {cv5_tag} (5-Fold CV)",
+                        cv5_sub,
                         ms2["cv5_ucttt"],
                         "#60a5fa",
+                        proto_label="CV5",
                     )
                 else:
-                    st.info("Chưa có file kết quả Multi-Task UC-TTT + NLI CV5.")
+                    st.info("Chưa có file kết quả Đề xuất Tầng 2 CV5.")
         else:
             with c_m1:
                 if ms2.get("ttt"):
                     _render_stage2_card(
                         "Multi-Task TTT Baseline (5-Fold LOEO)",
-                        "Không có User Credibility / Context3D / NLI",
+                        "Frozen BERT (KHÔNG User Credibility, KHÔNG NLI)",
                         ms2["ttt"],
                         "#94a3b8",
+                        proto_label="LOEO",
                     )
                 else:
                     st.info("Chưa có file kết quả Multi-Task TTT Baseline LOEO.")
             with c_m2:
                 if ms2.get("ucttt"):
-                    uc_tag = ms2.get("ucttt_model_tag", "Multi-Task UC-TTT")
+                    uc_tag = ms2.get("ucttt_model_tag", "CF-Twitter-RoBERTa + SNA + NLI")
                     uc_sub = (
-                        "2-Stage UC-TTT + NLI Crowd-Debunking + Credibility-Weighted SNA"
-                        if "2-Stage" in uc_tag
-                        else "User Credibility 12-d + Context3D + Gated Stance/Emotion"
+                        "End-to-End Fine-tuned Twitter-RoBERTa + Top-5 Evidence + 48-d SNA + DEAR Event-Agnostic GRL (0.734 AUROC • Lift@5% 2.73× • Top-10% Rec 27.5%)"
+                        if "DEAR" in uc_tag
+                        else (
+                            "End-to-End Fine-tuned Twitter-RoBERTa + Top-5 Debunking Evidence + 48-d SNA Gate (0.731 AUROC • 72.63% Rumour F1)"
+                            if "CF-Twitter" in uc_tag
+                            else "2-Stage UC-TTT + NLI Crowd-Debunking + Credibility-Weighted SNA"
+                        )
                     )
                     _render_stage2_card(
-                        f"Mô hình Đề xuất Tầng 2 ({uc_tag})",
+                        f"Mô hình Đề xuất: {uc_tag} (5-Fold LOEO)",
                         uc_sub,
                         ms2["ucttt"],
                         "#60a5fa",
+                        proto_label="LOEO",
                     )
                 else:
-                    st.info("Chưa có file kết quả Multi-Task UC-TTT LOEO.")
+                    st.info("Chưa có file kết quả Đề xuất Tầng 2 LOEO.")
     else:
         st.info(
             f"**Nhãn Veracity thật của luồng này (PHEME):** `{gt_4name}` "

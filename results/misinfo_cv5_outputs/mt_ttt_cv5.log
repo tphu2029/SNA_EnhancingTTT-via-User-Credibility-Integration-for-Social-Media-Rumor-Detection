@@ -1,0 +1,210 @@
+====================================================================================
+ MISINFORMATION & VERACITY DETECTION BENCHMARK [multitask_ttt_gated_stratified_cv_e5]
+====================================================================================
+Device: cuda (Tesla T4)
+Task: multitask | Protocol: stratified_cv | Backbone: TTT (user=False, dim=12)
+Features: Context3D=False | Stance5D=False | RealNLI=False (0 pairs) | WeightMode=sqrt | Focal=False
+Phân bố dữ liệu (5,447 threads, 1,863 rumours): {'Non-rumour': 3584, 'False (Misinformation)': 360, 'True': 963, 'Unverified': 540}
+
+--------------------------------------------------------------------------
+>>> FOLD 1/5 [stratified_fold_0] | Train=3486, Val=871, Test=1090
+  Ep 01/35 * | TrLoss=1.7672 | ValLoss=1.6111 | R-F1=0.6343 | V3-F1=0.4015 | Misinfo-F1=0.2885
+  Ep 02/35 * | TrLoss=1.5595 | ValLoss=1.3124 | R-F1=0.7659 | V3-F1=0.5664 | Misinfo-F1=0.2920
+  Ep 03/35 * | TrLoss=1.3802 | ValLoss=1.3230 | R-F1=0.7853 | V3-F1=0.5552 | Misinfo-F1=0.3485
+  Ep 04/35 * | TrLoss=1.2715 | ValLoss=1.2564 | R-F1=0.7773 | V3-F1=0.5809 | Misinfo-F1=0.4000
+  Ep 05/35   | TrLoss=1.1692 | ValLoss=1.2059 | R-F1=0.7818 | V3-F1=0.5692 | Misinfo-F1=0.3936
+  Ep 06/35 * | TrLoss=1.0681 | ValLoss=1.1517 | R-F1=0.7786 | V3-F1=0.6840 | Misinfo-F1=0.4786
+  Ep 10/35   | TrLoss=0.7822 | ValLoss=1.3309 | R-F1=0.7768 | V3-F1=0.6650 | Misinfo-F1=0.4742
+  Ep 14/35 * | TrLoss=0.4782 | ValLoss=1.3486 | R-F1=0.8038 | V3-F1=0.7011 | Misinfo-F1=0.5000
+  Ep 15/35   | TrLoss=0.4265 | ValLoss=1.4238 | R-F1=0.7955 | V3-F1=0.6689 | Misinfo-F1=0.5000
+  Ep 20/35   | TrLoss=0.2547 | ValLoss=1.7844 | R-F1=0.7554 | V3-F1=0.6958 | Misinfo-F1=0.5263
+  Ep 21/35 * | TrLoss=0.1719 | ValLoss=1.6916 | R-F1=0.7944 | V3-F1=0.7280 | Misinfo-F1=0.5440
+  Ep 24/35 * | TrLoss=0.0890 | ValLoss=1.8432 | R-F1=0.7848 | V3-F1=0.7426 | Misinfo-F1=0.5397
+  Ep 25/35   | TrLoss=0.0990 | ValLoss=2.1734 | R-F1=0.8091 | V3-F1=0.6779 | Misinfo-F1=0.5091
+  Ep 30/35   | TrLoss=0.0422 | ValLoss=2.1173 | R-F1=0.7822 | V3-F1=0.7211 | Misinfo-F1=0.5391
+  Ep 31/35 * | TrLoss=0.0291 | ValLoss=2.1143 | R-F1=0.7855 | V3-F1=0.7518 | Misinfo-F1=0.5321
+  Ep 35/35   | TrLoss=0.0216 | ValLoss=2.2471 | R-F1=0.7799 | V3-F1=0.7021 | Misinfo-F1=0.5333
+  >>> TEST [stratified_fold_0] (Best Ep 31, 1046.8s):
+    [Stage 1 - Rumour Detection]
+      Accuracy: 0.8266
+      Macro-F1: 0.8044 (P: 0.8098, R: 0.8000)
+        - Non-rumour: F1=0.8703, P=0.8568, R=0.8842
+        - Rumour: F1=0.7386, P=0.7629, R=0.7158
+    [Stage 2 - Veracity 3-Class (False / True / Unverified)]
+      Accuracy: 0.7319
+      Macro-F1: 0.6923 (P: 0.7127, R: 0.6800)
+        - False (Misinformation): F1=0.5839, P=0.6154, R=0.5556
+        - True: F1=0.7990, P=0.7500, R=0.8549
+        - Unverified: F1=0.6939, P=0.7727, R=0.6296
+    [Stage 2b - Resolved Veracity (False vs True)]
+      Accuracy: 0.8226
+      Macro-F1: 0.7687 (P: 0.7787, R: 0.7607)
+      AUROC: 0.8562 | AUPRC: 0.7651 | Thresh: 0.500
+        - True Rumour: F1=0.8804, P=0.8650, R=0.8964
+        - False (Misinformation): F1=0.6569, P=0.6923, R=0.6250
+    [End-to-End - Misinformation Detection (val_thresh=0.540)]
+      Accuracy: 0.9367
+      Macro-F1: 0.7198 (P: 0.7428, R: 0.7015)
+      AUROC: 0.8745 | AUPRC: 0.4857 | Thresh: 0.540
+        - Non-misinformation: F1=0.9663, P=0.9602, R=0.9725
+        - Misinformation (False): F1=0.4733, P=0.5254, R=0.4306
+
+--------------------------------------------------------------------------
+>>> FOLD 2/5 [stratified_fold_1] | Train=3486, Val=871, Test=1090
+  Ep 01/35 * | TrLoss=1.7589 | ValLoss=1.5871 | R-F1=0.4760 | V3-F1=0.4160 | Misinfo-F1=0.2006
+  Ep 02/35 * | TrLoss=1.5800 | ValLoss=1.4528 | R-F1=0.7365 | V3-F1=0.4557 | Misinfo-F1=0.2333
+  Ep 03/35 * | TrLoss=1.3937 | ValLoss=1.3080 | R-F1=0.6435 | V3-F1=0.5759 | Misinfo-F1=0.2703
+  Ep 04/35 * | TrLoss=1.2978 | ValLoss=1.2163 | R-F1=0.7799 | V3-F1=0.6202 | Misinfo-F1=0.3889
+  Ep 05/35   | TrLoss=1.2123 | ValLoss=1.2260 | R-F1=0.7667 | V3-F1=0.6039 | Misinfo-F1=0.3648
+  Ep 06/35 * | TrLoss=1.1458 | ValLoss=1.1831 | R-F1=0.7823 | V3-F1=0.6476 | Misinfo-F1=0.3740
+  Ep 09/35 * | TrLoss=0.9062 | ValLoss=1.3331 | R-F1=0.7908 | V3-F1=0.6410 | Misinfo-F1=0.4220
+  Ep 10/35 * | TrLoss=0.7795 | ValLoss=1.2244 | R-F1=0.7914 | V3-F1=0.7018 | Misinfo-F1=0.4000
+  Ep 15/35   | TrLoss=0.4429 | ValLoss=1.5181 | R-F1=0.7858 | V3-F1=0.6910 | Misinfo-F1=0.4255
+  [EarlyStop] Stop ep 18 -> Best ep 10
+  >>> TEST [stratified_fold_1] (Best Ep 10, 522.4s):
+    [Stage 1 - Rumour Detection]
+      Accuracy: 0.8257
+      Macro-F1: 0.8043 (P: 0.8079, R: 0.8013)
+        - Non-rumour: F1=0.8690, P=0.8595, R=0.8787
+        - Rumour: F1=0.7397, P=0.7563, R=0.7239
+    [Stage 2 - Veracity 3-Class (False / True / Unverified)]
+      Accuracy: 0.7158
+      Macro-F1: 0.6906 (P: 0.6840, R: 0.7007)
+        - False (Misinformation): F1=0.5897, P=0.5476, R=0.6389
+        - True: F1=0.7730, P=0.8079, R=0.7409
+        - Unverified: F1=0.7091, P=0.6964, R=0.7222
+    [Stage 2b - Resolved Veracity (False vs True)]
+      Accuracy: 0.8075
+      Macro-F1: 0.7638 (P: 0.7573, R: 0.7721)
+      AUROC: 0.9011 | AUPRC: 0.8048 | Thresh: 0.500
+        - True Rumour: F1=0.8654, P=0.8817, R=0.8497
+        - False (Misinformation): F1=0.6623, P=0.6329, R=0.6944
+    [End-to-End - Misinformation Detection (val_thresh=0.190)]
+      Accuracy: 0.9211
+      Macro-F1: 0.7342 (P: 0.7027, R: 0.7835)
+      AUROC: 0.9042 | AUPRC: 0.4997 | Thresh: 0.190
+        - Non-misinformation: F1=0.9571, P=0.9726, R=0.9420
+        - Misinformation (False): F1=0.5114, P=0.4327, R=0.6250
+
+--------------------------------------------------------------------------
+>>> FOLD 3/5 [stratified_fold_2] | Train=3487, Val=871, Test=1089
+  Ep 01/35 * | TrLoss=1.7675 | ValLoss=1.6876 | R-F1=0.6882 | V3-F1=0.2271 | Misinfo-F1=0.2338
+  Ep 02/35 * | TrLoss=1.5087 | ValLoss=1.3597 | R-F1=0.7565 | V3-F1=0.5098 | Misinfo-F1=0.2743
+  Ep 03/35 * | TrLoss=1.3399 | ValLoss=1.3527 | R-F1=0.7628 | V3-F1=0.5176 | Misinfo-F1=0.3246
+  Ep 04/35 * | TrLoss=1.2901 | ValLoss=1.3314 | R-F1=0.7970 | V3-F1=0.5481 | Misinfo-F1=0.3420
+  Ep 05/35   | TrLoss=1.1382 | ValLoss=1.5169 | R-F1=0.6856 | V3-F1=0.4861 | Misinfo-F1=0.2381
+  Ep 06/35 * | TrLoss=1.0899 | ValLoss=1.2101 | R-F1=0.8307 | V3-F1=0.6484 | Misinfo-F1=0.3597
+  Ep 10/35   | TrLoss=0.6983 | ValLoss=1.3614 | R-F1=0.8362 | V3-F1=0.6370 | Misinfo-F1=0.4258
+  [EarlyStop] Stop ep 14 -> Best ep 6
+  >>> TEST [stratified_fold_2] (Best Ep 6, 436.2s):
+    [Stage 1 - Rumour Detection]
+      Accuracy: 0.8053
+      Macro-F1: 0.7906 (P: 0.7845, R: 0.8017)
+        - Non-rumour: F1=0.8462, P=0.8820, R=0.8131
+        - Rumour: F1=0.7350, P=0.6869, R=0.7903
+    [Stage 2 - Veracity 3-Class (False / True / Unverified)]
+      Accuracy: 0.6720
+      Macro-F1: 0.6294 (P: 0.6492, R: 0.6264)
+        - False (Misinformation): F1=0.5082, P=0.6200, R=0.4306
+        - True: F1=0.7546, P=0.7647, R=0.7448
+        - Unverified: F1=0.6255, P=0.5630, R=0.7037
+    [Stage 2b - Resolved Veracity (False vs True)]
+      Accuracy: 0.8144
+      Macro-F1: 0.7432 (P: 0.7779, R: 0.7248)
+      AUROC: 0.8367 | AUPRC: 0.6590 | Thresh: 0.500
+        - True Rumour: F1=0.8784, P=0.8389, R=0.9219
+        - False (Misinformation): F1=0.6080, P=0.7170, R=0.5278
+    [End-to-End - Misinformation Detection (val_thresh=0.160)]
+      Accuracy: 0.9091
+      Macro-F1: 0.6987 (P: 0.6706, R: 0.7448)
+      AUROC: 0.8471 | AUPRC: 0.3519 | Thresh: 0.160
+        - Non-misinformation: F1=0.9505, P=0.9674, R=0.9341
+        - Misinformation (False): F1=0.4469, P=0.3738, R=0.5556
+
+--------------------------------------------------------------------------
+>>> FOLD 4/5 [stratified_fold_3] | Train=3487, Val=871, Test=1089
+  Ep 01/35 * | TrLoss=1.7904 | ValLoss=1.5961 | R-F1=0.6837 | V3-F1=0.3014 | Misinfo-F1=0.2308
+  Ep 02/35 * | TrLoss=1.5761 | ValLoss=1.4722 | R-F1=0.6998 | V3-F1=0.5015 | Misinfo-F1=0.2346
+  Ep 03/35 * | TrLoss=1.3643 | ValLoss=1.3177 | R-F1=0.7707 | V3-F1=0.5638 | Misinfo-F1=0.3472
+  Ep 05/35   | TrLoss=1.1901 | ValLoss=1.5095 | R-F1=0.7831 | V3-F1=0.5178 | Misinfo-F1=0.3717
+  Ep 06/35 * | TrLoss=1.0442 | ValLoss=1.1632 | R-F1=0.7637 | V3-F1=0.6749 | Misinfo-F1=0.5128
+  Ep 09/35 * | TrLoss=0.8302 | ValLoss=1.3728 | R-F1=0.7972 | V3-F1=0.6491 | Misinfo-F1=0.5378
+  Ep 10/35   | TrLoss=0.7743 | ValLoss=1.3425 | R-F1=0.7934 | V3-F1=0.6509 | Misinfo-F1=0.4286
+  Ep 11/35 * | TrLoss=0.7222 | ValLoss=1.3211 | R-F1=0.7854 | V3-F1=0.6717 | Misinfo-F1=0.4603
+  Ep 15/35   | TrLoss=0.4504 | ValLoss=2.0252 | R-F1=0.7931 | V3-F1=0.6131 | Misinfo-F1=0.4368
+  Ep 16/35 * | TrLoss=0.3977 | ValLoss=1.7670 | R-F1=0.8040 | V3-F1=0.6621 | Misinfo-F1=0.4578
+  Ep 17/35 * | TrLoss=0.3413 | ValLoss=1.8299 | R-F1=0.8184 | V3-F1=0.6646 | Misinfo-F1=0.5208
+  Ep 20/35   | TrLoss=0.1944 | ValLoss=1.9941 | R-F1=0.7939 | V3-F1=0.6091 | Misinfo-F1=0.4742
+  Ep 25/35   | TrLoss=0.0835 | ValLoss=2.2087 | R-F1=0.7844 | V3-F1=0.6320 | Misinfo-F1=0.4771
+  [EarlyStop] Stop ep 25 -> Best ep 17
+  >>> TEST [stratified_fold_3] (Best Ep 17, 765.4s):
+    [Stage 1 - Rumour Detection]
+      Accuracy: 0.8283
+      Macro-F1: 0.8059 (P: 0.8119, R: 0.8010)
+        - Non-rumour: F1=0.8718, P=0.8571, R=0.8870
+        - Rumour: F1=0.7399, P=0.7666, R=0.7151
+    [Stage 2 - Veracity 3-Class (False / True / Unverified)]
+      Accuracy: 0.7661
+      Macro-F1: 0.7347 (P: 0.7597, R: 0.7189)
+        - False (Misinformation): F1=0.6562, P=0.7500, R=0.5833
+        - True: F1=0.8206, P=0.7767, R=0.8698
+        - Unverified: F1=0.7273, P=0.7525, R=0.7037
+    [Stage 2b - Resolved Veracity (False vs True)]
+      Accuracy: 0.8598
+      Macro-F1: 0.8061 (P: 0.8487, R: 0.7821)
+      AUROC: 0.8935 | AUPRC: 0.7522 | Thresh: 0.500
+        - True Rumour: F1=0.9082, P=0.8673, R=0.9531
+        - False (Misinformation): F1=0.7040, P=0.8302, R=0.6111
+    [End-to-End - Misinformation Detection (val_thresh=0.350)]
+      Accuracy: 0.9431
+      Macro-F1: 0.7535 (P: 0.7728, R: 0.7372)
+      AUROC: 0.8736 | AUPRC: 0.5326 | Thresh: 0.350
+        - Non-misinformation: F1=0.9697, P=0.9649, R=0.9744
+        - Misinformation (False): F1=0.5373, P=0.5806, R=0.5000
+
+--------------------------------------------------------------------------
+>>> FOLD 5/5 [stratified_fold_4] | Train=3486, Val=872, Test=1089
+  Ep 01/35 * | TrLoss=1.7272 | ValLoss=1.4988 | R-F1=0.7286 | V3-F1=0.3632 | Misinfo-F1=0.2570
+  Ep 02/35 * | TrLoss=1.5132 | ValLoss=1.4216 | R-F1=0.7380 | V3-F1=0.5461 | Misinfo-F1=0.3315
+  Ep 03/35 * | TrLoss=1.3506 | ValLoss=1.2045 | R-F1=0.7892 | V3-F1=0.5879 | Misinfo-F1=0.3758
+  Ep 05/35 * | TrLoss=1.1510 | ValLoss=1.0948 | R-F1=0.8058 | V3-F1=0.6632 | Misinfo-F1=0.4677
+  Ep 07/35 * | TrLoss=0.9731 | ValLoss=1.1814 | R-F1=0.8027 | V3-F1=0.6779 | Misinfo-F1=0.4409
+  Ep 08/35 * | TrLoss=0.8603 | ValLoss=1.1031 | R-F1=0.7779 | V3-F1=0.7200 | Misinfo-F1=0.5042
+  Ep 09/35 * | TrLoss=0.7822 | ValLoss=1.1446 | R-F1=0.8303 | V3-F1=0.7141 | Misinfo-F1=0.5185
+  Ep 10/35   | TrLoss=0.8076 | ValLoss=1.2835 | R-F1=0.7784 | V3-F1=0.7039 | Misinfo-F1=0.4486
+  Ep 15/35   | TrLoss=0.3898 | ValLoss=1.3736 | R-F1=0.8145 | V3-F1=0.7075 | Misinfo-F1=0.5714
+  [EarlyStop] Stop ep 17 -> Best ep 9
+  >>> TEST [stratified_fold_4] (Best Ep 9, 510.9s):
+    [Stage 1 - Rumour Detection]
+      Accuracy: 0.8191
+      Macro-F1: 0.8011 (P: 0.7985, R: 0.8040)
+        - Non-rumour: F1=0.8610, P=0.8702, R=0.8520
+        - Rumour: F1=0.7411, P=0.7268, R=0.7560
+    [Stage 2 - Veracity 3-Class (False / True / Unverified)]
+      Accuracy: 0.6997
+      Macro-F1: 0.6625 (P: 0.6996, R: 0.6591)
+        - False (Misinformation): F1=0.5786, P=0.5287, R=0.6389
+        - True: F1=0.7729, P=0.7240, R=0.8290
+        - Unverified: F1=0.6358, P=0.8462, R=0.5093
+    [Stage 2b - Resolved Veracity (False vs True)]
+      Accuracy: 0.8075
+      Macro-F1: 0.7579 (P: 0.7568, R: 0.7590)
+      AUROC: 0.8541 | AUPRC: 0.7629 | Thresh: 0.500
+        - True Rumour: F1=0.8675, P=0.8698, R=0.8653
+        - False (Misinformation): F1=0.6483, P=0.6438, R=0.6528
+    [End-to-End - Misinformation Detection (val_thresh=0.320)]
+      Accuracy: 0.9164
+      Macro-F1: 0.7081 (P: 0.6844, R: 0.7423)
+      AUROC: 0.8925 | AUPRC: 0.5286 | Thresh: 0.320
+        - Non-misinformation: F1=0.9547, P=0.9667, R=0.9430
+        - Misinformation (False): F1=0.4615, P=0.4021, R=0.5417
+
+====================================================================================
+ HOÀN TẤT [multitask_ttt_gated_stratified_cv_e5] trong 3281.7s (54.69 phút)
+  [Pooled] Stage 1 Rumour Macro-F1     : 80.13% (Acc 82.10%)
+  [Pooled] Stage 2 Veracity 3-class F1 : 68.23% (Acc 71.71%)
+  [Pooled] Stage 2b False vs True F1   : 76.81% (AUROC 0.8486)
+  [Pooled] E2E Misinfo (5,447 threads) : False-F1 48.42% | AUROC 0.8521 | AUPRC 0.4391
+  [Pooled] Unified 4-Class Macro-F1    : 59.81% (Acc 75.84%)
+  Results saved to: /kaggle/working/repo/results/misinformation/multitask_ttt_gated_stratified_cv_e5_results.json
+====================================================================================

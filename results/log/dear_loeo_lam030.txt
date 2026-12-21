@@ -1,0 +1,145 @@
+========================================================================================
+ END-TO-END FINE-TUNING: CREDIBILITY-FILTERED EVIDENCE TRANSFORMER [cf_twroberta_sna_nli_dear_loeo_e5_lam030]
+========================================================================================
+Device: cuda (Tesla T4)
+Backbone: cardiffnlp/twitter-roberta-base | Protocol: loeo | SNA48=True | DEAR_Adv=True (lam=0.3, ev_w=0.3, ortho_w=0.15) | MaxLen=256 | TopK_Replies=5
+Loaded 5,447 threads | Real NLI scores: 98,929 pairs
+Formatted 5,447 credibility-filtered evidence prompts & 48-d SNA features in 9.8s.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+>>> FOLD 1/5 [charliehebdo] | Train=2756, Val=689, Test=2002
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 12954.63it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.decoder.bias      | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.decoder.weight    | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  Ep 01/08 * | TrLoss=2.4699 | Val R-F1=77.10% | V3-F1=65.56% | E2E-Misinfo-F1=36.59%
+  Ep 02/08 * | TrLoss=1.4528 | Val R-F1=82.38% | V3-F1=76.38% | E2E-Misinfo-F1=60.76%
+  Ep 03/08 * | TrLoss=1.0218 | Val R-F1=85.64% | V3-F1=77.13% | E2E-Misinfo-F1=70.59%
+  Ep 04/08 * | TrLoss=0.7359 | Val R-F1=85.36% | V3-F1=82.36% | E2E-Misinfo-F1=74.23%
+  Ep 05/08   | TrLoss=0.5588 | Val R-F1=85.29% | V3-F1=81.50% | E2E-Misinfo-F1=68.57%
+  Ep 06/08   | TrLoss=0.4737 | Val R-F1=85.94% | V3-F1=79.76% | E2E-Misinfo-F1=68.63%
+  Ep 07/08   | TrLoss=0.4285 | Val R-F1=86.42% | V3-F1=80.79% | E2E-Misinfo-F1=67.96%
+  [EarlyStop] Stop ep 7 -> Best ep 4
+  >>> TEST [charliehebdo] (274.4s) | R-F1=76.76% | V3-F1=29.02% | F-vs-T=45.22% | E2E-F1=13.40% | E2E-AUC=0.6868
+
+>>> FOLD 2/5 [ferguson] | Train=3549, Val=888, Test=1010
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7969.70it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.decoder.bias      | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.decoder.weight    | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  Ep 01/08 * | TrLoss=2.4230 | Val R-F1=79.57% | V3-F1=42.75% | E2E-Misinfo-F1=36.49%
+  Ep 02/08 * | TrLoss=1.5681 | Val R-F1=84.10% | V3-F1=61.13% | E2E-Misinfo-F1=58.28%
+  Ep 03/08 * | TrLoss=1.2119 | Val R-F1=85.42% | V3-F1=69.93% | E2E-Misinfo-F1=70.15%
+  Ep 04/08 * | TrLoss=0.8750 | Val R-F1=87.52% | V3-F1=72.64% | E2E-Misinfo-F1=69.88%
+  Ep 05/08 * | TrLoss=0.6266 | Val R-F1=87.70% | V3-F1=76.43% | E2E-Misinfo-F1=74.67%
+  Ep 06/08 * | TrLoss=0.5866 | Val R-F1=87.05% | V3-F1=77.64% | E2E-Misinfo-F1=73.53%
+  Ep 07/08 * | TrLoss=0.9356 | Val R-F1=88.00% | V3-F1=78.09% | E2E-Misinfo-F1=77.46%
+  Ep 08/08 * | TrLoss=1.0965 | Val R-F1=87.90% | V3-F1=79.26% | E2E-Misinfo-F1=76.60%
+  >>> TEST [ferguson] (409.6s) | R-F1=50.90% | V3-F1=10.47% | F-vs-T=30.43% | E2E-F1=0.00% | E2E-AUC=0.8420
+
+>>> FOLD 3/5 [germanwings-crash] | Train=4033, Val=1009, Test=405
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7389.11it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.decoder.bias      | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.decoder.weight    | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  Ep 01/08 * | TrLoss=2.2686 | Val R-F1=80.40% | V3-F1=45.14% | E2E-Misinfo-F1=46.85%
+  Ep 02/08 * | TrLoss=1.3936 | Val R-F1=85.28% | V3-F1=69.90% | E2E-Misinfo-F1=61.54%
+  Ep 03/08 * | TrLoss=1.0376 | Val R-F1=86.22% | V3-F1=77.32% | E2E-Misinfo-F1=70.91%
+  Ep 04/08 * | TrLoss=0.7638 | Val R-F1=84.77% | V3-F1=79.82% | E2E-Misinfo-F1=75.00%
+  Ep 05/08 * | TrLoss=0.5752 | Val R-F1=86.13% | V3-F1=84.79% | E2E-Misinfo-F1=82.00%
+  Ep 06/08   | TrLoss=0.4784 | Val R-F1=86.73% | V3-F1=82.21% | E2E-Misinfo-F1=76.27%
+  Ep 07/08   | TrLoss=0.5650 | Val R-F1=87.45% | V3-F1=81.14% | E2E-Misinfo-F1=75.68%
+  Ep 08/08   | TrLoss=1.3433 | Val R-F1=87.39% | V3-F1=82.50% | E2E-Misinfo-F1=77.06%
+  [EarlyStop] Stop ep 8 -> Best ep 5
+  >>> TEST [germanwings-crash] (461.5s) | R-F1=68.21% | V3-F1=25.54% | F-vs-T=44.34% | E2E-F1=2.13% | E2E-AUC=0.5644
+
+>>> FOLD 4/5 [ottawashooting] | Train=3672, Val=918, Test=857
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7405.63it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.decoder.bias      | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.decoder.weight    | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  Ep 01/08 * | TrLoss=2.2451 | Val R-F1=77.19% | V3-F1=50.81% | E2E-Misinfo-F1=34.92%
+  Ep 02/08 * | TrLoss=1.4279 | Val R-F1=84.02% | V3-F1=63.48% | E2E-Misinfo-F1=53.73%
+  Ep 03/08 * | TrLoss=1.0881 | Val R-F1=82.59% | V3-F1=68.62% | E2E-Misinfo-F1=61.68%
+  Ep 04/08 * | TrLoss=0.8338 | Val R-F1=83.14% | V3-F1=75.13% | E2E-Misinfo-F1=65.22%
+  Ep 05/08   | TrLoss=0.6305 | Val R-F1=81.40% | V3-F1=75.07% | E2E-Misinfo-F1=67.19%
+  Ep 06/08 * | TrLoss=0.4958 | Val R-F1=85.10% | V3-F1=77.58% | E2E-Misinfo-F1=67.19%
+  Ep 07/08 * | TrLoss=0.4997 | Val R-F1=86.30% | V3-F1=78.09% | E2E-Misinfo-F1=66.13%
+  Ep 08/08 * | TrLoss=0.6722 | Val R-F1=86.29% | V3-F1=78.32% | E2E-Misinfo-F1=65.62%
+  >>> TEST [ottawashooting] (425.4s) | R-F1=71.06% | V3-F1=33.57% | F-vs-T=49.02% | E2E-F1=6.38% | E2E-AUC=0.7664
+
+>>> FOLD 5/5 [sydneysiege] | Train=3419, Val=855, Test=1173
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10531.40it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.decoder.bias      | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.decoder.weight    | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  Ep 01/08 * | TrLoss=2.2304 | Val R-F1=80.15% | V3-F1=47.61% | E2E-Misinfo-F1=32.31%
+  Ep 02/08 * | TrLoss=1.3642 | Val R-F1=82.84% | V3-F1=73.82% | E2E-Misinfo-F1=65.42%
+  Ep 03/08 * | TrLoss=1.0222 | Val R-F1=88.39% | V3-F1=79.59% | E2E-Misinfo-F1=79.28%
+  Ep 04/08 * | TrLoss=0.7080 | Val R-F1=88.47% | V3-F1=82.37% | E2E-Misinfo-F1=80.77%
+  Ep 05/08 * | TrLoss=0.5252 | Val R-F1=88.47% | V3-F1=84.90% | E2E-Misinfo-F1=82.00%
+  Ep 06/08 * | TrLoss=0.4397 | Val R-F1=88.57% | V3-F1=87.20% | E2E-Misinfo-F1=81.90%
+  Ep 07/08   | TrLoss=0.6110 | Val R-F1=88.95% | V3-F1=83.95% | E2E-Misinfo-F1=79.28%
+  Ep 08/08   | TrLoss=0.7756 | Val R-F1=87.96% | V3-F1=84.91% | E2E-Misinfo-F1=77.19%
+  >>> TEST [sydneysiege] (404.8s) | R-F1=60.49% | V3-F1=32.15% | F-vs-T=46.70% | E2E-F1=6.67% | E2E-AUC=0.6478
+
+========================================================================================
+ HOÀN TẤT [cf_twroberta_sna_nli_dear_loeo_e5_lam030] trong 33.4 phút!
+  1. Rumour Detection   : Acc=74.72% | Macro-F1=70.01%
+  2. Veracity 3-Class   : Acc=42.67% | Macro-F1=30.84% | False-F1=13.25%
+  3. False vs True      : Acc=61.60% | Macro-F1=48.09% | AUROC=0.5098
+  4. E2E Misinfo (5,447): Acc=91.19% | Misinfo-F1=8.40% | AUROC=0.7240 | AUPRC=0.1285
+     Triage Ranking     : Top-5% Rec=9.7% (Lift 1.95x) | Top-10% Rec=22.2% (Lift 2.22x)
+  5. Unified 4-Class    : Acc=65.30% | Macro-F1=33.20%
+  Saved -> /kaggle/working/repo/results/cf_evidence/cf_twroberta_sna_nli_dear_loeo_e5_lam030_results.json
+========================================================================================
