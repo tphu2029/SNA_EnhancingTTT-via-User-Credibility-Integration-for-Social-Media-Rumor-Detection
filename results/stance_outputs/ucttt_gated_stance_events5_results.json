@@ -1,0 +1,243 @@
+{
+  "model_name": "User-Credibility Temporal Tree Transformer (UC-TTT, Fusion: GATED + Stance)",
+  "use_user_credibility": true,
+  "fusion_type": "gated",
+  "date": "2026-12-16 08:20:49",
+  "hyperparameters": {
+    "d_model": 768,
+    "nhead": 12,
+    "num_tree_layers": 6,
+    "num_time_windows": 8,
+    "window_mode": "fixed_posts",
+    "window_size": 8,
+    "gru_hidden_dim": 128,
+    "user_input_dim": 12,
+    "use_stance": true,
+    "fusion_type": "gated",
+    "dropout": 0.2,
+    "lr": 4.2e-05,
+    "weight_decay": 0.0001,
+    "batch_size": 32,
+    "patience": 8,
+    "seed": 42
+  },
+  "mean_loeo": {
+    "accuracy": 0.7090424423132561,
+    "accuracy_std": 0.07134399039063813,
+    "macro_f1": 0.6645338625834254,
+    "macro_f1_std": 0.07224074212911265
+  },
+  "pooled": {
+    "accuracy": 0.7371029924729209,
+    "macro_f1": 0.690844522234324,
+    "macro_precision": 0.7084683023829705,
+    "macro_recall": 0.683075477700138,
+    "delta_pooled_accuracy": 0.004956856985496638,
+    "delta_pooled_macro_f1": -0.0069691098348036995,
+    "class_metrics": {
+      "Non-rumour": {
+        "precision": 0.7710327455919396,
+        "recall": 0.8540736607142857,
+        "f1": 0.8104315594387079
+      },
+      "Rumour": {
+        "precision": 0.6459038591740014,
+        "recall": 0.5120772946859904,
+        "f1": 0.5712574850299401
+      }
+    },
+    "confusion_matrix": [
+      [
+        3061,
+        523
+      ],
+      [
+        909,
+        954
+      ]
+    ]
+  },
+  "folds": [
+    {
+      "fold_idx": 0,
+      "test_event": "charliehebdo",
+      "val_event": "Stratified 30% train pool",
+      "best_epoch": 7,
+      "best_val_macro_f1": 0.8115651220419382,
+      "test_accuracy": 0.8316683316683317,
+      "test_macro_f1": 0.7627530845573278,
+      "test_macro_precision": 0.7573143936473672,
+      "test_macro_recall": 0.7688980484401189,
+      "baseline_macro_f1": 0.7511641511641511,
+      "delta_macro_f1": 0.011588933393176681,
+      "class_metrics": {
+        "Non-rumour": {
+          "precision": 0.8990825688073395,
+          "recall": 0.8823151125401929,
+          "f1": 0.8906199285946121
+        },
+        "Rumour": {
+          "precision": 0.615546218487395,
+          "recall": 0.6554809843400448,
+          "f1": 0.6348862405200434
+        }
+      },
+      "confusion_matrix": [
+        [
+          1372,
+          183
+        ],
+        [
+          154,
+          293
+        ]
+      ],
+      "training_time_seconds": 357.23
+    },
+    {
+      "fold_idx": 1,
+      "test_event": "ferguson",
+      "val_event": "Stratified 30% train pool",
+      "best_epoch": 11,
+      "best_val_macro_f1": 0.8254799405540492,
+      "test_accuracy": 0.7089108910891089,
+      "test_macro_f1": 0.6597237819775303,
+      "test_macro_precision": 0.6539494100089207,
+      "test_macro_recall": 0.6881630417370725,
+      "baseline_macro_f1": 0.6329941860465116,
+      "delta_macro_f1": 0.026729595931018757,
+      "class_metrics": {
+        "Non-rumour": {
+          "precision": 0.858034321372855,
+          "recall": 0.7304116865869854,
+          "f1": 0.7890961262553802
+        },
+        "Rumour": {
+          "precision": 0.44986449864498645,
+          "recall": 0.6459143968871596,
+          "f1": 0.5303514376996805
+        }
+      },
+      "confusion_matrix": [
+        [
+          550,
+          203
+        ],
+        [
+          91,
+          166
+        ]
+      ],
+      "training_time_seconds": 503.8
+    },
+    {
+      "fold_idx": 2,
+      "test_event": "germanwings-crash",
+      "val_event": "Stratified 30% train pool",
+      "best_epoch": 9,
+      "best_val_macro_f1": 0.8046296389041919,
+      "test_accuracy": 0.6345679012345679,
+      "test_macro_f1": 0.6000373672129398,
+      "test_macro_precision": 0.7035491766800177,
+      "test_macro_recall": 0.633846266400039,
+      "baseline_macro_f1": 0.6289076076310118,
+      "delta_macro_f1": -0.02887024041807207,
+      "class_metrics": {
+        "Non-rumour": {
+          "precision": 0.5856697819314641,
+          "recall": 0.9261083743842364,
+          "f1": 0.7175572519083969
+        },
+        "Rumour": {
+          "precision": 0.8214285714285714,
+          "recall": 0.3415841584158416,
+          "f1": 0.4825174825174825
+        }
+      },
+      "confusion_matrix": [
+        [
+          188,
+          15
+        ],
+        [
+          133,
+          69
+        ]
+      ],
+      "training_time_seconds": 562.99
+    },
+    {
+      "fold_idx": 3,
+      "test_event": "ottawashooting",
+      "val_event": "Stratified 30% train pool",
+      "best_epoch": 5,
+      "best_val_macro_f1": 0.8124446261841478,
+      "test_accuracy": 0.7281213535589265,
+      "test_macro_f1": 0.7270376045920006,
+      "test_macro_precision": 0.7435522550139702,
+      "test_macro_recall": 0.7355661925601751,
+      "baseline_macro_f1": 0.7078221079395854,
+      "delta_macro_f1": 0.019215496652415176,
+      "class_metrics": {
+        "Non-rumour": {
+          "precision": 0.6634050880626223,
+          "recall": 0.8475,
+          "f1": 0.7442371020856202
+        },
+        "Rumour": {
+          "precision": 0.8236994219653179,
+          "recall": 0.6236323851203501,
+          "f1": 0.709838107098381
+        }
+      },
+      "confusion_matrix": [
+        [
+          339,
+          61
+        ],
+        [
+          172,
+          285
+        ]
+      ],
+      "training_time_seconds": 420.06
+    },
+    {
+      "fold_idx": 4,
+      "test_event": "sydneysiege",
+      "val_event": "Stratified 30% train pool",
+      "best_epoch": 12,
+      "best_val_macro_f1": 0.815418529045948,
+      "test_accuracy": 0.6419437340153452,
+      "test_macro_f1": 0.5731174745773286,
+      "test_macro_precision": 0.6641489329159487,
+      "test_macro_recall": 0.5956805349182763,
+      "baseline_macro_f1": 0.6490114440789052,
+      "delta_macro_f1": -0.07589396950157656,
+      "class_metrics": {
+        "Non-rumour": {
+          "precision": 0.6302780638516993,
+          "recall": 0.9093610698365527,
+          "f1": 0.7445255474452555
+        },
+        "Rumour": {
+          "precision": 0.698019801980198,
+          "recall": 0.282,
+          "f1": 0.4017094017094017
+        }
+      },
+      "confusion_matrix": [
+        [
+          612,
+          61
+        ],
+        [
+          359,
+          141
+        ]
+      ],
+      "training_time_seconds": 519.01
+    }
+  ],
+  "total_time_seconds": 2369.85
+}

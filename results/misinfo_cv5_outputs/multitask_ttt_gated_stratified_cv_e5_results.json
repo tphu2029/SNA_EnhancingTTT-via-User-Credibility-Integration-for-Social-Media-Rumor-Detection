@@ -1,0 +1,1325 @@
+{
+  "run_tag": "multitask_ttt_gated_stratified_cv_e5",
+  "task": "multitask",
+  "eval_protocol": "stratified_cv",
+  "date": "2026-12-18 07:39:31",
+  "dataset_distribution": {
+    "total_threads": 5447,
+    "total_rumours": 1863,
+    "overall": {
+      "Non-rumour": 3584,
+      "False (Misinformation)": 360,
+      "True": 963,
+      "Unverified": 540
+    },
+    "per_event": {
+      "charliehebdo": {
+        "Non-rumour": 1555,
+        "False (Misinformation)": 114,
+        "True": 186,
+        "Unverified": 147
+      },
+      "ferguson": {
+        "Non-rumour": 753,
+        "False (Misinformation)": 6,
+        "True": 10,
+        "Unverified": 241
+      },
+      "germanwings-crash": {
+        "Non-rumour": 203,
+        "False (Misinformation)": 86,
+        "True": 85,
+        "Unverified": 31
+      },
+      "ottawashooting": {
+        "Non-rumour": 400,
+        "False (Misinformation)": 70,
+        "True": 318,
+        "Unverified": 69
+      },
+      "sydneysiege": {
+        "Non-rumour": 673,
+        "False (Misinformation)": 84,
+        "True": 364,
+        "Unverified": 52
+      }
+    }
+  },
+  "hyperparameters": {
+    "use_user_credibility": false,
+    "user_input_dim": 12,
+    "fusion_type": "gated",
+    "use_interaction_features": false,
+    "use_stance": false,
+    "loss_weight_veracity": 1.0,
+    "veracity_weight_mode": "sqrt",
+    "use_focal_loss": false,
+    "checkpoint_criterion": "max_f1",
+    "d_model": 768,
+    "nhead": 12,
+    "num_tree_layers": 6,
+    "lr": 4.2e-05,
+    "batch_size": 32,
+    "epochs": 35,
+    "seed": 42
+  },
+  "folds": [
+    {
+      "fold_idx": 0,
+      "fold_name": "stratified_fold_0",
+      "best_epoch": 31,
+      "val_tuned_misinfo_threshold": 0.54,
+      "rumour_metrics": {
+        "accuracy": 0.826605504587156,
+        "macro_precision": 0.8098069498069498,
+        "macro_recall": 0.800028791396981,
+        "macro_f1": 0.8044353058777629,
+        "weighted_f1": 0.8252160915890197,
+        "class_metrics": {
+          "Non-rumour": {
+            "precision": 0.8567567567567568,
+            "recall": 0.8842398884239888,
+            "f1": 0.8702814001372684
+          },
+          "Rumour": {
+            "precision": 0.7628571428571429,
+            "recall": 0.7158176943699732,
+            "f1": 0.7385892116182573
+          }
+        },
+        "confusion_matrix": [
+          [
+            634,
+            83
+          ],
+          [
+            106,
+            267
+          ]
+        ]
+      },
+      "veracity_3class_metrics": {
+        "accuracy": 0.7319034852546917,
+        "macro_precision": 0.7127039627039627,
+        "macro_recall": 0.6800358216593105,
+        "macro_f1": 0.6922835446191343,
+        "weighted_f1": 0.7270660755795569,
+        "class_metrics": {
+          "False (Misinformation)": {
+            "precision": 0.6153846153846154,
+            "recall": 0.5555555555555556,
+            "f1": 0.583941605839416
+          },
+          "True": {
+            "precision": 0.75,
+            "recall": 0.8549222797927462,
+            "f1": 0.7990314769975787
+          },
+          "Unverified": {
+            "precision": 0.7727272727272727,
+            "recall": 0.6296296296296297,
+            "f1": 0.6938775510204082
+          }
+        },
+        "confusion_matrix": [
+          [
+            40,
+            22,
+            10
+          ],
+          [
+            18,
+            165,
+            10
+          ],
+          [
+            7,
+            33,
+            68
+          ]
+        ]
+      },
+      "resolved_veracity_metrics": {
+        "accuracy": 0.8226415094339623,
+        "macro_precision": 0.7786538461538461,
+        "macro_recall": 0.7606865284974094,
+        "macro_f1": 0.7686707156256385,
+        "weighted_f1": 0.8196899816475695,
+        "class_metrics": {
+          "True Rumour": {
+            "precision": 0.865,
+            "recall": 0.8963730569948186,
+            "f1": 0.8804071246819338
+          },
+          "False (Misinformation)": {
+            "precision": 0.6923076923076923,
+            "recall": 0.625,
+            "f1": 0.656934306569343
+          }
+        },
+        "confusion_matrix": [
+          [
+            173,
+            20
+          ],
+          [
+            27,
+            45
+          ]
+        ],
+        "threshold": 0.5,
+        "positive_count": 72,
+        "predicted_positive_count": 65,
+        "auroc": 0.8562176165803109,
+        "auprc": 0.7651457577213049
+      },
+      "misinfo_e2e_metrics": {
+        "accuracy": 0.936697247706422,
+        "macro_precision": 0.74282825625935,
+        "macro_recall": 0.7015253219821,
+        "macro_f1": 0.7198037396756564,
+        "weighted_f1": 0.9337570854494878,
+        "class_metrics": {
+          "Non-misinformation": {
+            "precision": 0.9602327837051406,
+            "recall": 0.9724950884086444,
+            "f1": 0.9663250366032211
+          },
+          "Misinformation (False)": {
+            "precision": 0.5254237288135594,
+            "recall": 0.4305555555555556,
+            "f1": 0.4732824427480916
+          }
+        },
+        "confusion_matrix": [
+          [
+            990,
+            28
+          ],
+          [
+            41,
+            31
+          ]
+        ],
+        "threshold": 0.54,
+        "positive_count": 72,
+        "predicted_positive_count": 59,
+        "auroc": 0.8745497707924035,
+        "auprc": 0.48574013092235097
+      },
+      "four_class_metrics": {
+        "accuracy": 0.7660550458715596,
+        "macro_precision": 0.6276473258702882,
+        "macro_recall": 0.5896852359708984,
+        "macro_f1": 0.6042611026593311,
+        "weighted_f1": 0.759407033811415,
+        "class_metrics": {
+          "Non-rumour": {
+            "precision": 0.8532974427994616,
+            "recall": 0.8842398884239888,
+            "f1": 0.8684931506849315
+          },
+          "False (Misinformation)": {
+            "precision": 0.5254237288135594,
+            "recall": 0.4305555555555556,
+            "f1": 0.4732824427480916
+          },
+          "True": {
+            "precision": 0.6190476190476191,
+            "recall": 0.6735751295336787,
+            "f1": 0.6451612903225806
+          },
+          "Unverified": {
+            "precision": 0.5128205128205128,
+            "recall": 0.37037037037037035,
+            "f1": 0.43010752688172044
+          }
+        },
+        "confusion_matrix": [
+          [
+            634,
+            11,
+            43,
+            29
+          ],
+          [
+            24,
+            31,
+            13,
+            4
+          ],
+          [
+            45,
+            13,
+            130,
+            5
+          ],
+          [
+            40,
+            4,
+            24,
+            40
+          ]
+        ]
+      },
+      "training_time_seconds": 1046.77
+    },
+    {
+      "fold_idx": 1,
+      "fold_name": "stratified_fold_1",
+      "best_epoch": 10,
+      "val_tuned_misinfo_threshold": 0.19,
+      "rumour_metrics": {
+        "accuracy": 0.8256880733944955,
+        "macro_precision": 0.8078920517729602,
+        "macro_recall": 0.8012608388392206,
+        "macro_f1": 0.8043457723193197,
+        "weighted_f1": 0.8247395266800432,
+        "class_metrics": {
+          "Non-rumour": {
+            "precision": 0.859481582537517,
+            "recall": 0.8786610878661087,
+            "f1": 0.8689655172413793
+          },
+          "Rumour": {
+            "precision": 0.7563025210084033,
+            "recall": 0.7238605898123325,
+            "f1": 0.7397260273972602
+          }
+        },
+        "confusion_matrix": [
+          [
+            630,
+            87
+          ],
+          [
+            103,
+            270
+          ]
+        ]
+      },
+      "veracity_3class_metrics": {
+        "accuracy": 0.7158176943699732,
+        "macro_precision": 0.6839857411891309,
+        "macro_recall": 0.700681251199386,
+        "macro_f1": 0.6906024906024907,
+        "weighted_f1": 0.7191076150861673,
+        "class_metrics": {
+          "False (Misinformation)": {
+            "precision": 0.5476190476190477,
+            "recall": 0.6388888888888888,
+            "f1": 0.5897435897435898
+          },
+          "True": {
+            "precision": 0.807909604519774,
+            "recall": 0.7409326424870466,
+            "f1": 0.772972972972973
+          },
+          "Unverified": {
+            "precision": 0.6964285714285714,
+            "recall": 0.7222222222222222,
+            "f1": 0.7090909090909091
+          }
+        },
+        "confusion_matrix": [
+          [
+            46,
+            15,
+            11
+          ],
+          [
+            27,
+            143,
+            23
+          ],
+          [
+            11,
+            19,
+            78
+          ]
+        ]
+      },
+      "resolved_veracity_metrics": {
+        "accuracy": 0.8075471698113208,
+        "macro_precision": 0.757315911256295,
+        "macro_recall": 0.7720926885434658,
+        "macro_f1": 0.7638435059148334,
+        "weighted_f1": 0.8102307281207543,
+        "class_metrics": {
+          "True Rumour": {
+            "precision": 0.8817204301075269,
+            "recall": 0.8497409326424871,
+            "f1": 0.8654353562005277
+          },
+          "False (Misinformation)": {
+            "precision": 0.6329113924050633,
+            "recall": 0.6944444444444444,
+            "f1": 0.6622516556291391
+          }
+        },
+        "confusion_matrix": [
+          [
+            164,
+            29
+          ],
+          [
+            22,
+            50
+          ]
+        ],
+        "threshold": 0.5,
+        "positive_count": 72,
+        "predicted_positive_count": 79,
+        "auroc": 0.9010506620610248,
+        "auprc": 0.8048470429179974
+      },
+      "misinfo_e2e_metrics": {
+        "accuracy": 0.9211009174311927,
+        "macro_precision": 0.7026544702761741,
+        "macro_recall": 0.7835216110019647,
+        "macro_f1": 0.7342247323534749,
+        "weighted_f1": 0.9276436285061237,
+        "class_metrics": {
+          "Non-misinformation": {
+            "precision": 0.9726166328600405,
+            "recall": 0.9420432220039293,
+            "f1": 0.9570858283433133
+          },
+          "Misinformation (False)": {
+            "precision": 0.4326923076923077,
+            "recall": 0.625,
+            "f1": 0.5113636363636364
+          }
+        },
+        "confusion_matrix": [
+          [
+            959,
+            59
+          ],
+          [
+            27,
+            45
+          ]
+        ],
+        "threshold": 0.19,
+        "positive_count": 72,
+        "predicted_positive_count": 104,
+        "auroc": 0.9042103252564944,
+        "auprc": 0.4997268265643906
+      },
+      "four_class_metrics": {
+        "accuracy": 0.7678899082568807,
+        "macro_precision": 0.6322809414124112,
+        "macro_recall": 0.5946403809450398,
+        "macro_f1": 0.6097003945579658,
+        "weighted_f1": 0.7600279557103088,
+        "class_metrics": {
+          "Non-rumour": {
+            "precision": 0.8438320209973753,
+            "recall": 0.8967921896792189,
+            "f1": 0.8695064232589588
+          },
+          "False (Misinformation)": {
+            "precision": 0.5070422535211268,
+            "recall": 0.5,
+            "f1": 0.5034965034965035
+          },
+          "True": {
+            "precision": 0.6519337016574586,
+            "recall": 0.6113989637305699,
+            "f1": 0.6310160427807486
+          },
+          "Unverified": {
+            "precision": 0.5263157894736842,
+            "recall": 0.37037037037037035,
+            "f1": 0.43478260869565216
+          }
+        },
+        "confusion_matrix": [
+          [
+            643,
+            13,
+            41,
+            20
+          ],
+          [
+            24,
+            36,
+            9,
+            3
+          ],
+          [
+            45,
+            17,
+            118,
+            13
+          ],
+          [
+            50,
+            5,
+            13,
+            40
+          ]
+        ]
+      },
+      "training_time_seconds": 522.44
+    },
+    {
+      "fold_idx": 2,
+      "fold_name": "stratified_fold_2",
+      "best_epoch": 6,
+      "val_tuned_misinfo_threshold": 0.16,
+      "rumour_metrics": {
+        "accuracy": 0.8053259871441689,
+        "macro_precision": 0.7844564310659295,
+        "macro_recall": 0.8017163809780896,
+        "macro_f1": 0.7905769230769231,
+        "weighted_f1": 0.8081839372748464,
+        "class_metrics": {
+          "Non-rumour": {
+            "precision": 0.8819969742813918,
+            "recall": 0.8131101813110181,
+            "f1": 0.8461538461538461
+          },
+          "Rumour": {
+            "precision": 0.6869158878504673,
+            "recall": 0.7903225806451613,
+            "f1": 0.735
+          }
+        },
+        "confusion_matrix": [
+          [
+            583,
+            134
+          ],
+          [
+            78,
+            294
+          ]
+        ]
+      },
+      "veracity_3class_metrics": {
+        "accuracy": 0.6720430107526881,
+        "macro_precision": 0.6492229484386347,
+        "macro_recall": 0.6263503086419754,
+        "macro_f1": 0.6294428462838926,
+        "weighted_f1": 0.6694415672731232,
+        "class_metrics": {
+          "False (Misinformation)": {
+            "precision": 0.62,
+            "recall": 0.4305555555555556,
+            "f1": 0.5081967213114754
+          },
+          "True": {
+            "precision": 0.7647058823529411,
+            "recall": 0.7447916666666666,
+            "f1": 0.7546174142480211
+          },
+          "Unverified": {
+            "precision": 0.562962962962963,
+            "recall": 0.7037037037037037,
+            "f1": 0.6255144032921811
+          }
+        },
+        "confusion_matrix": [
+          [
+            31,
+            20,
+            21
+          ],
+          [
+            11,
+            143,
+            38
+          ],
+          [
+            8,
+            24,
+            76
+          ]
+        ]
+      },
+      "resolved_veracity_metrics": {
+        "accuracy": 0.8143939393939394,
+        "macro_precision": 0.7779218456585889,
+        "macro_recall": 0.7248263888888888,
+        "macro_f1": 0.7432059553349876,
+        "weighted_f1": 0.8046632077599819,
+        "class_metrics": {
+          "True Rumour": {
+            "precision": 0.8388625592417062,
+            "recall": 0.921875,
+            "f1": 0.8784119106699751
+          },
+          "False (Misinformation)": {
+            "precision": 0.7169811320754716,
+            "recall": 0.5277777777777778,
+            "f1": 0.608
+          }
+        },
+        "confusion_matrix": [
+          [
+            177,
+            15
+          ],
+          [
+            34,
+            38
+          ]
+        ],
+        "threshold": 0.5,
+        "positive_count": 72,
+        "predicted_positive_count": 53,
+        "auroc": 0.8366608796296297,
+        "auprc": 0.6589586032835077
+      },
+      "misinfo_e2e_metrics": {
+        "accuracy": 0.9090909090909091,
+        "macro_precision": 0.670622608828064,
+        "macro_recall": 0.7448377581120944,
+        "macro_f1": 0.6987013059602427,
+        "weighted_f1": 0.9171828169036269,
+        "class_metrics": {
+          "Non-misinformation": {
+            "precision": 0.9674134419551935,
+            "recall": 0.9341199606686332,
+            "f1": 0.9504752376188094
+          },
+          "Misinformation (False)": {
+            "precision": 0.37383177570093457,
+            "recall": 0.5555555555555556,
+            "f1": 0.44692737430167595
+          }
+        },
+        "confusion_matrix": [
+          [
+            950,
+            67
+          ],
+          [
+            32,
+            40
+          ]
+        ],
+        "threshold": 0.16,
+        "positive_count": 72,
+        "predicted_positive_count": 107,
+        "auroc": 0.8470719982519392,
+        "auprc": 0.351928634410596
+      },
+      "four_class_metrics": {
+        "accuracy": 0.72910927456382,
+        "macro_precision": 0.5746954582654794,
+        "macro_recall": 0.5647258300402913,
+        "macro_f1": 0.5592554711101653,
+        "weighted_f1": 0.7324631523879768,
+        "class_metrics": {
+          "Non-rumour": {
+            "precision": 0.8726207906295754,
+            "recall": 0.8312412831241283,
+            "f1": 0.8514285714285714
+          },
+          "False (Misinformation)": {
+            "precision": 0.4878048780487805,
+            "recall": 0.2777777777777778,
+            "f1": 0.35398230088495575
+          },
+          "True": {
+            "precision": 0.5616438356164384,
+            "recall": 0.640625,
+            "f1": 0.5985401459854015
+          },
+          "Unverified": {
+            "precision": 0.3767123287671233,
+            "recall": 0.5092592592592593,
+            "f1": 0.4330708661417323
+          }
+        },
+        "confusion_matrix": [
+          [
+            596,
+            9,
+            59,
+            53
+          ],
+          [
+            20,
+            20,
+            15,
+            17
+          ],
+          [
+            41,
+            7,
+            123,
+            21
+          ],
+          [
+            26,
+            5,
+            22,
+            55
+          ]
+        ]
+      },
+      "training_time_seconds": 436.17
+    },
+    {
+      "fold_idx": 3,
+      "fold_name": "stratified_fold_3",
+      "best_epoch": 17,
+      "val_tuned_misinfo_threshold": 0.35,
+      "rumour_metrics": {
+        "accuracy": 0.8282828282828283,
+        "macro_precision": 0.8118567311650885,
+        "macro_recall": 0.8010415260718946,
+        "macro_f1": 0.80587328566349,
+        "weighted_f1": 0.8267686699977379,
+        "class_metrics": {
+          "Non-rumour": {
+            "precision": 0.8571428571428571,
+            "recall": 0.8870292887029289,
+            "f1": 0.8718300205620287
+          },
+          "Rumour": {
+            "precision": 0.7665706051873199,
+            "recall": 0.7150537634408602,
+            "f1": 0.7399165507649513
+          }
+        },
+        "confusion_matrix": [
+          [
+            636,
+            81
+          ],
+          [
+            106,
+            266
+          ]
+        ]
+      },
+      "veracity_3class_metrics": {
+        "accuracy": 0.7661290322580645,
+        "macro_precision": 0.7597398111904213,
+        "macro_recall": 0.7189429012345679,
+        "macro_f1": 0.734720515970516,
+        "weighted_f1": 0.7617153443766348,
+        "class_metrics": {
+          "False (Misinformation)": {
+            "precision": 0.75,
+            "recall": 0.5833333333333334,
+            "f1": 0.65625
+          },
+          "True": {
+            "precision": 0.7767441860465116,
+            "recall": 0.8697916666666666,
+            "f1": 0.8206388206388207
+          },
+          "Unverified": {
+            "precision": 0.7524752475247525,
+            "recall": 0.7037037037037037,
+            "f1": 0.7272727272727273
+          }
+        },
+        "confusion_matrix": [
+          [
+            42,
+            21,
+            9
+          ],
+          [
+            9,
+            167,
+            16
+          ],
+          [
+            5,
+            27,
+            76
+          ]
+        ]
+      },
+      "resolved_veracity_metrics": {
+        "accuracy": 0.8598484848484849,
+        "macro_precision": 0.8487436287221676,
+        "macro_recall": 0.7821180555555556,
+        "macro_f1": 0.8060942928039703,
+        "weighted_f1": 0.8525007895330476,
+        "class_metrics": {
+          "True Rumour": {
+            "precision": 0.8672985781990521,
+            "recall": 0.953125,
+            "f1": 0.9081885856079405
+          },
+          "False (Misinformation)": {
+            "precision": 0.8301886792452831,
+            "recall": 0.6111111111111112,
+            "f1": 0.704
+          }
+        },
+        "confusion_matrix": [
+          [
+            183,
+            9
+          ],
+          [
+            28,
+            44
+          ]
+        ],
+        "threshold": 0.5,
+        "positive_count": 72,
+        "predicted_positive_count": 53,
+        "auroc": 0.8935185185185185,
+        "auprc": 0.7522397123301723
+      },
+      "misinfo_e2e_metrics": {
+        "accuracy": 0.9430670339761249,
+        "macro_precision": 0.7727958036247133,
+        "macro_recall": 0.7372173058013767,
+        "macro_f1": 0.7534903759091042,
+        "weighted_f1": 0.9410819380801351,
+        "class_metrics": {
+          "Non-misinformation": {
+            "precision": 0.9649464459591042,
+            "recall": 0.9744346116027532,
+            "f1": 0.9696673189823874
+          },
+          "Misinformation (False)": {
+            "precision": 0.5806451612903226,
+            "recall": 0.5,
+            "f1": 0.5373134328358209
+          }
+        },
+        "confusion_matrix": [
+          [
+            991,
+            26
+          ],
+          [
+            36,
+            36
+          ]
+        ],
+        "threshold": 0.35,
+        "positive_count": 72,
+        "predicted_positive_count": 62,
+        "auroc": 0.873620670818311,
+        "auprc": 0.5326318938875096
+      },
+      "four_class_metrics": {
+        "accuracy": 0.7777777777777778,
+        "macro_precision": 0.6717199727129017,
+        "macro_recall": 0.6112915020145668,
+        "macro_f1": 0.6335921582800497,
+        "weighted_f1": 0.7710298331883899,
+        "class_metrics": {
+          "Non-rumour": {
+            "precision": 0.8548601864181092,
+            "recall": 0.895397489539749,
+            "f1": 0.8746594005449592
+          },
+          "False (Misinformation)": {
+            "precision": 0.603448275862069,
+            "recall": 0.4861111111111111,
+            "f1": 0.5384615384615384
+          },
+          "True": {
+            "precision": 0.6,
+            "recall": 0.65625,
+            "f1": 0.6268656716417911
+          },
+          "Unverified": {
+            "precision": 0.6285714285714286,
+            "recall": 0.4074074074074074,
+            "f1": 0.4943820224719101
+          }
+        },
+        "confusion_matrix": [
+          [
+            642,
+            11,
+            50,
+            14
+          ],
+          [
+            23,
+            35,
+            13,
+            1
+          ],
+          [
+            47,
+            8,
+            126,
+            11
+          ],
+          [
+            39,
+            4,
+            21,
+            44
+          ]
+        ]
+      },
+      "training_time_seconds": 765.36
+    },
+    {
+      "fold_idx": 4,
+      "fold_name": "stratified_fold_4",
+      "best_epoch": 9,
+      "val_tuned_misinfo_threshold": 0.32,
+      "rumour_metrics": {
+        "accuracy": 0.8191000918273645,
+        "macro_precision": 0.7984947865347001,
+        "macro_recall": 0.8039937394221697,
+        "macro_f1": 0.8010519902405278,
+        "weighted_f1": 0.8199254623267627,
+        "class_metrics": {
+          "Non-rumour": {
+            "precision": 0.8701854493580599,
+            "recall": 0.8519553072625698,
+            "f1": 0.8609738884968243
+          },
+          "Rumour": {
+            "precision": 0.7268041237113402,
+            "recall": 0.7560321715817694,
+            "f1": 0.7411300919842313
+          }
+        },
+        "confusion_matrix": [
+          [
+            610,
+            106
+          ],
+          [
+            91,
+            282
+          ]
+        ]
+      },
+      "veracity_3class_metrics": {
+        "accuracy": 0.6997319034852547,
+        "macro_precision": 0.699623792930081,
+        "macro_recall": 0.6590545640631996,
+        "macro_f1": 0.6624671207978856,
+        "weighted_f1": 0.6957363044264265,
+        "class_metrics": {
+          "False (Misinformation)": {
+            "precision": 0.5287356321839081,
+            "recall": 0.6388888888888888,
+            "f1": 0.5786163522012578
+          },
+          "True": {
+            "precision": 0.7239819004524887,
+            "recall": 0.8290155440414507,
+            "f1": 0.7729468599033816
+          },
+          "Unverified": {
+            "precision": 0.8461538461538461,
+            "recall": 0.5092592592592593,
+            "f1": 0.6358381502890174
+          }
+        },
+        "confusion_matrix": [
+          [
+            46,
+            23,
+            3
+          ],
+          [
+            26,
+            160,
+            7
+          ],
+          [
+            15,
+            38,
+            55
+          ]
+        ]
+      },
+      "resolved_veracity_metrics": {
+        "accuracy": 0.8075471698113208,
+        "macro_precision": 0.7568136415525114,
+        "macro_recall": 0.759031375935521,
+        "macro_f1": 0.7579041648007165,
+        "weighted_f1": 0.8079608615197423,
+        "class_metrics": {
+          "True Rumour": {
+            "precision": 0.8697916666666666,
+            "recall": 0.8652849740932642,
+            "f1": 0.8675324675324675
+          },
+          "False (Misinformation)": {
+            "precision": 0.6438356164383562,
+            "recall": 0.6527777777777778,
+            "f1": 0.6482758620689655
+          }
+        },
+        "confusion_matrix": [
+          [
+            167,
+            26
+          ],
+          [
+            25,
+            47
+          ]
+        ],
+        "threshold": 0.5,
+        "positive_count": 72,
+        "predicted_positive_count": 73,
+        "auroc": 0.8541306850892343,
+        "auprc": 0.7629032179745486
+      },
+      "misinfo_e2e_metrics": {
+        "accuracy": 0.9164370982552801,
+        "macro_precision": 0.6843978633189225,
+        "macro_recall": 0.7423180924287118,
+        "macro_f1": 0.7081211471455374,
+        "weighted_f1": 0.9220978577963058,
+        "class_metrics": {
+          "Non-misinformation": {
+            "precision": 0.9667338709677419,
+            "recall": 0.9429695181907571,
+            "f1": 0.9547038327526133
+          },
+          "Misinformation (False)": {
+            "precision": 0.4020618556701031,
+            "recall": 0.5416666666666666,
+            "f1": 0.46153846153846156
+          }
+        },
+        "confusion_matrix": [
+          [
+            959,
+            58
+          ],
+          [
+            33,
+            39
+          ]
+        ],
+        "threshold": 0.32,
+        "positive_count": 72,
+        "predicted_positive_count": 97,
+        "auroc": 0.8925352343493936,
+        "auprc": 0.528604318108836
+      },
+      "four_class_metrics": {
+        "accuracy": 0.751147842056933,
+        "macro_precision": 0.6047625543582196,
+        "macro_recall": 0.5805407072919447,
+        "macro_f1": 0.5799780447667113,
+        "weighted_f1": 0.745983135458557,
+        "class_metrics": {
+          "Non-rumour": {
+            "precision": 0.8597222222222223,
+            "recall": 0.8645251396648045,
+            "f1": 0.862116991643454
+          },
+          "False (Misinformation)": {
+            "precision": 0.40963855421686746,
+            "recall": 0.4722222222222222,
+            "f1": 0.43870967741935485
+          },
+          "True": {
+            "precision": 0.5782608695652174,
+            "recall": 0.689119170984456,
+            "f1": 0.6288416075650118
+          },
+          "Unverified": {
+            "precision": 0.5714285714285714,
+            "recall": 0.2962962962962963,
+            "f1": 0.3902439024390244
+          }
+        },
+        "confusion_matrix": [
+          [
+            619,
+            25,
+            53,
+            19
+          ],
+          [
+            20,
+            34,
+            17,
+            1
+          ],
+          [
+            41,
+            15,
+            133,
+            4
+          ],
+          [
+            40,
+            9,
+            27,
+            32
+          ]
+        ]
+      },
+      "training_time_seconds": 510.91
+    }
+  ],
+  "total_time_seconds": 3281.66,
+  "pooled": {
+    "rumour": {
+      "accuracy": 0.8210023866348448,
+      "macro_precision": 0.8010621184962154,
+      "macro_recall": 0.8016031021154435,
+      "macro_f1": 0.8013308986494956,
+      "weighted_f1": 0.8210827252672238,
+      "class_metrics": {
+        "Non-rumour": {
+          "precision": 0.864691081912217,
+          "recall": 0.8630022321428571,
+          "f1": 0.8638458315877671
+        },
+        "Rumour": {
+          "precision": 0.7374331550802139,
+          "recall": 0.74020397208803,
+          "f1": 0.7388159657112242
+        }
+      },
+      "confusion_matrix": [
+        [
+          3093,
+          491
+        ],
+        [
+          484,
+          1379
+        ]
+      ]
+    },
+    "veracity_3class": {
+      "accuracy": 0.7171229200214707,
+      "macro_precision": 0.688917040360284,
+      "macro_recall": 0.6770133841006114,
+      "macro_f1": 0.6823031068730465,
+      "weighted_f1": 0.7150392420209883,
+      "class_metrics": {
+        "False (Misinformation)": {
+          "precision": 0.5994152046783626,
+          "recall": 0.5694444444444444,
+          "f1": 0.584045584045584
+        },
+        "True": {
+          "precision": 0.7627450980392156,
+          "recall": 0.8078920041536864,
+          "f1": 0.7846696923852748
+        },
+        "Unverified": {
+          "precision": 0.7045908183632734,
+          "recall": 0.6537037037037037,
+          "f1": 0.6781940441882806
+        }
+      },
+      "confusion_matrix": [
+        [
+          205,
+          101,
+          54
+        ],
+        [
+          91,
+          778,
+          94
+        ],
+        [
+          46,
+          141,
+          353
+        ]
+      ]
+    },
+    "resolved_veracity": {
+      "accuracy": 0.8223733938019653,
+      "macro_precision": 0.7787492260061919,
+      "macro_recall": 0.7597092419522327,
+      "macro_f1": 0.7681074997258954,
+      "weighted_f1": 0.8192361468006926,
+      "class_metrics": {
+        "True Rumour": {
+          "precision": 0.864,
+          "recall": 0.897196261682243,
+          "f1": 0.8802852776362711
+        },
+        "False (Misinformation)": {
+          "precision": 0.6934984520123839,
+          "recall": 0.6222222222222222,
+          "f1": 0.6559297218155198
+        }
+      },
+      "confusion_matrix": [
+        [
+          864,
+          99
+        ],
+        [
+          136,
+          224
+        ]
+      ],
+      "threshold": 0.5,
+      "positive_count": 360,
+      "predicted_positive_count": 323,
+      "auroc": 0.8485692857967001,
+      "auprc": 0.7170137113580733
+    },
+    "misinfo_e2e_fold_val_thresh": {
+      "accuracy": 0.9252799706260327,
+      "macro_precision": 0.7057713443723806,
+      "macro_recall": 0.7418848153244655,
+      "macro_f1": 0.7219400352070058,
+      "weighted_f1": 0.9282920907513896,
+      "class_metrics": {
+        "Non-misinformation": {
+          "precision": 0.966321243523316,
+          "recall": 0.9532140750933753,
+          "f1": 0.959722909450767
+        },
+        "Misinformation (False)": {
+          "precision": 0.44522144522144524,
+          "recall": 0.5305555555555556,
+          "f1": 0.4841571609632446
+        }
+      },
+      "confusion_matrix": [
+        [
+          4849,
+          238
+        ],
+        [
+          169,
+          191
+        ]
+      ],
+      "auroc": 0.8520619007055021,
+      "auprc": 0.4390572748574814
+    },
+    "misinfo_e2e_thresh_0.5": {
+      "accuracy": 0.9368459702588581,
+      "macro_precision": 0.7438363171355499,
+      "macro_recall": 0.687418910949479,
+      "macro_f1": 0.7110872359374267,
+      "weighted_f1": 0.9327199539306574,
+      "class_metrics": {
+        "Non-misinformation": {
+          "precision": 0.9582608695652174,
+          "recall": 0.9748378218989582,
+          "f1": 0.9664782693432079
+        },
+        "Misinformation (False)": {
+          "precision": 0.5294117647058824,
+          "recall": 0.4,
+          "f1": 0.45569620253164556
+        }
+      },
+      "confusion_matrix": [
+        [
+          4959,
+          128
+        ],
+        [
+          216,
+          144
+        ]
+      ],
+      "threshold": 0.5,
+      "positive_count": 360,
+      "predicted_positive_count": 272,
+      "auroc": 0.8520619007055021,
+      "auprc": 0.4390572748574814
+    },
+    "four_class": {
+      "accuracy": 0.7583991187809803,
+      "macro_precision": 0.6129558346709574,
+      "macro_recall": 0.5881804114591059,
+      "macro_f1": 0.5981143581069306,
+      "weighted_f1": 0.7540597462336263,
+      "class_metrics": {
+        "Non-rumour": {
+          "precision": 0.8565181743645804,
+          "recall": 0.8744419642857143,
+          "f1": 0.8653872704680381
+        },
+        "False (Misinformation)": {
+          "precision": 0.5,
+          "recall": 0.43333333333333335,
+          "f1": 0.4642857142857143
+        },
+        "True": {
+          "precision": 0.6,
+          "recall": 0.6542056074766355,
+          "f1": 0.6259314456035767
+        },
+        "Unverified": {
+          "precision": 0.4953051643192488,
+          "recall": 0.3907407407407407,
+          "f1": 0.43685300207039335
+        }
+      },
+      "confusion_matrix": [
+        [
+          3134,
+          69,
+          246,
+          135
+        ],
+        [
+          111,
+          156,
+          67,
+          26
+        ],
+        [
+          219,
+          60,
+          630,
+          54
+        ],
+        [
+          195,
+          27,
+          107,
+          211
+        ]
+      ]
+    }
+  },
+  "mean_all_folds": {
+    "rumour_macro_f1": {
+      "mean": 0.8012566554356046,
+      "std": 0.005568811498171898
+    },
+    "veracity_3class_macro_f1": {
+      "mean": 0.6819033036547838,
+      "std": 0.03493693737133852
+    },
+    "resolved_veracity_macro_f1": {
+      "mean": 0.7679437268960292,
+      "std": 0.020907205230138684
+    },
+    "misinfo_e2e_auroc": {
+      "mean": 0.8783975998937084,
+      "std": 0.01941693929052789
+    },
+    "misinfo_e2e_auprc": {
+      "mean": 0.47972636077873665,
+      "std": 0.06626687418935041
+    },
+    "misinfo_e2e_false_f1": {
+      "mean": 0.4860850695575373,
+      "std": 0.0333560173286836
+    },
+    "four_class_macro_f1": {
+      "mean": 0.5973574342748447,
+      "std": 0.025560779746029043
+    }
+  }
+}

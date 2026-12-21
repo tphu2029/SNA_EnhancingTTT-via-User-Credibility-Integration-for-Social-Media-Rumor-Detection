@@ -949,11 +949,79 @@ class RumorDetectionDemoEngine:
                     except Exception:
                         pass
 
-        # 2b. Ưu tiên nạp kết quả Tầng 2 nâng cấp NLI Crowd-Debunking (stage2_best_ucttt_nli_predictions.json) nếu có
+        # 2b. Ưu tiên nạp kết quả Tầng 2 End-to-End CF-Twitter-RoBERTa + SNA + NLI (CV5 & LOEO) nếu có
+        cf_dir = self.root_dir / "results" / "cf_evidence_outputs"
+        if not cf_dir.exists():
+            cf_dir = self.root_dir / "results" / "cf_evidence"
+        if cf_dir.exists():
+            for proto_key, slot_key in [("stratified_cv", "cv5_ucttt"), ("loeo", "ucttt")]:
+                res_hits = sorted(cf_dir.glob(f"cf_*_{proto_key}_*_results.json"))
+                if not res_hits:
+                    continue
+                rf = res_hits[0]
+                pf = rf.with_name(rf.name.replace("_results.json", "_predictions.json"))
+                if not pf.exists():
+                    continue
+                try:
+                    with open(rf, "r", encoding="utf-8") as f:
+                        summary = json.load(f)
+                    with open(pf, "r", encoding="utf-8") as f:
+                        pred_list = json.load(f)
+                    f_th = {
+                        str(fl.get("fold_name", "")): float(fl.get("val_tuned_misinfo_threshold", 0.5))
+                        for fl in summary.get("folds", [])
+                    }
+                    mean_th = float(np.mean(list(f_th.values()))) if f_th else 0.5
+                    self.misinfo_oof_preds[slot_key] = {str(p["thread_id"]): p for p in pred_list}
+                    self.misinfo_summary_meta[slot_key] = {
+                        "run_tag": "CF-Twitter-RoBERTa + SNA + NLI",
+                        "results_path": str(rf.relative_to(self.root_dir)).replace("\\", "/"),
+                        "predictions_path": str(pf.relative_to(self.root_dir)).replace("\\", "/"),
+                        "summary": summary,
+                        "fold_thresholds": f_th,
+                        "mean_threshold": mean_th,
+                        "hyperparameters": {"use_nli": True, "end_to_end_finetune": True},
+                    }
+                except Exception:
+                    pass
+
+        # 2b-bis. Ưu tiên cao nhất cho LOEO: v4a DEAR-GRL (λ=0.15 — AUROC 0.7339, Lift@5% 2.73×, Top-10% Rec 27.5%)
+        dear_dir = self.root_dir / "results" / "dear_loeo_outputs"
+        if dear_dir.exists():
+            dear_rf = dear_dir / "cf_twroberta_sna_nli_dear_loeo_e5_lam015_results.json"
+            if not dear_rf.exists():
+                hits = sorted(dear_dir.glob("cf_*_dear_loeo_*_results.json"))
+                dear_rf = hits[0] if hits else dear_rf
+            dear_pf = dear_rf.with_name(dear_rf.name.replace("_results.json", "_predictions.json"))
+            if dear_rf.exists() and dear_pf.exists():
+                try:
+                    with open(dear_rf, "r", encoding="utf-8") as f:
+                        summary = json.load(f)
+                    with open(dear_pf, "r", encoding="utf-8") as f:
+                        pred_list = json.load(f)
+                    f_th = {
+                        str(fl.get("fold_name", "")): float(fl.get("val_tuned_misinfo_threshold", 0.5))
+                        for fl in summary.get("folds", [])
+                    }
+                    mean_th = float(np.mean(list(f_th.values()))) if f_th else 0.5
+                    self.misinfo_oof_preds["ucttt"] = {str(p["thread_id"]): p for p in pred_list}
+                    self.misinfo_summary_meta["ucttt"] = {
+                        "run_tag": "CF-Twitter-RoBERTa + SNA + NLI + DEAR-GRL (λ=0.15)",
+                        "results_path": str(dear_rf.relative_to(self.root_dir)).replace("\\", "/"),
+                        "predictions_path": str(dear_pf.relative_to(self.root_dir)).replace("\\", "/"),
+                        "summary": summary,
+                        "fold_thresholds": f_th,
+                        "mean_threshold": mean_th,
+                        "hyperparameters": {"use_nli": True, "end_to_end_finetune": True, "use_event_adversarial": True},
+                    }
+                except Exception:
+                    pass
+
+        # 2c. Fallback LOEO: nạp stage2_best_ucttt_nli_predictions.json nếu chưa có CF-Twitter-RoBERTa / DEAR LOEO
         s2_dir = self.root_dir / "results" / "stage2_misinformation"
         s2_pred = s2_dir / "stage2_best_ucttt_nli_predictions.json"
         s2_res = s2_dir / "stage2_benchmark_results.json"
-        if s2_pred.exists():
+        if s2_pred.exists() and ("CF-Twitter-RoBERTa" not in str(self.misinfo_summary_meta.get("ucttt", {}).get("run_tag", ""))):
             try:
                 with open(s2_pred, "r", encoding="utf-8") as f:
                     pred_list = json.load(f)

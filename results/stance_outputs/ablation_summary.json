@@ -1,0 +1,1057 @@
+{
+  "title": "Ablation Studies Summary (Gated Fusion - 5,447 PHEME v5 Threads)",
+  "protocol": "Leave-One-Event-Out (LOEO) Cross-Validation",
+  "last_updated": "2026-11-28 22:50:00",
+  "dataset": "PHEME v5 (5,447 threads, min_reactions >= 1)",
+  "baseline_full": {
+    "variant_key": "full",
+    "display_name": "UC-TTT (Full)",
+    "category": "baseline",
+    "description": "Đầy đủ 12 đặc trưng người dùng với Gated Fusion (5,447 threads)",
+    "feature_group": "all",
+    "user_input_dim": 12,
+    "model_component": "full",
+    "fusion_type": "gated",
+    "events_mode": "5",
+    "num_folds": 5,
+    "mean_loeo": {
+      "accuracy": 0.7253791852063773,
+      "accuracy_std": 0.05799582197267414,
+      "macro_f1": 0.6964875674779016,
+      "macro_f1_std": 0.03996398839265602
+    },
+    "pooled": {
+      "accuracy": 0.7517899761336515,
+      "macro_f1": 0.7194643344743181,
+      "macro_precision": 0.7239543997813773,
+      "macro_recall": 0.7160161342113335,
+      "delta_pooled_accuracy": 0.019643840646227262,
+      "delta_pooled_macro_f1": 0.021650702405190403,
+      "class_metrics": {
+        "Non-rumour": {
+          "precision": 0.8006465517241379,
+          "recall": 0.8292410714285714,
+          "f1": 0.8146929824561403
+        },
+        "Rumour": {
+          "precision": 0.6472622478386167,
+          "recall": 0.6027911969940956,
+          "f1": 0.6242356864924958
+        }
+      },
+      "confusion_matrix": [
+        [
+          2972,
+          612
+        ],
+        [
+          740,
+          1123
+        ]
+      ]
+    },
+    "folds": [
+      {
+        "fold_idx": 0,
+        "test_event": "charliehebdo",
+        "accuracy": 0.8376623376623377,
+        "macro_f1": 0.7732543652847259,
+        "rumour_precision": 0.625,
+        "rumour_recall": 0.6823266219239373,
+        "rumour_f1": 0.6524064171122995,
+        "non_rumour_f1": 0.8941023134571522
+      },
+      {
+        "fold_idx": 1,
+        "test_event": "ferguson",
+        "accuracy": 0.7178217821782178,
+        "macro_f1": 0.6577984737942701,
+        "rumour_precision": 0.4575757575757576,
+        "rumour_recall": 0.5875486381322957,
+        "rumour_f1": 0.514480408858603,
+        "non_rumour_f1": 0.8011165387299372
+      },
+      {
+        "fold_idx": 2,
+        "test_event": "germanwings-crash",
+        "accuracy": 0.6765432098765433,
+        "macro_f1": 0.6765116548482095,
+        "rumour_precision": 0.6714975845410628,
+        "rumour_recall": 0.6881188118811881,
+        "rumour_f1": 0.6797066014669927,
+        "non_rumour_f1": 0.6733167082294265
+      },
+      {
+        "fold_idx": 3,
+        "test_event": "ottawashooting",
+        "accuracy": 0.6872812135355892,
+        "macro_f1": 0.6833906791062883,
+        "rumour_precision": 0.8098360655737705,
+        "rumour_recall": 0.5404814004376368,
+        "rumour_f1": 0.6482939632545932,
+        "non_rumour_f1": 0.7184873949579832
+      },
+      {
+        "fold_idx": 4,
+        "test_event": "sydneysiege",
+        "accuracy": 0.7075873827791986,
+        "macro_f1": 0.6914826643560144,
+        "rumour_precision": 0.6938271604938272,
+        "rumour_recall": 0.562,
+        "rumour_f1": 0.6209944751381216,
+        "non_rumour_f1": 0.761970853573907
+      }
+    ],
+    "delta_mean_loeo_accuracy": 0.0,
+    "delta_mean_loeo_macro_f1": 0.0,
+    "delta_pooled_accuracy": 0.0,
+    "delta_pooled_macro_f1": 0.0,
+    "elapsed_seconds": 2291.46,
+    "timestamp": "2026-11-28 07:05:25"
+  },
+  "variants": {
+    "full": {
+      "variant_key": "full",
+      "display_name": "UC-TTT (Full)",
+      "category": "baseline",
+      "description": "Đầy đủ 12 đặc trưng người dùng với Gated Fusion (5,447 threads)",
+      "feature_group": "all",
+      "user_input_dim": 12,
+      "model_component": "full",
+      "fusion_type": "gated",
+      "events_mode": "5",
+      "num_folds": 5,
+      "mean_loeo": {
+        "accuracy": 0.7253791852063773,
+        "accuracy_std": 0.05799582197267414,
+        "macro_f1": 0.6964875674779016,
+        "macro_f1_std": 0.03996398839265602
+      },
+      "pooled": {
+        "accuracy": 0.7517899761336515,
+        "macro_f1": 0.7194643344743181,
+        "macro_precision": 0.7239543997813773,
+        "macro_recall": 0.7160161342113335,
+        "delta_pooled_accuracy": 0.019643840646227262,
+        "delta_pooled_macro_f1": 0.021650702405190403,
+        "class_metrics": {
+          "Non-rumour": {
+            "precision": 0.8006465517241379,
+            "recall": 0.8292410714285714,
+            "f1": 0.8146929824561403
+          },
+          "Rumour": {
+            "precision": 0.6472622478386167,
+            "recall": 0.6027911969940956,
+            "f1": 0.6242356864924958
+          }
+        },
+        "confusion_matrix": [
+          [
+            2972,
+            612
+          ],
+          [
+            740,
+            1123
+          ]
+        ]
+      },
+      "folds": [
+        {
+          "fold_idx": 0,
+          "test_event": "charliehebdo",
+          "accuracy": 0.8376623376623377,
+          "macro_f1": 0.7732543652847259,
+          "rumour_precision": 0.625,
+          "rumour_recall": 0.6823266219239373,
+          "rumour_f1": 0.6524064171122995,
+          "non_rumour_f1": 0.8941023134571522
+        },
+        {
+          "fold_idx": 1,
+          "test_event": "ferguson",
+          "accuracy": 0.7178217821782178,
+          "macro_f1": 0.6577984737942701,
+          "rumour_precision": 0.4575757575757576,
+          "rumour_recall": 0.5875486381322957,
+          "rumour_f1": 0.514480408858603,
+          "non_rumour_f1": 0.8011165387299372
+        },
+        {
+          "fold_idx": 2,
+          "test_event": "germanwings-crash",
+          "accuracy": 0.6765432098765433,
+          "macro_f1": 0.6765116548482095,
+          "rumour_precision": 0.6714975845410628,
+          "rumour_recall": 0.6881188118811881,
+          "rumour_f1": 0.6797066014669927,
+          "non_rumour_f1": 0.6733167082294265
+        },
+        {
+          "fold_idx": 3,
+          "test_event": "ottawashooting",
+          "accuracy": 0.6872812135355892,
+          "macro_f1": 0.6833906791062883,
+          "rumour_precision": 0.8098360655737705,
+          "rumour_recall": 0.5404814004376368,
+          "rumour_f1": 0.6482939632545932,
+          "non_rumour_f1": 0.7184873949579832
+        },
+        {
+          "fold_idx": 4,
+          "test_event": "sydneysiege",
+          "accuracy": 0.7075873827791986,
+          "macro_f1": 0.6914826643560144,
+          "rumour_precision": 0.6938271604938272,
+          "rumour_recall": 0.562,
+          "rumour_f1": 0.6209944751381216,
+          "non_rumour_f1": 0.761970853573907
+        }
+      ],
+      "delta_mean_loeo_accuracy": 0.0,
+      "delta_mean_loeo_macro_f1": 0.0,
+      "delta_pooled_accuracy": 0.0,
+      "delta_pooled_macro_f1": 0.0,
+      "elapsed_seconds": 2291.46,
+      "timestamp": "2026-11-28 07:05:25"
+    },
+    "without_profile": {
+      "variant_key": "without_profile",
+      "display_name": "w/o Profile Features",
+      "category": "feature",
+      "description": "Loại bỏ nhóm Profile & Verification (verified, avatar, bio, age; còn 8 đặc trưng)",
+      "feature_group": "no_profile",
+      "user_input_dim": 8,
+      "model_component": "full",
+      "events_mode": "5",
+      "num_folds": 5,
+      "mean_loeo": {
+        "accuracy": 0.7218365721423827,
+        "accuracy_std": 0.05744169554597687,
+        "macro_f1": 0.6974328977010764,
+        "macro_f1_std": 0.043450315561898045
+      },
+      "pooled": {
+        "accuracy": 0.7484854048099872,
+        "macro_f1": 0.7196466274447926,
+        "macro_precision": 0.7204171862771561,
+        "macro_recall": 0.7189177402039721,
+        "class_metrics": {
+          "Non-rumour": {
+            "precision": 0.8066481994459834,
+            "recall": 0.8125,
+            "f1": 0.8095635251598554
+          },
+          "Rumour": {
+            "precision": 0.6341861731083288,
+            "recall": 0.6253354804079442,
+            "f1": 0.6297297297297297
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold_idx": 0,
+          "test_event": "charliehebdo",
+          "accuracy": 0.8326673326673326,
+          "macro_f1": 0.7759919571269441,
+          "rumour_precision": 0.6021897810218978,
+          "rumour_recall": 0.738255033557047,
+          "rumour_f1": 0.6633165829145728,
+          "non_rumour_f1": 0.8886673313393154
+        },
+        {
+          "fold_idx": 1,
+          "test_event": "sydneysiege",
+          "accuracy": 0.7127024722932651,
+          "macro_f1": 0.6992593719687316,
+          "rumour_precision": 0.691764705882353,
+          "rumour_recall": 0.588,
+          "rumour_f1": 0.6356756756756756,
+          "non_rumour_f1": 0.7628430682617875
+        },
+        {
+          "fold_idx": 2,
+          "test_event": "ferguson",
+          "accuracy": 0.697029702970297,
+          "macro_f1": 0.6518041829464492,
+          "rumour_precision": 0.4370179948586118,
+          "rumour_recall": 0.6614785992217899,
+          "rumour_f1": 0.5263157894736842,
+          "non_rumour_f1": 0.777292576419214
+        },
+        {
+          "fold_idx": 3,
+          "test_event": "ottawashooting",
+          "accuracy": 0.7001166861143524,
+          "macro_f1": 0.6970661010957935,
+          "rumour_precision": 0.8184713375796179,
+          "rumour_recall": 0.562363238512035,
+          "rumour_f1": 0.6666666666666666,
+          "non_rumour_f1": 0.7274655355249204
+        },
+        {
+          "fold_idx": 4,
+          "test_event": "germanwings-crash",
+          "accuracy": 0.6666666666666666,
+          "macro_f1": 0.6630428753674635,
+          "rumour_precision": 0.7080745341614907,
+          "rumour_recall": 0.5643564356435643,
+          "rumour_f1": 0.628099173553719,
+          "non_rumour_f1": 0.697986577181208
+        }
+      ],
+      "elapsed_seconds": 2198.14,
+      "timestamp": "2026-11-28 10:06:29",
+      "delta_mean_loeo_accuracy": -0.35,
+      "delta_mean_loeo_macro_f1": 0.09,
+      "delta_pooled_accuracy": -0.33,
+      "delta_pooled_macro_f1": 0.02
+    },
+    "without_counts": {
+      "variant_key": "without_counts",
+      "display_name": "w/o Raw Counts",
+      "category": "feature",
+      "description": "Loại bỏ nhóm Engagement Counts (followers, friends, statuses, favourites, listed; còn 7 đặc trưng)",
+      "feature_group": "no_counts",
+      "user_input_dim": 7,
+      "model_component": "full",
+      "events_mode": "5",
+      "num_folds": 5,
+      "mean_loeo": {
+        "accuracy": 0.6865851975529056,
+        "accuracy_std": 0.07100546386541041,
+        "macro_f1": 0.6514145040832016,
+        "macro_f1_std": 0.07094961381669375
+      },
+      "pooled": {
+        "accuracy": 0.718009913713971,
+        "macro_f1": 0.6819098838349875,
+        "macro_precision": 0.685194212809854,
+        "macro_recall": 0.6793920825425581,
+        "class_metrics": {
+          "Non-rumour": {
+            "precision": 0.7769064359113034,
+            "recall": 0.8016183035714286,
+            "f1": 0.7890689371051909
+          },
+          "Rumour": {
+            "precision": 0.5934819897084048,
+            "recall": 0.5571658615136876,
+            "f1": 0.574750830564784
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold_idx": 0,
+          "test_event": "charliehebdo",
+          "accuracy": 0.7982017982017982,
+          "macro_f1": 0.7339226804327201,
+          "rumour_precision": 0.5376532399299475,
+          "rumour_recall": 0.6868008948545862,
+          "rumour_f1": 0.6031434184675835,
+          "non_rumour_f1": 0.8647019423978567
+        },
+        {
+          "fold_idx": 1,
+          "test_event": "sydneysiege",
+          "accuracy": 0.710997442455243,
+          "macro_f1": 0.688689636923183,
+          "rumour_precision": 0.724233983286908,
+          "rumour_recall": 0.52,
+          "rumour_f1": 0.6053550640279395,
+          "non_rumour_f1": 0.7720242098184263
+        },
+        {
+          "fold_idx": 2,
+          "test_event": "ferguson",
+          "accuracy": 0.6346534653465347,
+          "macro_f1": 0.6044718065839647,
+          "rumour_precision": 0.3818565400843882,
+          "rumour_recall": 0.7042801556420234,
+          "rumour_f1": 0.4952120383036936,
+          "non_rumour_f1": 0.7137315748642359
+        },
+        {
+          "fold_idx": 3,
+          "test_event": "ottawashooting",
+          "accuracy": 0.6989498249708285,
+          "macro_f1": 0.6928264203787677,
+          "rumour_precision": 0.8566308243727598,
+          "rumour_recall": 0.5229759299781181,
+          "rumour_f1": 0.6494565217391305,
+          "non_rumour_f1": 0.7361963190184049
+        },
+        {
+          "fold_idx": 4,
+          "test_event": "germanwings-crash",
+          "accuracy": 0.5901234567901235,
+          "macro_f1": 0.5371619760973729,
+          "rumour_precision": 0.7727272727272727,
+          "rumour_recall": 0.2524752475247525,
+          "rumour_f1": 0.3805970149253731,
+          "non_rumour_f1": 0.6937269372693727
+        }
+      ],
+      "elapsed_seconds": 2095.39,
+      "timestamp": "2026-11-28 10:41:39",
+      "delta_mean_loeo_accuracy": -3.88,
+      "delta_mean_loeo_macro_f1": -4.51,
+      "delta_pooled_accuracy": -3.38,
+      "delta_pooled_macro_f1": -3.76
+    },
+    "without_ratios": {
+      "variant_key": "without_ratios",
+      "display_name": "w/o Derived Ratios",
+      "category": "feature",
+      "description": "Loại bỏ nhóm Derived Ratios (reputation ratio, status rate, favourite rate; còn 9 đặc trưng)",
+      "feature_group": "no_ratios",
+      "user_input_dim": 9,
+      "model_component": "full",
+      "events_mode": "5",
+      "num_folds": 5,
+      "mean_loeo": {
+        "accuracy": 0.7204067148351991,
+        "accuracy_std": 0.05467405622446388,
+        "macro_f1": 0.6849277326853777,
+        "macro_f1_std": 0.04841460737192132
+      },
+      "pooled": {
+        "accuracy": 0.7435285478244905,
+        "macro_f1": 0.7049328841324773,
+        "macro_precision": 0.7148237554841523,
+        "macro_recall": 0.6990415744095545,
+        "class_metrics": {
+          "Non-rumour": {
+            "precision": 0.7852856770153926,
+            "recall": 0.83984375,
+            "f1": 0.8116489146555211
+          },
+          "Rumour": {
+            "precision": 0.644361833952912,
+            "recall": 0.558239398819109,
+            "f1": 0.5982168536094334
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold_idx": 0,
+          "test_event": "charliehebdo",
+          "accuracy": 0.8226773226773226,
+          "macro_f1": 0.7645079704000591,
+          "rumour_precision": 0.5821428571428572,
+          "rumour_recall": 0.7293064876957495,
+          "rumour_f1": 0.64746772591857,
+          "non_rumour_f1": 0.8815482148815482
+        },
+        {
+          "fold_idx": 1,
+          "test_event": "sydneysiege",
+          "accuracy": 0.6777493606138107,
+          "macro_f1": 0.6351051082684294,
+          "rumour_precision": 0.7242647058823529,
+          "rumour_recall": 0.394,
+          "rumour_f1": 0.5103626943005182,
+          "non_rumour_f1": 0.7598475222363406
+        },
+        {
+          "fold_idx": 2,
+          "test_event": "ferguson",
+          "accuracy": 0.7148514851485148,
+          "macro_f1": 0.6434402718326641,
+          "rumour_precision": 0.4485049833887043,
+          "rumour_recall": 0.5252918287937743,
+          "rumour_f1": 0.4838709677419355,
+          "non_rumour_f1": 0.8030095759233926
+        },
+        {
+          "fold_idx": 3,
+          "test_event": "ottawashooting",
+          "accuracy": 0.7176196032672112,
+          "macro_f1": 0.7143994227231164,
+          "rumour_precision": 0.8478964401294499,
+          "rumour_recall": 0.5733041575492341,
+          "rumour_f1": 0.6840731070496083,
+          "non_rumour_f1": 0.7447257383966245
+        },
+        {
+          "fold_idx": 4,
+          "test_event": "germanwings-crash",
+          "accuracy": 0.6691358024691358,
+          "macro_f1": 0.6671858902026198,
+          "rumour_precision": 0.6976744186046512,
+          "rumour_recall": 0.594059405940594,
+          "rumour_f1": 0.6417112299465241,
+          "non_rumour_f1": 0.6926605504587156
+        }
+      ],
+      "elapsed_seconds": 2353.59,
+      "timestamp": "2026-11-28 09:29:33",
+      "delta_mean_loeo_accuracy": -0.5,
+      "delta_mean_loeo_macro_f1": -1.16,
+      "delta_pooled_accuracy": -0.83,
+      "delta_pooled_macro_f1": -1.45
+    },
+    "profile_only": {
+      "variant_key": "profile_only",
+      "display_name": "Profile Only",
+      "category": "feature",
+      "description": "Chỉ sử dụng duy nhất nhóm Profile & Verification (4 đặc trưng)",
+      "feature_group": "profile_only",
+      "user_input_dim": 4,
+      "model_component": "full",
+      "events_mode": "5",
+      "num_folds": 5,
+      "mean_loeo": {
+        "accuracy": 0.7054549449020276,
+        "accuracy_std": 0.04837651948570093,
+        "macro_f1": 0.6774827657555684,
+        "macro_f1_std": 0.03515499954086793
+      },
+      "pooled": {
+        "accuracy": 0.727740040389205,
+        "macro_f1": 0.6941135988468419,
+        "macro_precision": 0.6965897200298858,
+        "macro_recall": 0.6920699470659842,
+        "class_metrics": {
+          "Non-rumour": {
+            "precision": 0.7863177977650586,
+            "recall": 0.8049665178571429,
+            "f1": 0.7955328829449883
+          },
+          "Rumour": {
+            "precision": 0.6068616422947132,
+            "recall": 0.5791733762748256,
+            "f1": 0.5926943147486954
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold_idx": 0,
+          "test_event": "charliehebdo",
+          "accuracy": 0.7972027972027972,
+          "macro_f1": 0.7389049072817729,
+          "rumour_precision": 0.5336617405582923,
+          "rumour_recall": 0.727069351230425,
+          "rumour_f1": 0.615530303030303,
+          "non_rumour_f1": 0.8622795115332429
+        },
+        {
+          "fold_idx": 1,
+          "test_event": "sydneysiege",
+          "accuracy": 0.6947996589940324,
+          "macro_f1": 0.6697593582887701,
+          "rumour_precision": 0.7028571428571428,
+          "rumour_recall": 0.492,
+          "rumour_f1": 0.5788235294117647,
+          "non_rumour_f1": 0.7606951871657754
+        },
+        {
+          "fold_idx": 2,
+          "test_event": "ferguson",
+          "accuracy": 0.6831683168316832,
+          "macro_f1": 0.6447867621522054,
+          "rumour_precision": 0.4251781472684085,
+          "rumour_recall": 0.6964980544747081,
+          "rumour_f1": 0.528023598820059,
+          "non_rumour_f1": 0.7615499254843517
+        },
+        {
+          "fold_idx": 3,
+          "test_event": "ottawashooting",
+          "accuracy": 0.6977829638273045,
+          "macro_f1": 0.6899754592829418,
+          "rumour_precision": 0.875,
+          "rumour_recall": 0.5054704595185996,
+          "rumour_f1": 0.6407766990291263,
+          "non_rumour_f1": 0.7391742195367573
+        },
+        {
+          "fold_idx": 4,
+          "test_event": "germanwings-crash",
+          "accuracy": 0.654320987654321,
+          "macro_f1": 0.643987341772152,
+          "rumour_precision": 0.7313432835820896,
+          "rumour_recall": 0.48514851485148514,
+          "rumour_f1": 0.5833333333333334,
+          "non_rumour_f1": 0.7046413502109705
+        }
+      ],
+      "elapsed_seconds": 2474.82,
+      "timestamp": "2026-11-28 11:23:08",
+      "delta_mean_loeo_accuracy": -1.99,
+      "delta_mean_loeo_macro_f1": -1.9,
+      "delta_pooled_accuracy": -2.4,
+      "delta_pooled_macro_f1": -2.54
+    },
+    "counts_only": {
+      "variant_key": "counts_only",
+      "display_name": "Counts Only",
+      "category": "feature",
+      "description": "Chỉ sử dụng duy nhất nhóm Engagement Counts (5 đặc trưng)",
+      "feature_group": "counts_only",
+      "user_input_dim": 5,
+      "model_component": "full",
+      "events_mode": "5",
+      "num_folds": 5,
+      "mean_loeo": {
+        "accuracy": 0.7077319304909299,
+        "accuracy_std": 0.06261942805913961,
+        "macro_f1": 0.6634128793587338,
+        "macro_f1_std": 0.06536716401902078
+      },
+      "pooled": {
+        "accuracy": 0.7306774371213512,
+        "macro_f1": 0.6843898154280049,
+        "macro_precision": 0.7001093886978874,
+        "macro_recall": 0.6772905374156506,
+        "class_metrics": {
+          "Non-rumour": {
+            "precision": 0.7680425424158015,
+            "recall": 0.8462611607142857,
+            "f1": 0.8052568697729988
+          },
+          "Rumour": {
+            "precision": 0.6321762349799733,
+            "recall": 0.5083199141170156,
+            "f1": 0.563522761083011
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold_idx": 0,
+          "test_event": "charliehebdo",
+          "accuracy": 0.8186813186813187,
+          "macro_f1": 0.7542668694137613,
+          "rumour_precision": 0.5792452830188679,
+          "rumour_recall": 0.6868008948545862,
+          "rumour_f1": 0.6284544524053224,
+          "non_rumour_f1": 0.8800792864222002
+        },
+        {
+          "fold_idx": 1,
+          "test_event": "sydneysiege",
+          "accuracy": 0.6368286445012787,
+          "macro_f1": 0.5501069591898472,
+          "rumour_precision": 0.7341772151898734,
+          "rumour_recall": 0.232,
+          "rumour_f1": 0.3525835866261398,
+          "non_rumour_f1": 0.7476303317535545
+        },
+        {
+          "fold_idx": 2,
+          "test_event": "ferguson",
+          "accuracy": 0.7267326732673267,
+          "macro_f1": 0.6655452586517188,
+          "rumour_precision": 0.470404984423676,
+          "rumour_recall": 0.5875486381322957,
+          "rumour_f1": 0.5224913494809689,
+          "non_rumour_f1": 0.8085991678224688
+        },
+        {
+          "fold_idx": 3,
+          "test_event": "ottawashooting",
+          "accuracy": 0.6872812135355892,
+          "macro_f1": 0.6790800357701766,
+          "rumour_precision": 0.8593155893536122,
+          "rumour_recall": 0.49452954048140046,
+          "rumour_f1": 0.6277777777777778,
+          "non_rumour_f1": 0.7303822937625755
+        },
+        {
+          "fold_idx": 4,
+          "test_event": "germanwings-crash",
+          "accuracy": 0.6691358024691358,
+          "macro_f1": 0.6680652737681656,
+          "rumour_precision": 0.6504424778761062,
+          "rumour_recall": 0.7277227722772277,
+          "rumour_f1": 0.6869158878504673,
+          "non_rumour_f1": 0.6492146596858639
+        }
+      ],
+      "elapsed_seconds": 2208.37,
+      "timestamp": "2026-11-28 08:06:17",
+      "delta_mean_loeo_accuracy": -1.76,
+      "delta_mean_loeo_macro_f1": -3.31,
+      "delta_pooled_accuracy": -2.11,
+      "delta_pooled_macro_f1": -3.51
+    },
+    "ratios_only": {
+      "variant_key": "ratios_only",
+      "display_name": "Ratios Only",
+      "category": "feature",
+      "description": "Chỉ sử dụng duy nhất nhóm Derived Ratios (3 đặc trưng)",
+      "feature_group": "ratios_only",
+      "user_input_dim": 3,
+      "model_component": "full",
+      "events_mode": "5",
+      "num_folds": 5,
+      "mean_loeo": {
+        "accuracy": 0.705633752228439,
+        "accuracy_std": 0.06281754631983401,
+        "macro_f1": 0.6694960416980639,
+        "macro_f1_std": 0.05314840173119909
+      },
+      "pooled": {
+        "accuracy": 0.7295759133467964,
+        "macro_f1": 0.6846466957304368,
+        "macro_precision": 0.6984733557417281,
+        "macro_recall": 0.677999988617629,
+        "class_metrics": {
+          "Non-rumour": {
+            "precision": 0.7693289104363358,
+            "recall": 0.8412388392857143,
+            "f1": 0.8036785285885646
+          },
+          "Rumour": {
+            "precision": 0.6276178010471204,
+            "recall": 0.5147611379495437,
+            "f1": 0.565614862872309
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold_idx": 0,
+          "test_event": "charliehebdo",
+          "accuracy": 0.8296703296703297,
+          "macro_f1": 0.7624445025174169,
+          "rumour_precision": 0.6081632653061224,
+          "rumour_recall": 0.6666666666666666,
+          "rumour_f1": 0.6360725720384205,
+          "non_rumour_f1": 0.8888164329964134
+        },
+        {
+          "fold_idx": 1,
+          "test_event": "sydneysiege",
+          "accuracy": 0.670076726342711,
+          "macro_f1": 0.611340992625812,
+          "rumour_precision": 0.7603686635944701,
+          "rumour_recall": 0.33,
+          "rumour_f1": 0.4602510460251046,
+          "non_rumour_f1": 0.7624309392265194
+        },
+        {
+          "fold_idx": 2,
+          "test_event": "ferguson",
+          "accuracy": 0.6683168316831684,
+          "macro_f1": 0.6310488201958653,
+          "rumour_precision": 0.4097222222222222,
+          "rumour_recall": 0.688715953307393,
+          "rumour_f1": 0.5137880986937591,
+          "non_rumour_f1": 0.7483095416979715
+        },
+        {
+          "fold_idx": 3,
+          "test_event": "ottawashooting",
+          "accuracy": 0.6662777129521587,
+          "macro_f1": 0.6537520483697802,
+          "rumour_precision": 0.8607594936708861,
+          "rumour_recall": 0.44638949671772427,
+          "rumour_f1": 0.5878962536023055,
+          "non_rumour_f1": 0.7196078431372549
+        },
+        {
+          "fold_idx": 4,
+          "test_event": "germanwings-crash",
+          "accuracy": 0.6938271604938272,
+          "macro_f1": 0.6888938447814452,
+          "rumour_precision": 0.756578947368421,
+          "rumour_recall": 0.5693069306930693,
+          "rumour_f1": 0.6497175141242938,
+          "non_rumour_f1": 0.7280701754385965
+        }
+      ],
+      "elapsed_seconds": 1827.2,
+      "timestamp": "2026-11-28 11:53:49",
+      "delta_mean_loeo_accuracy": -1.97,
+      "delta_mean_loeo_macro_f1": -2.7,
+      "delta_pooled_accuracy": -2.22,
+      "delta_pooled_macro_f1": -3.48
+    },
+    "source_only": {
+      "variant_key": "source_only",
+      "display_name": "Source User Only",
+      "category": "feature",
+      "description": "Chỉ dùng thông tin user của tweet gốc (root node), đặt toàn bộ user phản hồi về 0",
+      "feature_group": "source_only",
+      "user_input_dim": 12,
+      "model_component": "full",
+      "events_mode": "5",
+      "num_folds": 5,
+      "mean_loeo": {
+        "accuracy": 0.7102949075744229,
+        "accuracy_std": 0.07703129427344226,
+        "macro_f1": 0.6644868669612785,
+        "macro_f1_std": 0.07448719740582709
+      },
+      "pooled": {
+        "accuracy": 0.7466495318523958,
+        "macro_f1": 0.699841967865841,
+        "macro_precision": 0.7215333388270154,
+        "macro_recall": 0.690845443576988,
+        "class_metrics": {
+          "Non-rumour": {
+            "precision": 0.7745391131041355,
+            "recall": 0.8674665178571429,
+            "f1": 0.8183732561200315
+          },
+          "Rumour": {
+            "precision": 0.6685275645498954,
+            "recall": 0.514224369296833,
+            "f1": 0.5813106796116505
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold_idx": 0,
+          "test_event": "charliehebdo",
+          "accuracy": 0.8341658341658341,
+          "macro_f1": 0.7675040751079116,
+          "rumour_precision": 0.6190476190476191,
+          "rumour_recall": 0.668903803131991,
+          "rumour_f1": 0.6430107526881721,
+          "non_rumour_f1": 0.8919973975276513
+        },
+        {
+          "fold_idx": 1,
+          "test_event": "sydneysiege",
+          "accuracy": 0.7161125319693095,
+          "macro_f1": 0.6897379990706651,
+          "rumour_precision": 0.7522658610271903,
+          "rumour_recall": 0.498,
+          "rumour_f1": 0.5992779783393501,
+          "non_rumour_f1": 0.7801980198019802
+        },
+        {
+          "fold_idx": 2,
+          "test_event": "ferguson",
+          "accuracy": 0.7178217821782178,
+          "macro_f1": 0.6435642828751119,
+          "rumour_precision": 0.4520547945205479,
+          "rumour_recall": 0.5136186770428015,
+          "rumour_f1": 0.4808743169398907,
+          "non_rumour_f1": 0.8062542488103331
+        },
+        {
+          "fold_idx": 3,
+          "test_event": "ottawashooting",
+          "accuracy": 0.690781796966161,
+          "macro_f1": 0.6825504434551058,
+          "rumour_precision": 0.8664122137404581,
+          "rumour_recall": 0.49671772428884026,
+          "rumour_f1": 0.631432545201669,
+          "non_rumour_f1": 0.7336683417085427
+        },
+        {
+          "fold_idx": 4,
+          "test_event": "germanwings-crash",
+          "accuracy": 0.5925925925925926,
+          "macro_f1": 0.5390775342975976,
+          "rumour_precision": 0.7846153846153846,
+          "rumour_recall": 0.2524752475247525,
+          "rumour_f1": 0.38202247191011235,
+          "non_rumour_f1": 0.6961325966850829
+        }
+      ],
+      "elapsed_seconds": 2138.4,
+      "timestamp": "2026-11-28 12:29:41",
+      "delta_mean_loeo_accuracy": -1.51,
+      "delta_mean_loeo_macro_f1": -3.2,
+      "delta_pooled_accuracy": -0.51,
+      "delta_pooled_macro_f1": -1.96
+    },
+    "without_temporal_gru": {
+      "variant_key": "without_temporal_gru",
+      "display_name": "w/o Temporal GRU",
+      "category": "model",
+      "description": "Giữ Tree Transformer tĩnh, bỏ chiều động lực học thời gian (Static Tree)",
+      "feature_group": "all",
+      "user_input_dim": 12,
+      "model_component": "without_temporal_gru",
+      "events_mode": "5",
+      "num_folds": 5,
+      "mean_loeo": {
+        "accuracy": 0.6920038294763714,
+        "accuracy_std": 0.07204802124772658,
+        "macro_f1": 0.6632978750941096,
+        "macro_f1_std": 0.06679921412909051
+      },
+      "pooled": {
+        "accuracy": 0.7240682944740224,
+        "macro_f1": 0.6917386035672037,
+        "macro_precision": 0.6928886525660719,
+        "macro_recall": 0.6906973978701787,
+        "class_metrics": {
+          "Non-rumour": {
+            "precision": 0.7868762062310449,
+            "recall": 0.7963169642857143,
+            "f1": 0.7915684371099708
+          },
+          "Rumour": {
+            "precision": 0.5989010989010989,
+            "recall": 0.5850778314546431,
+            "f1": 0.5919087700244366
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold_idx": 0,
+          "test_event": "charliehebdo",
+          "accuracy": 0.8131868131868132,
+          "macro_f1": 0.7612142689485555,
+          "rumour_precision": 0.5587761674718197,
+          "rumour_recall": 0.7762863534675615,
+          "rumour_f1": 0.649812734082397,
+          "non_rumour_f1": 0.8726158038147139
+        },
+        {
+          "fold_idx": 1,
+          "test_event": "sydneysiege",
+          "accuracy": 0.7289002557544757,
+          "macro_f1": 0.7123953713584298,
+          "rumour_precision": 0.7321428571428571,
+          "rumour_recall": 0.574,
+          "rumour_f1": 0.6434977578475336,
+          "non_rumour_f1": 0.781292984869326
+        },
+        {
+          "fold_idx": 2,
+          "test_event": "ferguson",
+          "accuracy": 0.6297029702970297,
+          "macro_f1": 0.6012035472972973,
+          "rumour_precision": 0.37888198757763975,
+          "rumour_recall": 0.7120622568093385,
+          "rumour_f1": 0.4945945945945946,
+          "non_rumour_f1": 0.7078125
+        },
+        {
+          "fold_idx": 3,
+          "test_event": "ottawashooting",
+          "accuracy": 0.6709451575262544,
+          "macro_f1": 0.6585946770639091,
+          "rumour_precision": 0.869198312236287,
+          "rumour_recall": 0.45076586433260396,
+          "rumour_f1": 0.5936599423631124,
+          "non_rumour_f1": 0.7235294117647059
+        },
+        {
+          "fold_idx": 4,
+          "test_event": "germanwings-crash",
+          "accuracy": 0.6172839506172839,
+          "macro_f1": 0.5830815108023564,
+          "rumour_precision": 0.7701149425287356,
+          "rumour_recall": 0.3316831683168317,
+          "rumour_f1": 0.46366782006920415,
+          "non_rumour_f1": 0.7024952015355086
+        }
+      ],
+      "elapsed_seconds": 2073.39,
+      "timestamp": "2026-11-28 13:04:29",
+      "delta_mean_loeo_accuracy": -3.34,
+      "delta_mean_loeo_macro_f1": -3.32,
+      "delta_pooled_accuracy": -2.77,
+      "delta_pooled_macro_f1": -2.77
+    },
+    "without_tree_transformer": {
+      "variant_key": "without_tree_transformer",
+      "display_name": "w/o Tree Transformer",
+      "category": "model",
+      "description": "Chỉ dùng GRU chuỗi thời gian, bỏ cấu trúc cây lan truyền",
+      "feature_group": "all",
+      "user_input_dim": 12,
+      "model_component": "without_tree_transformer",
+      "events_mode": "5",
+      "num_folds": 5,
+      "mean_loeo": {
+        "accuracy": 0.7183149026610782,
+        "accuracy_std": 0.0576905557132229,
+        "macro_f1": 0.6800612771334089,
+        "macro_f1_std": 0.052670392357479605
+      },
+      "pooled": {
+        "accuracy": 0.7453644207820819,
+        "macro_f1": 0.7071344743153072,
+        "macro_precision": 0.7170084911780137,
+        "macro_recall": 0.7012099160819723,
+        "class_metrics": {
+          "Non-rumour": {
+            "precision": 0.7867397546332551,
+            "recall": 0.8409598214285714,
+            "f1": 0.8129467296021577
+          },
+          "Rumour": {
+            "precision": 0.6472772277227723,
+            "recall": 0.5614600107353731,
+            "f1": 0.6013222190284565
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold_idx": 0,
+          "test_event": "charliehebdo",
+          "accuracy": 0.8176823176823177,
+          "macro_f1": 0.7681972884605563,
+          "rumour_precision": 0.5650793650793651,
+          "rumour_recall": 0.796420581655481,
+          "rumour_f1": 0.6610956360259982,
+          "non_rumour_f1": 0.8752989408951144
+        },
+        {
+          "fold_idx": 1,
+          "test_event": "sydneysiege",
+          "accuracy": 0.7263427109974424,
+          "macro_f1": 0.7107919305347,
+          "rumour_precision": 0.7231920199501247,
+          "rumour_recall": 0.58,
+          "rumour_f1": 0.6437291897891232,
+          "non_rumour_f1": 0.7778546712802769
+        },
+        {
+          "fold_idx": 2,
+          "test_event": "ferguson",
+          "accuracy": 0.7247524752475247,
+          "macro_f1": 0.6334866672584207,
+          "rumour_precision": 0.4578313253012048,
+          "rumour_recall": 0.44357976653696496,
+          "rumour_f1": 0.4505928853754941,
+          "non_rumour_f1": 0.8163804491413474
+        },
+        {
+          "fold_idx": 3,
+          "test_event": "ottawashooting",
+          "accuracy": 0.6709451575262544,
+          "macro_f1": 0.6576312389500885,
+          "rumour_precision": 0.8787878787878788,
+          "rumour_recall": 0.4442013129102845,
+          "rumour_f1": 0.5901162790697675,
+          "non_rumour_f1": 0.7251461988304093
+        },
+        {
+          "fold_idx": 4,
+          "test_event": "germanwings-crash",
+          "accuracy": 0.6518518518518519,
+          "macro_f1": 0.6301992604632789,
+          "rumour_precision": 0.7904761904761904,
+          "rumour_recall": 0.41089108910891087,
+          "rumour_f1": 0.5407166123778502,
+          "non_rumour_f1": 0.7196819085487077
+        }
+      ],
+      "elapsed_seconds": 405.64,
+      "timestamp": "2026-11-28 13:11:29",
+      "delta_mean_loeo_accuracy": -0.71,
+      "delta_mean_loeo_macro_f1": -1.64,
+      "delta_pooled_accuracy": -0.64,
+      "delta_pooled_macro_f1": -1.23
+    }
+  }
+}
