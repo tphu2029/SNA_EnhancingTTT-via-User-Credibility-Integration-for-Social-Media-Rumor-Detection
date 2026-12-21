@@ -18,7 +18,9 @@ if str(ROOT) not in sys.path:
 from src.data.dataset import build_tree, paper_time_windows, _parse_time
 from src.data.interaction_features import extract_interaction_features, INTERACTION_DIM
 from src.data.misinfo_features import (
+    SNA_WITH_NLI_NAMES,
     compute_structural_virality,
+    extract_misinfo_thread_features,
     get_top_debunking_replies,
     load_nli_scores,
 )
@@ -128,6 +130,9 @@ class RumorDetectionDemoEngine:
         self.misinfo_ckpt_cache: Dict[Tuple[str, int], Tuple[MultiTaskUCTTT, str, Dict[str, Any]]] = {}
         self.misinfo_spread_data: Optional[Dict[str, Any]] = None
         self.nli_scores: Optional[Dict[str, np.ndarray]] = None
+        self.shap_summary: Optional[Dict[str, Any]] = None
+        self._shap_lgbm_models: Dict[str, Any] = {}
+        self._shap_resolved_cache: Optional[Tuple[List[Dict[str, Any]], np.ndarray, np.ndarray]] = None
         self._misinfo_scanned: bool = False
 
     def load_data(self):
@@ -1045,7 +1050,127 @@ class RumorDetectionDemoEngine:
                 pass
 
         self._misinfo_scanned = True
+        self.load_shap_summary(force_reload=force_reload)
         return self.misinfo_summary_meta
+
+    def load_shap_summary(self, force_reload: bool = False) -> Optional[Dict[str, Any]]:
+        """Tải kết quả Exact OOF TreeSHAP Tầng 2 (Kaggle) nếu có."""
+        if self.shap_summary is not None and not force_reload:
+            return self.shap_summary
+        for rel in (
+            "results/shap_explainability_results/shap_stage2_summary.json",
+            "results/shap_explainability/shap_stage2_summary.json",
+        ):
+            p = self.root_dir / rel
+            if p.exists():
+                try:
+                    with open(p, "r", encoding="utf-8") as f:
+                        self.shap_summary = json.load(f)
+                    return self.shap_summary
+                except Exception:
+                    continue
+        self.shap_summary = None
+        return None
+
+    def explain_thread_local_shap(
+        self, thread: Dict[str, Any], top_k: int = 8
+    ) -> Optional[Dict[str, Any]]:
+        """Trả về giải thích cục bộ Exact TreeSHAP (Top-K đặc trưng đẩy tăng/giảm log-odds False vs True).
+
+        - Ưu tiên 1: Nếu thread nằm trong bộ Out-of-Fold Kaggle đã tính sẵn (shap_stage2_summary.json),
+          trả về ngay tức thì (khớp 100% số liệu trong Báo cáo Final).
+        - Ưu tiên 2: Với mọi luồng khác trong 5,447 luồng PHEME v5, huấn luyện/cache 1 LightGBM
+          (loại trừ đúng sự kiện của luồng đó nếu thuộc 4 sự kiện resolved để chống leakage) và chạy
+          Exact TreeSHAP (`pred_contrib=True`) trực tiếp theo thời gian thực.
+        """
+        self.load_misinformation_artifacts(force_reload=False)
+        tid = str(thread.get("thread_id", ""))
+        summary = self.load_shap_summary(force_reload=False)
+
+        if summary:
+            for item in summary.get("local_cases_resolved_cv5", []):
+                if str(item.get("thread_id", "")) == tid:
+                    out = dict(item)
+                    out["source_type"] = "oof_kaggle_cv5"
+                    out["top_factors"] = list(item.get("top_factors", []))[:top_k]
+                    return out
+
+        # Suy luận live Exact TreeSHAP bằng LightGBM (pred_contrib=True)
+        try:
+            from scipy.special import expit
+            from experiments.explain_stage2_shap import (
+                FEATURE_TO_GROUP,
+                display_name,
+            )
+            from experiments.train_stage2_misinfo import (
+                PHEME_4_RESOLVED_EVENTS,
+                compute_sample_weights,
+                make_gbm_classifier,
+            )
+        except Exception:
+            return None
+
+        if self._shap_resolved_cache is None:
+            res_threads = [
+                th for th in self.threads
+                if th.get("event") in PHEME_4_RESOLVED_EVENTS
+                and len(th.get("reactions", [])) >= 1
+                and extract_veracity_label(th) in (0, 1)
+            ]
+            if not res_threads:
+                return None
+            X_res = np.stack([
+                extract_misinfo_thread_features(th, nli_scores=self.nli_scores, include_nli=True)
+                for th in res_threads
+            ], axis=0).astype(np.float64)
+            y_res = np.array([1 if extract_veracity_label(th) == 0 else 0 for th in res_threads], dtype=np.int64)
+            self._shap_resolved_cache = (res_threads, X_res, y_res)
+
+        res_threads, X_res, y_res = self._shap_resolved_cache
+        ev = str(thread.get("event", ""))
+        model_key = ev if ev in PHEME_4_RESOLVED_EVENTS else "_all_"
+        if model_key not in self._shap_lgbm_models:
+            if model_key != "_all_":
+                tr_mask = np.array([th.get("event") != model_key for th in res_threads], dtype=bool)
+            else:
+                tr_mask = np.ones(len(res_threads), dtype=bool)
+            clf = make_gbm_classifier("lgbm", num_classes=2, seed=42)
+            sw = compute_sample_weights(y_res[tr_mask], mode="sqrt")
+            clf.fit(X_res[tr_mask], y_res[tr_mask], sample_weight=sw)
+            self._shap_lgbm_models[model_key] = clf
+
+        clf = self._shap_lgbm_models[model_key]
+        x_row = extract_misinfo_thread_features(
+            thread, nli_scores=self.nli_scores, include_nli=True
+        ).astype(np.float64).reshape(1, -1)
+        contrib = np.asarray(clf.booster_.predict(x_row, pred_contrib=True), dtype=np.float64)[0]
+        sv = contrib[:-1]
+        bv = float(contrib[-1])
+        raw_m = float(bv + sv.sum())
+        prob = float(expit(raw_m))
+
+        order = np.argsort(-np.abs(sv))[:top_k]
+        top_factors = []
+        for j in order:
+            fn = SNA_WITH_NLI_NAMES[int(j)]
+            top_factors.append({
+                "feature": fn,
+                "display_name": display_name(fn),
+                "group": FEATURE_TO_GROUP.get(fn, "other"),
+                "feature_value": round(float(x_row[0, int(j)]), 4),
+                "shap_value": round(float(sv[int(j)]), 5),
+            })
+
+        return {
+            "thread_id": tid,
+            "event": ev,
+            "base_log_odds": round(bv, 4),
+            "base_prob": round(float(expit(bv)), 4),
+            "final_log_odds": round(raw_m, 4),
+            "oof_prob": round(prob, 4),
+            "top_factors": top_factors,
+            "source_type": "live_treeshap_loeo" if model_key != "_all_" else "live_treeshap_full",
+        }
 
     def _find_misinfo_checkpoint(self, slot: str, fold_idx: int) -> Optional[Path]:
         """Tìm file checkpoint .pt của Multi-Task Misinformation cho slot ('ucttt' hoặc 'ttt') và fold_idx."""
@@ -1273,6 +1398,7 @@ class RumorDetectionDemoEngine:
             "top_debunking_replies": get_top_debunking_replies(thread, nli_scores=self.nli_scores, top_k=3),
             "spread_telemetry": telemetry,
             "spread_benchmark": self.misinfo_spread_data,
+            "shap_global_summary": self.shap_summary,
         }
 
     def get_misinformation_benchmark_data(self) -> Dict[str, Any]:

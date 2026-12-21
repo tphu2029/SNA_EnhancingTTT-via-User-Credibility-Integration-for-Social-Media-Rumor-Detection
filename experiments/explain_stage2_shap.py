@@ -1,6 +1,6 @@
 """SHAP Explainability (Exact TreeSHAP) cho Tầng 2 — Phát hiện Thông tin Sai lệch (48-d SNA + DeBERTa-NLI).
 
-Lấy cảm hứng từ hướng Explainable Misinformation Detection (Patel et al., ACAI 2025, arXiv:2510.18918),
+Lấy cảm hứng từ hướng Explainable Misinformation Detection (Patel et al., arXiv:2510.18918, 2025),
 script sử dụng thuật toán Exact TreeSHAP (Lundberg et al., Nature Machine Intelligence 2020)
 tích hợp gốc trong LightGBM (`pred_contrib=True`) — hoàn toàn tương đương toán học với
 `shap.TreeExplainer`, không phát sinh xung đột thư viện Python 3.13 / NumPy 2.x trên Kaggle.
@@ -523,7 +523,7 @@ def plot_global_resolved_vs_true(
     )
 
     fig.suptitle(
-        "Stage-2 Misinformation Explainability (Exact OOF TreeSHAP — PHEME v5 Resolved Veracity, N=1,323)",
+        f"Stage-2 Misinformation Explainability (Exact OOF TreeSHAP — PHEME v5 Resolved Veracity, N={m_cv['n_samples']:,})",
         fontsize=12.0, fontweight="bold", y=0.985, color="#0F172A",
     )
     fig.tight_layout(rect=[0.0, 0.065, 1.0, 0.945])

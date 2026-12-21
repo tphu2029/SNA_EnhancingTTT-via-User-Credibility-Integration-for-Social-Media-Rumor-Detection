@@ -732,6 +732,73 @@ def main():
                 </div>
                 """, unsafe_allow_html=True)
 
+    # Giải thích cục bộ Exact TreeSHAP cho 48 đặc trưng SNA + DeBERTa-NLI (cảm hứng Patel et al., 2025)
+    with st.expander(
+        "Giải thích Cục bộ Exact TreeSHAP — Tại sao 48 đặc trưng SNA + NLI đẩy tăng/giảm xác suất Misinformation?",
+        expanded=bool(gt_misinfo),
+    ):
+        shap_global = ms2.get("shap_global_summary")
+        if shap_global:
+            g_res = shap_global.get("resolved_false_vs_true_cv5", {}).get("summary", {}).get("group_shares", {})
+            sp_rho = shap_global.get("cross_event_stability", {}).get("spearman_rho_cv5_vs_loeo_48features", 0.0)
+            s_c1, s_c2, s_c3, s_c4, s_c5 = st.columns(5)
+            s_c1.metric("Nhóm A: User Cred", f"{g_res.get('group_a_user_cred', {}).get('share_pct', 0.0):.1f}%", "16 đặc trưng")
+            s_c2.metric("Nhóm B: Topology", f"{g_res.get('group_b_topology', {}).get('share_pct', 0.0):.1f}%", "12 đặc trưng")
+            s_c3.metric("Nhóm C: NLI Crowd", f"{g_res.get('group_c_nli_crowd', {}).get('share_pct', 0.0):.1f}%", "10 đặc trưng")
+            s_c4.metric("Nhóm D: Cred×NLI", f"{g_res.get('group_d_nli_cred_temp', {}).get('share_pct', 0.0):.1f}%", "10 đặc trưng")
+            s_c5.metric("Ổn định CV5↔LOEO", f"ρ = {sp_rho:.3f}", "Spearman 48-d")
+
+        local_shap = engine.explain_thread_local_shap(selected_thread, top_k=8)
+        if local_shap and local_shap.get("top_factors"):
+            df_shap = pd.DataFrame([
+                {
+                    "Đặc trưng (giá trị thực)": f"{f['display_name']}  (val={f['feature_value']:.2f})",
+                    "SHAP (log-odds)": float(f["shap_value"]),
+                    "Tác động": "Đẩy TĂNG Misinformation (False)" if f["shap_value"] >= 0 else "Đẩy GIẢM (hướng True Rumour)",
+                    "AbsOrder": abs(float(f["shap_value"])),
+                }
+                for f in local_shap["top_factors"]
+            ])
+
+            src_tag = (
+                "Exact Out-of-Fold TreeSHAP (Kaggle CV5)"
+                if local_shap.get("source_type") == "oof_kaggle_cv5"
+                else "Live Exact TreeSHAP (LOEO LightGBM 48-d SNA + NLI)"
+            )
+            st.caption(
+                f"**{src_tag}** — Xác suất nền `Base = {local_shap['base_prob']*100:.1f}%` → "
+                f"Nhánh 48-d SNA+NLI dự đoán `P(False | Rumour) = {local_shap['oof_prob']*100:.1f}%`. "
+                f"Thanh **ĐỎ** đẩy tăng khả năng Tin sai lệch; thanh **XANH** kéo về Tin đồn đúng."
+            )
+
+            shap_bars = (
+                alt.Chart(df_shap)
+                .mark_bar(cornerRadiusEnd=3)
+                .encode(
+                    x=alt.X("SHAP (log-odds):Q", title="Đóng góp TreeSHAP (log-odds)"),
+                    y=alt.Y(
+                        "Đặc trưng (giá trị thực):N",
+                        sort=alt.EncodingSortField(field="AbsOrder", order="descending"),
+                        title=None,
+                        axis=alt.Axis(labelLimit=320),
+                    ),
+                    color=alt.Color(
+                        "Tác động:N",
+                        scale=alt.Scale(
+                            domain=["Đẩy TĂNG Misinformation (False)", "Đẩy GIẢM (hướng True Rumour)"],
+                            range=["#ef4444", "#3b82f6"],
+                        ),
+                        legend=alt.Legend(orient="bottom", title=None),
+                    ),
+                    tooltip=["Đặc trưng (giá trị thực)", alt.Tooltip("SHAP (log-odds):Q", format="+.3f"), "Tác động"],
+                )
+                .properties(height=280)
+            )
+            zero_rule = alt.Chart(pd.DataFrame({"x": [0.0]})).mark_rule(strokeDash=[4, 4], color="#94a3b8").encode(x="x:Q")
+            st.altair_chart(shap_bars + zero_rule, use_container_width=True)
+        else:
+            st.info("Chưa khởi tạo được giải thích TreeSHAP cho luồng này.")
+
     # Tín hiệu lan truyền & phản biện của luồng hiện tại đối chiếu chuẩn Spread of Misinformation PHEME v5
     with st.expander("Phân tích Lan truyền & Phản biện của luồng này vs. Chuẩn Spread of Misinformation (PHEME v5)"):
         t_c1, t_c2, t_c3, t_c4, t_c5 = st.columns(5)

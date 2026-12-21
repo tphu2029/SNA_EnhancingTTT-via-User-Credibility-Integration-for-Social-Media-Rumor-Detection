@@ -1,0 +1,2035 @@
+{
+  "method": "Exact Out-of-Fold TreeSHAP (LightGBM pred_contrib=True, Lundberg et al. 2020)",
+  "using_real_nli": true,
+  "seed": 42,
+  "elapsed_sec": 14.42,
+  "resolved_false_vs_true_cv5": {
+    "metrics": {
+      "n_samples": 1307,
+      "n_positive": 354,
+      "auroc": 0.5974,
+      "auprc": 0.3711,
+      "f1_at_05": 0.2926,
+      "best_f1_oof": 0.4408,
+      "best_threshold": 0.26,
+      "max_additivity_error": 2.6645352591003757e-15,
+      "max_prob_reconstruction_error": 1.1102230246251565e-16
+    },
+    "summary": {
+      "total_mean_abs_shap": 2.16787,
+      "feature_ranking": [
+        {
+          "feature": "crowd_mean_log_followers",
+          "display_name": "Crowd Mean Followers (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.13844,
+          "share_pct": 6.39,
+          "spearman_val_vs_shap": 0.8352,
+          "direction": "higher_pushes_misinfo",
+          "rank": 1
+        },
+        {
+          "feature": "log_median_reply_min",
+          "display_name": "Median Reply Latency (log) [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.10582,
+          "share_pct": 4.88,
+          "spearman_val_vs_shap": -0.2317,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 2
+        },
+        {
+          "feature": "reply_velocity_per_hr",
+          "display_name": "Reply Velocity / hr (log) [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.10523,
+          "share_pct": 4.85,
+          "spearman_val_vs_shap": -0.3388,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 3
+        },
+        {
+          "feature": "nli_max_contradict",
+          "display_name": "NLI Max Contradict [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.09129,
+          "share_pct": 4.21,
+          "spearman_val_vs_shap": 0.8106,
+          "direction": "higher_pushes_misinfo",
+          "rank": 4
+        },
+        {
+          "feature": "src_log_listed",
+          "display_name": "Source Listed Count (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.09075,
+          "share_pct": 4.19,
+          "spearman_val_vs_shap": -0.1638,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 5
+        },
+        {
+          "feature": "src_activity_rate",
+          "display_name": "Source Activity Rate [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.08979,
+          "share_pct": 4.14,
+          "spearman_val_vs_shap": 0.6625,
+          "direction": "higher_pushes_misinfo",
+          "rank": 6
+        },
+        {
+          "feature": "debunk_escalation",
+          "display_name": "Debunk Escalation (Late−Early) [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.08709,
+          "share_pct": 4.02,
+          "spearman_val_vs_shap": 0.8421,
+          "direction": "higher_pushes_misinfo",
+          "rank": 7
+        },
+        {
+          "feature": "crowd_max_log_followers",
+          "display_name": "Crowd Max Followers (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.08345,
+          "share_pct": 3.85,
+          "spearman_val_vs_shap": -0.2279,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 8
+        },
+        {
+          "feature": "log_first_debunk_min",
+          "display_name": "Time to 1st Debunk (log) [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.08102,
+          "share_pct": 3.74,
+          "spearman_val_vs_shap": 0.5015,
+          "direction": "higher_pushes_misinfo",
+          "rank": 9
+        },
+        {
+          "feature": "log_first_reply_min",
+          "display_name": "First Reply Latency (log) [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.07885,
+          "share_pct": 3.64,
+          "spearman_val_vs_shap": 0.3677,
+          "direction": "higher_pushes_misinfo",
+          "rank": 10
+        },
+        {
+          "feature": "src_log_favourites",
+          "display_name": "Source Favourites (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.06615,
+          "share_pct": 3.05,
+          "spearman_val_vs_shap": 0.3705,
+          "direction": "higher_pushes_misinfo",
+          "rank": 11
+        },
+        {
+          "feature": "src_reputation_ratio",
+          "display_name": "Source Reputation Ratio [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.0616,
+          "share_pct": 2.84,
+          "spearman_val_vs_shap": -0.1167,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 12
+        },
+        {
+          "feature": "src_minus_crowd_followers",
+          "display_name": "Source − Crowd Followers [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.05746,
+          "share_pct": 2.65,
+          "spearman_val_vs_shap": -0.4128,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 13
+        },
+        {
+          "feature": "src_account_age_log",
+          "display_name": "Source Account Age (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.0517,
+          "share_pct": 2.38,
+          "spearman_val_vs_shap": -0.0273,
+          "direction": "mixed_or_nonlinear",
+          "rank": 14
+        },
+        {
+          "feature": "src_log_followers",
+          "display_name": "Source Followers (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.05153,
+          "share_pct": 2.38,
+          "spearman_val_vs_shap": 0.5693,
+          "direction": "higher_pushes_misinfo",
+          "rank": 15
+        },
+        {
+          "feature": "nli_max_entail",
+          "display_name": "NLI Max Entailment [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.05098,
+          "share_pct": 2.35,
+          "spearman_val_vs_shap": -0.5428,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 16
+        },
+        {
+          "feature": "cred_weighted_entail",
+          "display_name": "Cred-Weighted Entailment [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.05044,
+          "share_pct": 2.33,
+          "spearman_val_vs_shap": 0.0449,
+          "direction": "mixed_or_nonlinear",
+          "rank": 17
+        },
+        {
+          "feature": "src_verified",
+          "display_name": "Source Verified Badge [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.04887,
+          "share_pct": 2.25,
+          "spearman_val_vs_shap": -0.7663,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 18
+        },
+        {
+          "feature": "max_breadth",
+          "display_name": "Cascade Max Breadth (log) [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.04799,
+          "share_pct": 2.21,
+          "spearman_val_vs_shap": -0.7246,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 19
+        },
+        {
+          "feature": "src_log_friends",
+          "display_name": "Source Following (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.04657,
+          "share_pct": 2.15,
+          "spearman_val_vs_shap": -0.3243,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 20
+        },
+        {
+          "feature": "cred_weighted_contradict",
+          "display_name": "Cred-Weighted Contradict [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.04177,
+          "share_pct": 1.93,
+          "spearman_val_vs_shap": 0.4306,
+          "direction": "higher_pushes_misinfo",
+          "rank": 21
+        },
+        {
+          "feature": "direct_reply_ratio",
+          "display_name": "Direct-to-Root Reply Ratio [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.04159,
+          "share_pct": 1.92,
+          "spearman_val_vs_shap": -0.6575,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 22
+        },
+        {
+          "feature": "nli_contradict_to_entail_ratio",
+          "display_name": "NLI Contradict/Entail Ratio [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.03859,
+          "share_pct": 1.78,
+          "spearman_val_vs_shap": -0.2053,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 23
+        },
+        {
+          "feature": "late_half_contradict",
+          "display_name": "Late-Half Contradict [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.03681,
+          "share_pct": 1.7,
+          "spearman_val_vs_shap": 0.4796,
+          "direction": "higher_pushes_misinfo",
+          "rank": 24
+        },
+        {
+          "feature": "nli_mean_neutral",
+          "display_name": "NLI Mean Neutral [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.03663,
+          "share_pct": 1.69,
+          "spearman_val_vs_shap": -0.3294,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 25
+        },
+        {
+          "feature": "cred_weighted_net_debunk",
+          "display_name": "Cred-Weighted Net Debunk [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.03631,
+          "share_pct": 1.67,
+          "spearman_val_vs_shap": 0.678,
+          "direction": "higher_pushes_misinfo",
+          "rank": 26
+        },
+        {
+          "feature": "src_engagement_ratio",
+          "display_name": "Source Engagement Ratio [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.03525,
+          "share_pct": 1.63,
+          "spearman_val_vs_shap": 0.0969,
+          "direction": "higher_pushes_misinfo",
+          "rank": 27
+        },
+        {
+          "feature": "nli_net_debunk_score",
+          "display_name": "NLI Net Debunk Score [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.03271,
+          "share_pct": 1.51,
+          "spearman_val_vs_shap": 0.4195,
+          "direction": "higher_pushes_misinfo",
+          "rank": 28
+        },
+        {
+          "feature": "nli_p90_contradict",
+          "display_name": "NLI P90 Contradict [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.03257,
+          "share_pct": 1.5,
+          "spearman_val_vs_shap": -0.0946,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 29
+        },
+        {
+          "feature": "log_num_reactions",
+          "display_name": "Reaction Count (log) [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.03223,
+          "share_pct": 1.49,
+          "spearman_val_vs_shap": -0.5199,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 30
+        },
+        {
+          "feature": "structural_virality",
+          "display_name": "Structural Virality (Wiener) [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.03168,
+          "share_pct": 1.46,
+          "spearman_val_vs_shap": -0.2484,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 31
+        },
+        {
+          "feature": "src_log_statuses",
+          "display_name": "Source Tweet Count (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.03142,
+          "share_pct": 1.45,
+          "spearman_val_vs_shap": 0.2391,
+          "direction": "higher_pushes_misinfo",
+          "rank": 32
+        },
+        {
+          "feature": "nli_frac_strong_entail",
+          "display_name": "NLI Strong Entail Frac [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.03127,
+          "share_pct": 1.44,
+          "spearman_val_vs_shap": -0.5432,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 33
+        },
+        {
+          "feature": "unique_user_ratio",
+          "display_name": "Unique Responder Ratio [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.03054,
+          "share_pct": 1.41,
+          "spearman_val_vs_shap": -0.6405,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 34
+        },
+        {
+          "feature": "debunker_vs_source_cred_diff",
+          "display_name": "Debunker − Source Cred [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.02976,
+          "share_pct": 1.37,
+          "spearman_val_vs_shap": 0.3834,
+          "direction": "higher_pushes_misinfo",
+          "rank": 35
+        },
+        {
+          "feature": "log_duration_min",
+          "display_name": "Cascade Duration (log min) [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.02709,
+          "share_pct": 1.25,
+          "spearman_val_vs_shap": 0.1067,
+          "direction": "higher_pushes_misinfo",
+          "rank": 36
+        },
+        {
+          "feature": "nli_mean_entail",
+          "display_name": "NLI Mean Entailment [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.02672,
+          "share_pct": 1.23,
+          "spearman_val_vs_shap": 0.0207,
+          "direction": "mixed_or_nonlinear",
+          "rank": 37
+        },
+        {
+          "feature": "nli_mean_contradict",
+          "display_name": "NLI Mean Contradict [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.02363,
+          "share_pct": 1.09,
+          "spearman_val_vs_shap": -0.162,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 38
+        },
+        {
+          "feature": "early_half_contradict",
+          "display_name": "Early-Half Contradict [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.02164,
+          "share_pct": 1.0,
+          "spearman_val_vs_shap": -0.6227,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 39
+        },
+        {
+          "feature": "mean_depth",
+          "display_name": "Cascade Mean Depth [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.02138,
+          "share_pct": 0.99,
+          "spearman_val_vs_shap": 0.5708,
+          "direction": "higher_pushes_misinfo",
+          "rank": 40
+        },
+        {
+          "feature": "nli_frac_strong_contradict",
+          "display_name": "NLI Strong Contradict Frac [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.02028,
+          "share_pct": 0.94,
+          "spearman_val_vs_shap": 0.5304,
+          "direction": "higher_pushes_misinfo",
+          "rank": 41
+        },
+        {
+          "feature": "verified_contradict_mean",
+          "display_name": "Verified Users Contradict [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.01002,
+          "share_pct": 0.46,
+          "spearman_val_vs_shap": 0.0393,
+          "direction": "mixed_or_nonlinear",
+          "rank": 42
+        },
+        {
+          "feature": "max_depth",
+          "display_name": "Cascade Max Depth [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.00759,
+          "share_pct": 0.35,
+          "spearman_val_vs_shap": -0.1812,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 43
+        },
+        {
+          "feature": "crowd_verified_rate",
+          "display_name": "Crowd Verified Rate [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.00361,
+          "share_pct": 0.17,
+          "spearman_val_vs_shap": 0.3805,
+          "direction": "higher_pushes_misinfo",
+          "rank": 44
+        },
+        {
+          "feature": "self_reply_rate",
+          "display_name": "Author Self-Reply Rate [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.00178,
+          "share_pct": 0.08,
+          "spearman_val_vs_shap": 0.2345,
+          "direction": "higher_pushes_misinfo",
+          "rank": 45
+        },
+        {
+          "feature": "src_has_desc",
+          "display_name": "Source Has Bio [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.0,
+          "share_pct": 0.0,
+          "spearman_val_vs_shap": 0.0,
+          "direction": "mixed_or_nonlinear",
+          "rank": 46
+        },
+        {
+          "feature": "src_default_img",
+          "display_name": "Source Default Avatar [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.0,
+          "share_pct": 0.0,
+          "spearman_val_vs_shap": 0.0,
+          "direction": "mixed_or_nonlinear",
+          "rank": 47
+        },
+        {
+          "feature": "verified_contradict_log_count",
+          "display_name": "Verified Debunkers (log) [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.0,
+          "share_pct": 0.0,
+          "spearman_val_vs_shap": 0.0,
+          "direction": "mixed_or_nonlinear",
+          "rank": 48
+        }
+      ],
+      "group_shares": {
+        "group_a_user_cred": {
+          "label": "Nhóm A: User Credibility (16-d)",
+          "color": "#2563EB",
+          "n_features": 16,
+          "sum_mean_abs_shap": 0.85658,
+          "share_pct": 39.51
+        },
+        "group_b_topology": {
+          "label": "Nhóm B: Cascade Topology & Virality (12-d)",
+          "color": "#059669",
+          "n_features": 12,
+          "sum_mean_abs_shap": 0.53177,
+          "share_pct": 24.53
+        },
+        "group_c_nli_crowd": {
+          "label": "Nhóm C: NLI Crowd-Debunking (10-d)",
+          "color": "#D97706",
+          "n_features": 10,
+          "sum_mean_abs_shap": 0.38467,
+          "share_pct": 17.74
+        },
+        "group_d_nli_cred_temp": {
+          "label": "Nhóm D: Cred-Weighted NLI & Temporal (10-d)",
+          "color": "#DC2626",
+          "n_features": 10,
+          "sum_mean_abs_shap": 0.39485,
+          "share_pct": 18.21
+        }
+      }
+    }
+  },
+  "resolved_false_vs_true_loeo": {
+    "metrics": {
+      "n_samples": 1307,
+      "n_positive": 354,
+      "auroc": 0.5231,
+      "auprc": 0.287,
+      "f1_at_05": 0.2338,
+      "best_f1_oof": 0.4211,
+      "best_threshold": 0.1,
+      "max_additivity_error": 2.886579864025407e-15,
+      "max_prob_reconstruction_error": 1.1102230246251565e-16
+    },
+    "summary": {
+      "total_mean_abs_shap": 2.30859,
+      "feature_ranking": [
+        {
+          "feature": "crowd_mean_log_followers",
+          "display_name": "Crowd Mean Followers (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.15022,
+          "share_pct": 6.51,
+          "spearman_val_vs_shap": 0.8365,
+          "direction": "higher_pushes_misinfo",
+          "rank": 1
+        },
+        {
+          "feature": "log_median_reply_min",
+          "display_name": "Median Reply Latency (log) [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.1207,
+          "share_pct": 5.23,
+          "spearman_val_vs_shap": -0.1903,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 2
+        },
+        {
+          "feature": "src_log_listed",
+          "display_name": "Source Listed Count (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.11724,
+          "share_pct": 5.08,
+          "spearman_val_vs_shap": -0.0857,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 3
+        },
+        {
+          "feature": "log_first_reply_min",
+          "display_name": "First Reply Latency (log) [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.1065,
+          "share_pct": 4.61,
+          "spearman_val_vs_shap": 0.4243,
+          "direction": "higher_pushes_misinfo",
+          "rank": 4
+        },
+        {
+          "feature": "reply_velocity_per_hr",
+          "display_name": "Reply Velocity / hr (log) [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.10005,
+          "share_pct": 4.33,
+          "spearman_val_vs_shap": -0.3555,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 5
+        },
+        {
+          "feature": "debunk_escalation",
+          "display_name": "Debunk Escalation (Late−Early) [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.09996,
+          "share_pct": 4.33,
+          "spearman_val_vs_shap": 0.807,
+          "direction": "higher_pushes_misinfo",
+          "rank": 6
+        },
+        {
+          "feature": "src_activity_rate",
+          "display_name": "Source Activity Rate [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.09918,
+          "share_pct": 4.3,
+          "spearman_val_vs_shap": 0.7794,
+          "direction": "higher_pushes_misinfo",
+          "rank": 7
+        },
+        {
+          "feature": "crowd_max_log_followers",
+          "display_name": "Crowd Max Followers (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.08899,
+          "share_pct": 3.85,
+          "spearman_val_vs_shap": 0.1175,
+          "direction": "higher_pushes_misinfo",
+          "rank": 8
+        },
+        {
+          "feature": "nli_max_contradict",
+          "display_name": "NLI Max Contradict [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.08199,
+          "share_pct": 3.55,
+          "spearman_val_vs_shap": 0.7858,
+          "direction": "higher_pushes_misinfo",
+          "rank": 9
+        },
+        {
+          "feature": "src_minus_crowd_followers",
+          "display_name": "Source − Crowd Followers [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.06316,
+          "share_pct": 2.74,
+          "spearman_val_vs_shap": -0.33,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 10
+        },
+        {
+          "feature": "nli_max_entail",
+          "display_name": "NLI Max Entailment [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.06181,
+          "share_pct": 2.68,
+          "spearman_val_vs_shap": -0.4979,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 11
+        },
+        {
+          "feature": "log_first_debunk_min",
+          "display_name": "Time to 1st Debunk (log) [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.05912,
+          "share_pct": 2.56,
+          "spearman_val_vs_shap": 0.3828,
+          "direction": "higher_pushes_misinfo",
+          "rank": 12
+        },
+        {
+          "feature": "src_log_favourites",
+          "display_name": "Source Favourites (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.05859,
+          "share_pct": 2.54,
+          "spearman_val_vs_shap": 0.3023,
+          "direction": "higher_pushes_misinfo",
+          "rank": 13
+        },
+        {
+          "feature": "unique_user_ratio",
+          "display_name": "Unique Responder Ratio [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.0571,
+          "share_pct": 2.47,
+          "spearman_val_vs_shap": -0.5345,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 14
+        },
+        {
+          "feature": "src_log_friends",
+          "display_name": "Source Following (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.05675,
+          "share_pct": 2.46,
+          "spearman_val_vs_shap": -0.4632,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 15
+        },
+        {
+          "feature": "src_log_statuses",
+          "display_name": "Source Tweet Count (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.05671,
+          "share_pct": 2.46,
+          "spearman_val_vs_shap": 0.5026,
+          "direction": "higher_pushes_misinfo",
+          "rank": 16
+        },
+        {
+          "feature": "log_num_reactions",
+          "display_name": "Reaction Count (log) [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.05509,
+          "share_pct": 2.39,
+          "spearman_val_vs_shap": -0.2467,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 17
+        },
+        {
+          "feature": "max_breadth",
+          "display_name": "Cascade Max Breadth (log) [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.05173,
+          "share_pct": 2.24,
+          "spearman_val_vs_shap": -0.649,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 18
+        },
+        {
+          "feature": "late_half_contradict",
+          "display_name": "Late-Half Contradict [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.05148,
+          "share_pct": 2.23,
+          "spearman_val_vs_shap": 0.723,
+          "direction": "higher_pushes_misinfo",
+          "rank": 19
+        },
+        {
+          "feature": "src_reputation_ratio",
+          "display_name": "Source Reputation Ratio [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.05076,
+          "share_pct": 2.2,
+          "spearman_val_vs_shap": -0.2379,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 20
+        },
+        {
+          "feature": "src_account_age_log",
+          "display_name": "Source Account Age (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.04969,
+          "share_pct": 2.15,
+          "spearman_val_vs_shap": -0.0339,
+          "direction": "mixed_or_nonlinear",
+          "rank": 21
+        },
+        {
+          "feature": "src_verified",
+          "display_name": "Source Verified Badge [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.04863,
+          "share_pct": 2.11,
+          "spearman_val_vs_shap": -0.7609,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 22
+        },
+        {
+          "feature": "nli_p90_contradict",
+          "display_name": "NLI P90 Contradict [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.04755,
+          "share_pct": 2.06,
+          "spearman_val_vs_shap": 0.0471,
+          "direction": "mixed_or_nonlinear",
+          "rank": 23
+        },
+        {
+          "feature": "cred_weighted_entail",
+          "display_name": "Cred-Weighted Entailment [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.04479,
+          "share_pct": 1.94,
+          "spearman_val_vs_shap": 0.0368,
+          "direction": "mixed_or_nonlinear",
+          "rank": 24
+        },
+        {
+          "feature": "src_engagement_ratio",
+          "display_name": "Source Engagement Ratio [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.04358,
+          "share_pct": 1.89,
+          "spearman_val_vs_shap": 0.1242,
+          "direction": "higher_pushes_misinfo",
+          "rank": 25
+        },
+        {
+          "feature": "structural_virality",
+          "display_name": "Structural Virality (Wiener) [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.04204,
+          "share_pct": 1.82,
+          "spearman_val_vs_shap": -0.4678,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 26
+        },
+        {
+          "feature": "src_log_followers",
+          "display_name": "Source Followers (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.03652,
+          "share_pct": 1.58,
+          "spearman_val_vs_shap": 0.3629,
+          "direction": "higher_pushes_misinfo",
+          "rank": 27
+        },
+        {
+          "feature": "nli_net_debunk_score",
+          "display_name": "NLI Net Debunk Score [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.03577,
+          "share_pct": 1.55,
+          "spearman_val_vs_shap": 0.2857,
+          "direction": "higher_pushes_misinfo",
+          "rank": 28
+        },
+        {
+          "feature": "nli_mean_contradict",
+          "display_name": "NLI Mean Contradict [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.03441,
+          "share_pct": 1.49,
+          "spearman_val_vs_shap": 0.6274,
+          "direction": "higher_pushes_misinfo",
+          "rank": 29
+        },
+        {
+          "feature": "debunker_vs_source_cred_diff",
+          "display_name": "Debunker − Source Cred [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.03279,
+          "share_pct": 1.42,
+          "spearman_val_vs_shap": 0.6676,
+          "direction": "higher_pushes_misinfo",
+          "rank": 30
+        },
+        {
+          "feature": "cred_weighted_contradict",
+          "display_name": "Cred-Weighted Contradict [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.03228,
+          "share_pct": 1.4,
+          "spearman_val_vs_shap": 0.5797,
+          "direction": "higher_pushes_misinfo",
+          "rank": 31
+        },
+        {
+          "feature": "log_duration_min",
+          "display_name": "Cascade Duration (log min) [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.03191,
+          "share_pct": 1.38,
+          "spearman_val_vs_shap": 0.066,
+          "direction": "mixed_or_nonlinear",
+          "rank": 32
+        },
+        {
+          "feature": "direct_reply_ratio",
+          "display_name": "Direct-to-Root Reply Ratio [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.0288,
+          "share_pct": 1.25,
+          "spearman_val_vs_shap": -0.6851,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 33
+        },
+        {
+          "feature": "nli_mean_entail",
+          "display_name": "NLI Mean Entailment [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.02836,
+          "share_pct": 1.23,
+          "spearman_val_vs_shap": 0.2512,
+          "direction": "higher_pushes_misinfo",
+          "rank": 34
+        },
+        {
+          "feature": "nli_contradict_to_entail_ratio",
+          "display_name": "NLI Contradict/Entail Ratio [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.02794,
+          "share_pct": 1.21,
+          "spearman_val_vs_shap": 0.1253,
+          "direction": "higher_pushes_misinfo",
+          "rank": 35
+        },
+        {
+          "feature": "nli_mean_neutral",
+          "display_name": "NLI Mean Neutral [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.02731,
+          "share_pct": 1.18,
+          "spearman_val_vs_shap": -0.3154,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 36
+        },
+        {
+          "feature": "nli_frac_strong_contradict",
+          "display_name": "NLI Strong Contradict Frac [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.02642,
+          "share_pct": 1.14,
+          "spearman_val_vs_shap": 0.42,
+          "direction": "higher_pushes_misinfo",
+          "rank": 37
+        },
+        {
+          "feature": "mean_depth",
+          "display_name": "Cascade Mean Depth [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.02439,
+          "share_pct": 1.06,
+          "spearman_val_vs_shap": 0.7316,
+          "direction": "higher_pushes_misinfo",
+          "rank": 38
+        },
+        {
+          "feature": "nli_frac_strong_entail",
+          "display_name": "NLI Strong Entail Frac [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.02254,
+          "share_pct": 0.98,
+          "spearman_val_vs_shap": -0.5182,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 39
+        },
+        {
+          "feature": "early_half_contradict",
+          "display_name": "Early-Half Contradict [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.01911,
+          "share_pct": 0.83,
+          "spearman_val_vs_shap": -0.2803,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 40
+        },
+        {
+          "feature": "cred_weighted_net_debunk",
+          "display_name": "Cred-Weighted Net Debunk [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.01757,
+          "share_pct": 0.76,
+          "spearman_val_vs_shap": 0.3522,
+          "direction": "higher_pushes_misinfo",
+          "rank": 41
+        },
+        {
+          "feature": "max_depth",
+          "display_name": "Cascade Max Depth [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.00608,
+          "share_pct": 0.26,
+          "spearman_val_vs_shap": -0.3018,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 42
+        },
+        {
+          "feature": "verified_contradict_mean",
+          "display_name": "Verified Users Contradict [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.00534,
+          "share_pct": 0.23,
+          "spearman_val_vs_shap": 0.2255,
+          "direction": "higher_pushes_misinfo",
+          "rank": 43
+        },
+        {
+          "feature": "crowd_verified_rate",
+          "display_name": "Crowd Verified Rate [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.00372,
+          "share_pct": 0.16,
+          "spearman_val_vs_shap": -0.1436,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 44
+        },
+        {
+          "feature": "self_reply_rate",
+          "display_name": "Author Self-Reply Rate [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.00366,
+          "share_pct": 0.16,
+          "spearman_val_vs_shap": 0.3333,
+          "direction": "higher_pushes_misinfo",
+          "rank": 45
+        },
+        {
+          "feature": "verified_contradict_log_count",
+          "display_name": "Verified Debunkers (log) [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.00024,
+          "share_pct": 0.01,
+          "spearman_val_vs_shap": 0.1277,
+          "direction": "higher_pushes_misinfo",
+          "rank": 46
+        },
+        {
+          "feature": "src_has_desc",
+          "display_name": "Source Has Bio [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.0,
+          "share_pct": 0.0,
+          "spearman_val_vs_shap": 0.0,
+          "direction": "mixed_or_nonlinear",
+          "rank": 47
+        },
+        {
+          "feature": "src_default_img",
+          "display_name": "Source Default Avatar [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.0,
+          "share_pct": 0.0,
+          "spearman_val_vs_shap": 0.0,
+          "direction": "mixed_or_nonlinear",
+          "rank": 48
+        }
+      ],
+      "group_shares": {
+        "group_a_user_cred": {
+          "label": "Nhóm A: User Credibility (16-d)",
+          "color": "#2563EB",
+          "n_features": 16,
+          "sum_mean_abs_shap": 0.92373,
+          "share_pct": 40.01
+        },
+        "group_b_topology": {
+          "label": "Nhóm B: Cascade Topology & Virality (12-d)",
+          "color": "#059669",
+          "n_features": 12,
+          "sum_mean_abs_shap": 0.62806,
+          "share_pct": 27.21
+        },
+        "group_c_nli_crowd": {
+          "label": "Nhóm C: NLI Crowd-Debunking (10-d)",
+          "color": "#D97706",
+          "n_features": 10,
+          "sum_mean_abs_shap": 0.39411,
+          "share_pct": 17.07
+        },
+        "group_d_nli_cred_temp": {
+          "label": "Nhóm D: Cred-Weighted NLI & Temporal (10-d)",
+          "color": "#DC2626",
+          "n_features": 10,
+          "sum_mean_abs_shap": 0.36268,
+          "share_pct": 15.71
+        }
+      }
+    }
+  },
+  "cross_event_stability": {
+    "spearman_rho_cv5_vs_loeo_48features": 0.876,
+    "p_value": 0.0
+  },
+  "e2e_misinformation_cv5": {
+    "metrics": {
+      "n_samples": 5447,
+      "n_positive": 360,
+      "auroc": 0.6424,
+      "auprc": 0.1016,
+      "f1_at_05": 0.026,
+      "best_f1_oof": 0.1673,
+      "best_threshold": 0.17,
+      "max_additivity_error": 8.881784197001252e-15,
+      "max_prob_reconstruction_error": 1.1102230246251565e-16
+    },
+    "summary": {
+      "total_mean_abs_shap": 2.42258,
+      "feature_ranking": [
+        {
+          "feature": "log_first_reply_min",
+          "display_name": "First Reply Latency (log) [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.35693,
+          "share_pct": 14.73,
+          "spearman_val_vs_shap": 0.6492,
+          "direction": "higher_pushes_misinfo",
+          "rank": 1
+        },
+        {
+          "feature": "crowd_mean_log_followers",
+          "display_name": "Crowd Mean Followers (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.14041,
+          "share_pct": 5.8,
+          "spearman_val_vs_shap": 0.8977,
+          "direction": "higher_pushes_misinfo",
+          "rank": 2
+        },
+        {
+          "feature": "log_median_reply_min",
+          "display_name": "Median Reply Latency (log) [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.13647,
+          "share_pct": 5.63,
+          "spearman_val_vs_shap": -0.7461,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 3
+        },
+        {
+          "feature": "direct_reply_ratio",
+          "display_name": "Direct-to-Root Reply Ratio [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.12178,
+          "share_pct": 5.03,
+          "spearman_val_vs_shap": 0.4356,
+          "direction": "higher_pushes_misinfo",
+          "rank": 4
+        },
+        {
+          "feature": "src_log_friends",
+          "display_name": "Source Following (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.11433,
+          "share_pct": 4.72,
+          "spearman_val_vs_shap": -0.4694,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 5
+        },
+        {
+          "feature": "max_breadth",
+          "display_name": "Cascade Max Breadth (log) [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.10383,
+          "share_pct": 4.29,
+          "spearman_val_vs_shap": -0.8922,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 6
+        },
+        {
+          "feature": "src_activity_rate",
+          "display_name": "Source Activity Rate [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.10253,
+          "share_pct": 4.23,
+          "spearman_val_vs_shap": 0.8583,
+          "direction": "higher_pushes_misinfo",
+          "rank": 7
+        },
+        {
+          "feature": "crowd_max_log_followers",
+          "display_name": "Crowd Max Followers (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.07267,
+          "share_pct": 3.0,
+          "spearman_val_vs_shap": -0.7246,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 8
+        },
+        {
+          "feature": "src_engagement_ratio",
+          "display_name": "Source Engagement Ratio [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.06988,
+          "share_pct": 2.88,
+          "spearman_val_vs_shap": -0.7682,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 9
+        },
+        {
+          "feature": "nli_max_entail",
+          "display_name": "NLI Max Entailment [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.06762,
+          "share_pct": 2.79,
+          "spearman_val_vs_shap": -0.6425,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 10
+        },
+        {
+          "feature": "nli_mean_entail",
+          "display_name": "NLI Mean Entailment [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.06576,
+          "share_pct": 2.71,
+          "spearman_val_vs_shap": 0.6654,
+          "direction": "higher_pushes_misinfo",
+          "rank": 11
+        },
+        {
+          "feature": "nli_max_contradict",
+          "display_name": "NLI Max Contradict [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.0641,
+          "share_pct": 2.65,
+          "spearman_val_vs_shap": 0.7436,
+          "direction": "higher_pushes_misinfo",
+          "rank": 12
+        },
+        {
+          "feature": "nli_contradict_to_entail_ratio",
+          "display_name": "NLI Contradict/Entail Ratio [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.06328,
+          "share_pct": 2.61,
+          "spearman_val_vs_shap": -0.3215,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 13
+        },
+        {
+          "feature": "src_log_statuses",
+          "display_name": "Source Tweet Count (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.06291,
+          "share_pct": 2.6,
+          "spearman_val_vs_shap": 0.5572,
+          "direction": "higher_pushes_misinfo",
+          "rank": 14
+        },
+        {
+          "feature": "log_num_reactions",
+          "display_name": "Reaction Count (log) [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.05318,
+          "share_pct": 2.2,
+          "spearman_val_vs_shap": -0.7199,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 15
+        },
+        {
+          "feature": "src_account_age_log",
+          "display_name": "Source Account Age (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.05225,
+          "share_pct": 2.16,
+          "spearman_val_vs_shap": 0.2967,
+          "direction": "higher_pushes_misinfo",
+          "rank": 16
+        },
+        {
+          "feature": "src_log_favourites",
+          "display_name": "Source Favourites (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.04744,
+          "share_pct": 1.96,
+          "spearman_val_vs_shap": -0.4443,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 17
+        },
+        {
+          "feature": "log_first_debunk_min",
+          "display_name": "Time to 1st Debunk (log) [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.04617,
+          "share_pct": 1.91,
+          "spearman_val_vs_shap": 0.2193,
+          "direction": "higher_pushes_misinfo",
+          "rank": 18
+        },
+        {
+          "feature": "src_log_listed",
+          "display_name": "Source Listed Count (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.04589,
+          "share_pct": 1.89,
+          "spearman_val_vs_shap": 0.1855,
+          "direction": "higher_pushes_misinfo",
+          "rank": 19
+        },
+        {
+          "feature": "src_reputation_ratio",
+          "display_name": "Source Reputation Ratio [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.04515,
+          "share_pct": 1.86,
+          "spearman_val_vs_shap": -0.2013,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 20
+        },
+        {
+          "feature": "log_duration_min",
+          "display_name": "Cascade Duration (log min) [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.04042,
+          "share_pct": 1.67,
+          "spearman_val_vs_shap": -0.7428,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 21
+        },
+        {
+          "feature": "src_minus_crowd_followers",
+          "display_name": "Source − Crowd Followers [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.03972,
+          "share_pct": 1.64,
+          "spearman_val_vs_shap": -0.1365,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 22
+        },
+        {
+          "feature": "structural_virality",
+          "display_name": "Structural Virality (Wiener) [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.03822,
+          "share_pct": 1.58,
+          "spearman_val_vs_shap": 0.3216,
+          "direction": "higher_pushes_misinfo",
+          "rank": 23
+        },
+        {
+          "feature": "nli_net_debunk_score",
+          "display_name": "NLI Net Debunk Score [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.03809,
+          "share_pct": 1.57,
+          "spearman_val_vs_shap": 0.3291,
+          "direction": "higher_pushes_misinfo",
+          "rank": 24
+        },
+        {
+          "feature": "debunk_escalation",
+          "display_name": "Debunk Escalation (Late−Early) [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.03544,
+          "share_pct": 1.46,
+          "spearman_val_vs_shap": 0.5228,
+          "direction": "higher_pushes_misinfo",
+          "rank": 25
+        },
+        {
+          "feature": "cred_weighted_entail",
+          "display_name": "Cred-Weighted Entailment [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.03529,
+          "share_pct": 1.46,
+          "spearman_val_vs_shap": 0.1268,
+          "direction": "higher_pushes_misinfo",
+          "rank": 26
+        },
+        {
+          "feature": "reply_velocity_per_hr",
+          "display_name": "Reply Velocity / hr (log) [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.03451,
+          "share_pct": 1.42,
+          "spearman_val_vs_shap": -0.0068,
+          "direction": "mixed_or_nonlinear",
+          "rank": 27
+        },
+        {
+          "feature": "unique_user_ratio",
+          "display_name": "Unique Responder Ratio [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.03335,
+          "share_pct": 1.38,
+          "spearman_val_vs_shap": -0.5521,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 28
+        },
+        {
+          "feature": "early_half_contradict",
+          "display_name": "Early-Half Contradict [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.03073,
+          "share_pct": 1.27,
+          "spearman_val_vs_shap": -0.7292,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 29
+        },
+        {
+          "feature": "cred_weighted_net_debunk",
+          "display_name": "Cred-Weighted Net Debunk [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.02717,
+          "share_pct": 1.12,
+          "spearman_val_vs_shap": 0.6673,
+          "direction": "higher_pushes_misinfo",
+          "rank": 30
+        },
+        {
+          "feature": "cred_weighted_contradict",
+          "display_name": "Cred-Weighted Contradict [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.02644,
+          "share_pct": 1.09,
+          "spearman_val_vs_shap": 0.0383,
+          "direction": "mixed_or_nonlinear",
+          "rank": 31
+        },
+        {
+          "feature": "src_log_followers",
+          "display_name": "Source Followers (log) [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.02643,
+          "share_pct": 1.09,
+          "spearman_val_vs_shap": 0.2191,
+          "direction": "higher_pushes_misinfo",
+          "rank": 32
+        },
+        {
+          "feature": "nli_mean_neutral",
+          "display_name": "NLI Mean Neutral [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.02184,
+          "share_pct": 0.9,
+          "spearman_val_vs_shap": -0.1509,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 33
+        },
+        {
+          "feature": "nli_p90_contradict",
+          "display_name": "NLI P90 Contradict [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.01972,
+          "share_pct": 0.81,
+          "spearman_val_vs_shap": -0.6428,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 34
+        },
+        {
+          "feature": "debunker_vs_source_cred_diff",
+          "display_name": "Debunker − Source Cred [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.01853,
+          "share_pct": 0.76,
+          "spearman_val_vs_shap": 0.102,
+          "direction": "higher_pushes_misinfo",
+          "rank": 35
+        },
+        {
+          "feature": "mean_depth",
+          "display_name": "Cascade Mean Depth [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.01777,
+          "share_pct": 0.73,
+          "spearman_val_vs_shap": -0.3752,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 36
+        },
+        {
+          "feature": "self_reply_rate",
+          "display_name": "Author Self-Reply Rate [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.01708,
+          "share_pct": 0.71,
+          "spearman_val_vs_shap": -0.5019,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 37
+        },
+        {
+          "feature": "verified_contradict_mean",
+          "display_name": "Verified Users Contradict [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.01539,
+          "share_pct": 0.64,
+          "spearman_val_vs_shap": -0.2405,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 38
+        },
+        {
+          "feature": "late_half_contradict",
+          "display_name": "Late-Half Contradict [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 0.01512,
+          "share_pct": 0.62,
+          "spearman_val_vs_shap": 0.3243,
+          "direction": "higher_pushes_misinfo",
+          "rank": 39
+        },
+        {
+          "feature": "nli_mean_contradict",
+          "display_name": "NLI Mean Contradict [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.01498,
+          "share_pct": 0.62,
+          "spearman_val_vs_shap": -0.1753,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 40
+        },
+        {
+          "feature": "nli_frac_strong_contradict",
+          "display_name": "NLI Strong Contradict Frac [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.01326,
+          "share_pct": 0.55,
+          "spearman_val_vs_shap": 0.4016,
+          "direction": "higher_pushes_misinfo",
+          "rank": 41
+        },
+        {
+          "feature": "nli_frac_strong_entail",
+          "display_name": "NLI Strong Entail Frac [C]",
+          "group": "group_c_nli_crowd",
+          "mean_abs_shap": 0.01175,
+          "share_pct": 0.48,
+          "spearman_val_vs_shap": -0.5084,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 42
+        },
+        {
+          "feature": "crowd_verified_rate",
+          "display_name": "Crowd Verified Rate [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.00919,
+          "share_pct": 0.38,
+          "spearman_val_vs_shap": 0.2468,
+          "direction": "higher_pushes_misinfo",
+          "rank": 43
+        },
+        {
+          "feature": "max_depth",
+          "display_name": "Cascade Max Depth [B]",
+          "group": "group_b_topology",
+          "mean_abs_shap": 0.00846,
+          "share_pct": 0.35,
+          "spearman_val_vs_shap": -0.2245,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 44
+        },
+        {
+          "feature": "src_verified",
+          "display_name": "Source Verified Badge [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.00104,
+          "share_pct": 0.04,
+          "spearman_val_vs_shap": -0.3861,
+          "direction": "higher_pushes_true_or_nonmisinfo",
+          "rank": 45
+        },
+        {
+          "feature": "verified_contradict_log_count",
+          "display_name": "Verified Debunkers (log) [D]",
+          "group": "group_d_nli_cred_temp",
+          "mean_abs_shap": 9e-05,
+          "share_pct": 0.0,
+          "spearman_val_vs_shap": 0.1415,
+          "direction": "higher_pushes_misinfo",
+          "rank": 46
+        },
+        {
+          "feature": "src_has_desc",
+          "display_name": "Source Has Bio [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.0,
+          "share_pct": 0.0,
+          "spearman_val_vs_shap": 0.0,
+          "direction": "mixed_or_nonlinear",
+          "rank": 47
+        },
+        {
+          "feature": "src_default_img",
+          "display_name": "Source Default Avatar [A]",
+          "group": "group_a_user_cred",
+          "mean_abs_shap": 0.0,
+          "share_pct": 0.0,
+          "spearman_val_vs_shap": 0.0,
+          "direction": "mixed_or_nonlinear",
+          "rank": 48
+        }
+      ],
+      "group_shares": {
+        "group_a_user_cred": {
+          "label": "Nhóm A: User Credibility (16-d)",
+          "color": "#2563EB",
+          "n_features": 16,
+          "sum_mean_abs_shap": 0.82983,
+          "share_pct": 34.25
+        },
+        "group_b_topology": {
+          "label": "Nhóm B: Cascade Topology & Virality (12-d)",
+          "color": "#059669",
+          "n_features": 12,
+          "sum_mean_abs_shap": 0.96198,
+          "share_pct": 39.71
+        },
+        "group_c_nli_crowd": {
+          "label": "Nhóm C: NLI Crowd-Debunking (10-d)",
+          "color": "#D97706",
+          "n_features": 10,
+          "sum_mean_abs_shap": 0.3804,
+          "share_pct": 15.7
+        },
+        "group_d_nli_cred_temp": {
+          "label": "Nhóm D: Cred-Weighted NLI & Temporal (10-d)",
+          "color": "#DC2626",
+          "n_features": 10,
+          "sum_mean_abs_shap": 0.25037,
+          "share_pct": 10.33
+        }
+      }
+    }
+  },
+  "local_cases_resolved_cv5": [
+    {
+      "thread_id": "544277852968210432",
+      "event": "sydneysiege",
+      "screen_name": "newscomauHQ",
+      "source_text": "#breaking  We have now heard that all airspace in the #Sydney city has been shut down. #martinplace #Lindt cafe http://t.co/GH9K75afmR",
+      "num_reactions": 11,
+      "true_veracity": 0,
+      "base_log_odds": -0.7755,
+      "base_prob": 0.3153,
+      "final_log_odds": 0.5308,
+      "oof_prob": 0.6297,
+      "top_factors": [
+        {
+          "feature": "nli_max_contradict",
+          "display_name": "NLI Max Contradict [C]",
+          "group": "group_c_nli_crowd",
+          "feature_value": 0.9995,
+          "shap_value": 0.49954
+        },
+        {
+          "feature": "crowd_max_log_followers",
+          "display_name": "Crowd Max Followers (log) [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 8.4249,
+          "shap_value": 0.22253
+        },
+        {
+          "feature": "crowd_mean_log_followers",
+          "display_name": "Crowd Mean Followers (log) [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 6.4664,
+          "shap_value": 0.22175
+        },
+        {
+          "feature": "cred_weighted_contradict",
+          "display_name": "Cred-Weighted Contradict [D]",
+          "group": "group_d_nli_cred_temp",
+          "feature_value": 0.2601,
+          "shap_value": 0.12043
+        },
+        {
+          "feature": "debunk_escalation",
+          "display_name": "Debunk Escalation (Late−Early) [D]",
+          "group": "group_d_nli_cred_temp",
+          "feature_value": 0.2959,
+          "shap_value": 0.11173
+        },
+        {
+          "feature": "src_log_listed",
+          "display_name": "Source Listed Count (log) [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 7.7071,
+          "shap_value": -0.10779
+        },
+        {
+          "feature": "nli_frac_strong_contradict",
+          "display_name": "NLI Strong Contradict Frac [C]",
+          "group": "group_c_nli_crowd",
+          "feature_value": 0.1818,
+          "shap_value": 0.10423
+        },
+        {
+          "feature": "src_verified",
+          "display_name": "Source Verified Badge [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 1.0,
+          "shap_value": -0.09066
+        }
+      ],
+      "short_label": "@newscomauHQ (Sydney Siege)",
+      "claim_vi": "Tin giả: 'Đóng cửa không phận Sydney'"
+    },
+    {
+      "thread_id": "552978476605923328",
+      "event": "charliehebdo",
+      "screen_name": "Renzo_Soprano",
+      "source_text": "Great picture by Banksy. So simple, yet so powerful. #JeSuisCharlie \nPlease share. http://t.co/v1ojeJ4d2l",
+      "num_reactions": 16,
+      "true_veracity": 0,
+      "base_log_odds": -0.7838,
+      "base_prob": 0.3135,
+      "final_log_odds": 0.1886,
+      "oof_prob": 0.547,
+      "top_factors": [
+        {
+          "feature": "src_log_favourites",
+          "display_name": "Source Favourites (log) [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 10.2484,
+          "shap_value": 0.23191
+        },
+        {
+          "feature": "src_activity_rate",
+          "display_name": "Source Activity Rate [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 1.5712,
+          "shap_value": -0.18904
+        },
+        {
+          "feature": "src_reputation_ratio",
+          "display_name": "Source Reputation Ratio [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 0.7043,
+          "shap_value": 0.14952
+        },
+        {
+          "feature": "nli_max_contradict",
+          "display_name": "NLI Max Contradict [C]",
+          "group": "group_c_nli_crowd",
+          "feature_value": 0.998,
+          "shap_value": 0.12982
+        },
+        {
+          "feature": "src_log_listed",
+          "display_name": "Source Listed Count (log) [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 6.3279,
+          "shap_value": 0.12845
+        },
+        {
+          "feature": "max_breadth",
+          "display_name": "Cascade Max Breadth (log) [B]",
+          "group": "group_b_topology",
+          "feature_value": 2.5649,
+          "shap_value": -0.12348
+        },
+        {
+          "feature": "debunk_escalation",
+          "display_name": "Debunk Escalation (Late−Early) [D]",
+          "group": "group_d_nli_cred_temp",
+          "feature_value": 0.2418,
+          "shap_value": 0.11451
+        },
+        {
+          "feature": "crowd_mean_log_followers",
+          "display_name": "Crowd Mean Followers (log) [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 6.4636,
+          "shap_value": 0.11332
+        }
+      ],
+      "short_label": "@Renzo_Soprano (Charlie Hebdo)",
+      "claim_vi": "Tin giả: 'Gán nhầm tranh cho Banksy'"
+    },
+    {
+      "thread_id": "581300992194572288",
+      "event": "germanwings-crash",
+      "screen_name": "slone",
+      "source_text": "MUSLIM CONVERT? A German news website, http://t.co/sZQQ0pKwM1 claims Andreas Lubitz was a Muslim convert http://t.co/nX2CXzgiJr",
+      "num_reactions": 6,
+      "true_veracity": 0,
+      "base_log_odds": -0.7646,
+      "base_prob": 0.3177,
+      "final_log_odds": 1.3047,
+      "oof_prob": 0.7866,
+      "top_factors": [
+        {
+          "feature": "reply_velocity_per_hr",
+          "display_name": "Reply Velocity / hr (log) [B]",
+          "group": "group_b_topology",
+          "feature_value": 0.0909,
+          "shap_value": 0.61485
+        },
+        {
+          "feature": "src_activity_rate",
+          "display_name": "Source Activity Rate [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 4.452,
+          "shap_value": 0.32122
+        },
+        {
+          "feature": "src_verified",
+          "display_name": "Source Verified Badge [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 0.0,
+          "shap_value": 0.29164
+        },
+        {
+          "feature": "src_account_age_log",
+          "display_name": "Source Account Age (log) [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 7.7477,
+          "shap_value": 0.23252
+        },
+        {
+          "feature": "src_reputation_ratio",
+          "display_name": "Source Reputation Ratio [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 5.1871,
+          "shap_value": 0.22905
+        },
+        {
+          "feature": "nli_max_contradict",
+          "display_name": "NLI Max Contradict [C]",
+          "group": "group_c_nli_crowd",
+          "feature_value": 0.9751,
+          "shap_value": 0.11786
+        },
+        {
+          "feature": "src_log_favourites",
+          "display_name": "Source Favourites (log) [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 7.8524,
+          "shap_value": 0.09527
+        },
+        {
+          "feature": "log_duration_min",
+          "display_name": "Cascade Duration (log min) [B]",
+          "group": "group_b_topology",
+          "feature_value": 8.2384,
+          "shap_value": 0.09293
+        }
+      ],
+      "short_label": "@slone (Germanwings Crash)",
+      "claim_vi": "Tin giả: 'Phi công cải đạo Hồi giáo'"
+    }
+  ],
+  "local_cases_e2e_cv5": [
+    {
+      "thread_id": "544277852968210432",
+      "event": "sydneysiege",
+      "screen_name": "newscomauHQ",
+      "source_text": "#breaking  We have now heard that all airspace in the #Sydney city has been shut down. #martinplace #Lindt cafe http://t.co/GH9K75afmR",
+      "num_reactions": 11,
+      "true_veracity": 0,
+      "base_log_odds": -1.8768,
+      "base_prob": 0.1328,
+      "final_log_odds": -0.6431,
+      "oof_prob": 0.3446,
+      "top_factors": [
+        {
+          "feature": "log_first_reply_min",
+          "display_name": "First Reply Latency (log) [B]",
+          "group": "group_b_topology",
+          "feature_value": 0.8035,
+          "shap_value": 0.30829
+        },
+        {
+          "feature": "crowd_mean_log_followers",
+          "display_name": "Crowd Mean Followers (log) [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 6.4664,
+          "shap_value": 0.18967
+        },
+        {
+          "feature": "crowd_max_log_followers",
+          "display_name": "Crowd Max Followers (log) [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 8.4249,
+          "shap_value": 0.1653
+        },
+        {
+          "feature": "nli_max_contradict",
+          "display_name": "NLI Max Contradict [C]",
+          "group": "group_c_nli_crowd",
+          "feature_value": 0.9995,
+          "shap_value": 0.13656
+        },
+        {
+          "feature": "src_account_age_log",
+          "display_name": "Source Account Age (log) [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 7.7676,
+          "shap_value": -0.12096
+        },
+        {
+          "feature": "cred_weighted_contradict",
+          "display_name": "Cred-Weighted Contradict [D]",
+          "group": "group_d_nli_cred_temp",
+          "feature_value": 0.2601,
+          "shap_value": 0.11138
+        },
+        {
+          "feature": "debunk_escalation",
+          "display_name": "Debunk Escalation (Late−Early) [D]",
+          "group": "group_d_nli_cred_temp",
+          "feature_value": 0.2959,
+          "shap_value": 0.10616
+        },
+        {
+          "feature": "nli_contradict_to_entail_ratio",
+          "display_name": "NLI Contradict/Entail Ratio [C]",
+          "group": "group_c_nli_crowd",
+          "feature_value": 1.6327,
+          "shap_value": 0.09166
+        }
+      ],
+      "short_label": "@newscomauHQ (Sydney Siege)",
+      "claim_vi": "Tin giả: 'Đóng cửa không phận Sydney'"
+    },
+    {
+      "thread_id": "552978476605923328",
+      "event": "charliehebdo",
+      "screen_name": "Renzo_Soprano",
+      "source_text": "Great picture by Banksy. So simple, yet so powerful. #JeSuisCharlie \nPlease share. http://t.co/v1ojeJ4d2l",
+      "num_reactions": 16,
+      "true_veracity": 0,
+      "base_log_odds": -1.938,
+      "base_prob": 0.1259,
+      "final_log_odds": -0.8213,
+      "oof_prob": 0.3055,
+      "top_factors": [
+        {
+          "feature": "log_first_reply_min",
+          "display_name": "First Reply Latency (log) [B]",
+          "group": "group_b_topology",
+          "feature_value": 1.204,
+          "shap_value": 0.30305
+        },
+        {
+          "feature": "src_activity_rate",
+          "display_name": "Source Activity Rate [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 1.5712,
+          "shap_value": -0.23145
+        },
+        {
+          "feature": "crowd_mean_log_followers",
+          "display_name": "Crowd Mean Followers (log) [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 6.4636,
+          "shap_value": 0.22016
+        },
+        {
+          "feature": "src_reputation_ratio",
+          "display_name": "Source Reputation Ratio [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 0.7043,
+          "shap_value": 0.19414
+        },
+        {
+          "feature": "src_engagement_ratio",
+          "display_name": "Source Engagement Ratio [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 1.771,
+          "shap_value": 0.152
+        },
+        {
+          "feature": "src_log_statuses",
+          "display_name": "Source Tweet Count (log) [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 8.6639,
+          "shap_value": -0.14702
+        },
+        {
+          "feature": "nli_max_contradict",
+          "display_name": "NLI Max Contradict [C]",
+          "group": "group_c_nli_crowd",
+          "feature_value": 0.998,
+          "shap_value": 0.13167
+        },
+        {
+          "feature": "crowd_max_log_followers",
+          "display_name": "Crowd Max Followers (log) [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 9.5248,
+          "shap_value": -0.1067
+        }
+      ],
+      "short_label": "@Renzo_Soprano (Charlie Hebdo)",
+      "claim_vi": "Tin giả: 'Gán nhầm tranh cho Banksy'"
+    },
+    {
+      "thread_id": "581300992194572288",
+      "event": "germanwings-crash",
+      "screen_name": "slone",
+      "source_text": "MUSLIM CONVERT? A German news website, http://t.co/sZQQ0pKwM1 claims Andreas Lubitz was a Muslim convert http://t.co/nX2CXzgiJr",
+      "num_reactions": 6,
+      "true_veracity": 0,
+      "base_log_odds": -1.9084,
+      "base_prob": 0.1292,
+      "final_log_odds": -0.9542,
+      "oof_prob": 0.278,
+      "top_factors": [
+        {
+          "feature": "log_median_reply_min",
+          "display_name": "Median Reply Latency (log) [B]",
+          "group": "group_b_topology",
+          "feature_value": 4.471,
+          "shap_value": -0.2119
+        },
+        {
+          "feature": "log_first_reply_min",
+          "display_name": "First Reply Latency (log) [B]",
+          "group": "group_b_topology",
+          "feature_value": 1.7138,
+          "shap_value": 0.21135
+        },
+        {
+          "feature": "src_activity_rate",
+          "display_name": "Source Activity Rate [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 4.452,
+          "shap_value": 0.2069
+        },
+        {
+          "feature": "reply_velocity_per_hr",
+          "display_name": "Reply Velocity / hr (log) [B]",
+          "group": "group_b_topology",
+          "feature_value": 0.0909,
+          "shap_value": 0.16485
+        },
+        {
+          "feature": "src_log_friends",
+          "display_name": "Source Following (log) [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 5.2311,
+          "shap_value": 0.14113
+        },
+        {
+          "feature": "max_breadth",
+          "display_name": "Cascade Max Breadth (log) [B]",
+          "group": "group_b_topology",
+          "feature_value": 1.9459,
+          "shap_value": 0.11053
+        },
+        {
+          "feature": "cred_weighted_entail",
+          "display_name": "Cred-Weighted Entailment [D]",
+          "group": "group_d_nli_cred_temp",
+          "feature_value": 0.0096,
+          "shap_value": -0.10517
+        },
+        {
+          "feature": "src_log_statuses",
+          "display_name": "Source Tweet Count (log) [A]",
+          "group": "group_a_user_cred",
+          "feature_value": 12.188,
+          "shap_value": 0.08635
+        }
+      ],
+      "short_label": "@slone (Germanwings Crash)",
+      "claim_vi": "Tin giả: 'Phi công cải đạo Hồi giáo'"
+    }
+  ],
+  "figures": {
+    "global_resolved_vs_true": "shap_global_resolved_vs_true.png",
+    "global_e2e_misinfo": "shap_global_e2e_misinfo.png",
+    "local_cases_stage2": "shap_local_cases_stage2.png"
+  }
+}

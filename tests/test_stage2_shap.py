@@ -98,3 +98,20 @@ def test_local_explanation_and_plots_created(tmp_path: Path):
 
     for p in (p1, p2, p3):
         assert p.exists() and p.stat().st_size > 10_000
+
+
+def test_demo_engine_loads_shap_summary_and_signature_case():
+    from demo.inference_engine import RumorDetectionDemoEngine
+
+    engine = RumorDetectionDemoEngine(device="cpu")
+    summary = engine.load_shap_summary(force_reload=True)
+    if summary is None:
+        return  # Bỏ qua nếu môi trường CI chưa chép results/shap_explainability_results/
+    assert "resolved_false_vs_true_cv5" in summary
+    dummy_sig = {"thread_id": "544277852968210432", "event": "sydneysiege"}
+    exp = engine.explain_thread_local_shap(dummy_sig, top_k=8)
+    assert exp is not None
+    assert exp["source_type"] == "oof_kaggle_cv5"
+    assert len(exp["top_factors"]) == 8
+    assert exp["top_factors"][0]["feature"] == "nli_max_contradict"
+
