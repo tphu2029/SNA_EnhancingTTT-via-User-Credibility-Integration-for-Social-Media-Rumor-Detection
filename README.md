@@ -205,6 +205,21 @@ python experiments/train_ucttt.py --events_mode 9 --fusion_type gated --epochs 3
 
 ---
 
+## Tầng 2: Kiểm chứng một lần, truy vết cả đợt lan truyền
+
+Người kiểm chứng xác minh một tin một lần; hệ thống so khớp (TF-IDF + MiniLM, tuỳ chọn thêm DeBERTa-NLI) để tìm các bài khác nói về tin đó, rồi phân tích đợt lan truyền. Không huấn luyện mô hình lớn; lần chạy đầu tải MiniLM và DeBERTa-NLI từ Hugging Face.
+
+```bash
+python experiments/run_claim_matching.py      # đánh giá, ghi results/claim_matching/
+python experiments/verify_report_numbers.py   # tính lại các số phụ trong báo cáo
+python experiments/plot_claim_matching.py     # vẽ hình vào results/figures/
+streamlit run demo/app.py                     # chế độ "Truy vết tin đã kiểm chứng"
+```
+
+`results/claim_matching/error_analysis.xlsx` liệt kê các bài nghi ngờ nhất và các bài bỏ sót để phân tích lỗi.
+
+---
+
 ## 4. Bảng Theo dõi Tiến độ Dự án (Roadmap & Status)
 
 | Giai đoạn | Nội dung công việc trọng tâm | Trạng thái | Người phụ trách |

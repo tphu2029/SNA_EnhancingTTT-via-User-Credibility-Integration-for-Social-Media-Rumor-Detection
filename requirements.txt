@@ -9,3 +9,11 @@ networkx>=3.0
 # Optional / Feature extraction
 transformers>=4.30.0
 tqdm>=4.65.0
+
+# Baselines, figures, demo and tests
+lightgbm>=4.0.0
+xgboost>=2.0.0
+matplotlib>=3.7.0
+openpyxl>=3.1.0
+streamlit>=1.50.0
+pytest>=7.0.0

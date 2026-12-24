@@ -14,6 +14,7 @@ if str(ROOT) not in sys.path:
 
 from demo.inference_engine import EVENT_FOLD_MAP, RumorDetectionDemoEngine
 from demo.preset_cases import MISINFO_PRESET_CASES, STAGE1_PRESET_CASES
+from demo.tracing_view import load_metrics, render_tracing_view
 from demo.utils import parse_twitter_datetime
 from src.data.veracity_labels import extract_four_class_label
 
@@ -218,21 +219,23 @@ def get_engine():
 
 
 def render_topbar():
-    st.markdown("""
+    metrics = load_metrics()
+    meta = "<span>Nhóm 6 (G06-B.1)</span>"
+    if metrics:
+        block = metrics["delays"]["0"]
+        warnable = metrics["spread"]["still_to_come_after_check"]["1"]
+        meta += (
+            f"<span>·</span><span>So khớp AP <b>{block['combined']['ap']:.2f}</b></span>"
+            f"<span>·</span><span>CF đối chứng AP <b>{block['cf_model']['ap']:.2f}</b></span>"
+            f"<span>·</span><span>Cảnh báo kịp sau 1 giờ <b>{warnable * 100:.0f}%</b></span>"
+        )
+    st.markdown(f"""
     <div class="topbar">
         <div>
             <div class="topbar-title">Misinformation Spread Detector</div>
-            <div class="topbar-sub">Social Network Analysis · PHEME v5 (5,447 threads) · UC-TTT &amp; CF-Twitter-RoBERTa + SNA + DeBERTa-NLI</div>
+            <div class="topbar-sub">Social Network Analysis · PHEME v5 (5,447 threads) · UC-TTT &amp; truy vết tin đã kiểm chứng (TF-IDF + MiniLM + NLI)</div>
         </div>
-        <div class="topbar-meta">
-            <span>Nhóm 6 (G06-B.1)</span>
-            <span>·</span>
-            <span>CV5 Acc <b>95.32%</b></span>
-            <span>·</span>
-            <span>LOEO AUROC <b>0.734</b></span>
-            <span>·</span>
-            <span>SHAP ρ <b>0.876</b></span>
-        </div>
+        <div class="topbar-meta">{meta}</div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -303,32 +306,43 @@ def render_stage2_card(title: str, subtitle: str, pred_obj: dict, accent: str, g
 
 
 def render_benchmark_view(engine: RumorDetectionDemoEngine):
-    k1, k2, k3, k4 = st.columns(4)
-    k1.metric("5-Fold CV · E2E Acc", "95.32%", "Lift@5% 10.74× (Rec 53.6%)")
-    k2.metric("5-Fold CV · False vs True", "86.92%", "F1 82.99% · AUROC 0.913")
-    k3.metric("LOEO · DEAR-GRL (λ=0.15)", "0.7339", "Lift@5% 2.73× · Top-10% 27.5%")
-    k4.metric("TreeSHAP · Stability", "ρ = 0.876", "39.5% Cred + 36.0% NLI")
-
+    metrics = load_metrics()
     fig_dir = ROOT / "results" / "figures"
-    t1, t2, t3, t4 = st.tabs([
-        "Tầng 2 · CV5 & LOEO",
+    if metrics:
+        block = metrics["delays"]["0"]
+        warnable = metrics["spread"]["still_to_come_after_check"]
+        k1, k2, k3, k4 = st.columns(4)
+        k1.metric("So khớp · AP", f"{block['combined']['ap']:.2f}", f"CF đối chứng {block['cf_model']['ap']:.2f}", delta_color="off")
+        k2.metric("100 bài nghi nhất · đúng", f"{block['combined']['top_k']['100']['precision'] * 100:.0f}%",
+                  f"CF đối chứng {block['cf_model']['top_k']['100']['precision'] * 100:.0f}%", delta_color="off")
+        k3.metric("Cảnh báo kịp sau 1 giờ", f"{warnable['1'] * 100:.0f}%", "phản hồi chưa đăng", delta_color="off")
+        k4.metric("Cảnh báo kịp sau 6 giờ", f"{warnable['6'] * 100:.0f}%", "phản hồi chưa đăng", delta_color="off")
+
+    t0, t1, t2, t3, t4 = st.tabs([
+        "Truy vết tin đã kiểm chứng",
+        "Đối chứng: CF (CV5 & LOEO)",
         "Baseline NLI & Lan truyền",
         "Phân tích TreeSHAP",
         "Dữ liệu, Tầng 1 & Chi phí",
     ])
+
+    with t0:
+        for name in ("claim_matching_ranking.png", "claim_spread_curve.png",
+                     "claim_warnable_replies.png", "claim_story_timelines.png"):
+            if (fig_dir / name).exists():
+                st.image(str(fig_dir / name), width="stretch")
 
     with t1:
         st.markdown('<div class="section-title">Giám sát trong sự kiện (5-Fold Stratified CV · 5,447 luồng)</div>', unsafe_allow_html=True)
         st.dataframe(pd.DataFrame([
             {"Mô hình": "MT-TTT Baseline (Frozen BERT)", "False vs True (Acc / F1)": "82.24% / 76.81%", "4-Class (Acc / F1)": "75.84% / 59.81%", "E2E (Acc / AUROC / Lift@5%)": "92.53% / 0.852 / 8.01×"},
             {"Mô hình": "MT-UC-TTT + NLI (Frozen BERT)", "False vs True (Acc / F1)": "81.86% / 76.69%", "4-Class (Acc / F1)": "76.26% / 60.82%", "E2E (Acc / AUROC / Lift@5%)": "93.46% / 0.857 / 8.18×"},
-            {"Mô hình": "TF-IDF + LR (Thread)", "False vs True (Acc / F1)": "86.17% / 82.04%", "4-Class (Acc / F1)": "79.05% / 65.36%", "E2E (Acc / AUROC / Lift@5%)": "94.69% / 0.941 / 10.18×"},
             {"Mô hình": "CF-Twitter-RoBERTa + SNA + NLI", "False vs True (Acc / F1)": "86.92% / 82.99%", "4-Class (Acc / F1)": "81.46% / 70.16%", "E2E (Acc / AUROC / Lift@5%)": "95.32% / 0.918 / 10.74×"},
         ]), width="stretch", hide_index=True)
 
         st.markdown('<div class="section-title">Sự kiện hoàn toàn mới (5-Fold LOEO · v1 → v4b DEAR-GRL)</div>', unsafe_allow_html=True)
         st.dataframe(pd.DataFrame([
-            {"Phiên bản": "v1 · MT-TTT (Frozen BERT)", "False vs True (4-Ev / Pool)": "50.27% / 52.00%", "E2E AUROC / F1": "0.5504 / 8.30%", "Lift@5% / Rec@10%": "1.67× / 15.3%"},
+            {"Phiên bản": "v1 · MT-TTT (Frozen BERT)", "False vs True (4-Ev / Pool)": "50.27% / 52.00%", "E2E AUROC / F1": "0.5504 / 4.64%", "Lift@5% / Rec@10%": "1.67× / 15.3%"},
             {"Phiên bản": "v2a · UC-TTT × SNA-LGBM + NLI", "False vs True (4-Ev / Pool)": "56.59% / 56.40%", "E2E AUROC / F1": "0.6670 / 16.70%", "Lift@5% / Rec@10%": "2.00× / 18.6%"},
             {"Phiên bản": "v2b · UC-TTT × CF Head 2 (nối cứng)", "False vs True (4-Ev / Pool)": "49.73% / 50.80%", "E2E AUROC / F1": "0.6248 / —", "Lift@5% / Rec@10%": "1.89× / —"},
             {"Phiên bản": "v3 · CF-TwRoBERTa + SNA + NLI (E2E)", "False vs True (4-Ev / Pool)": "49.73% / 50.80%", "E2E AUROC / F1": "0.7306 / 8.88%", "Lift@5% / Rec@10%": "2.23× / 21.4%"},
@@ -417,7 +431,7 @@ def main():
         st.markdown("#### Điều hướng")
         app_mode = st.radio(
             "Chế độ",
-            ["Phân tích luồng tin", "Khám phá PHEME v5", "Kết quả thực nghiệm"],
+            ["Truy vết tin đã kiểm chứng", "Phân tích luồng tin", "Khám phá PHEME v5", "Kết quả thực nghiệm"],
             label_visibility="collapsed",
         )
         st.divider()
@@ -425,7 +439,7 @@ def main():
             "<div class='muted'>"
             "<b>Tập dữ liệu:</b> PHEME v5 (5,447 luồng)<br>"
             "<b>Misinformation:</b> 360 False (6.6%)<br>"
-            "<b>NLI pairs:</b> 98,929 phản hồi<br>"
+            "<b>Phản hồi:</b> 97,410<br>"
             "<b>Checkpoints:</b> 55 UC-TTT + OOF Stage-2"
             "</div>",
             unsafe_allow_html=True,
@@ -434,6 +448,10 @@ def main():
         if st.button("Tải lại kết quả Tầng 2", width="stretch"):
             engine.load_misinformation_artifacts(force_reload=True)
             st.rerun()
+
+    if app_mode == "Truy vết tin đã kiểm chứng":
+        render_tracing_view()
+        return
 
     if app_mode == "Kết quả thực nghiệm":
         render_benchmark_view(engine)
@@ -580,6 +598,7 @@ def main():
     head_l, head_r = st.columns([1.2, 1])
     with head_l:
         st.markdown('<div class="section-title">Phát hiện Thông tin Sai lệch (Tầng 2)</div>', unsafe_allow_html=True)
+        st.caption("Mô hình đối chứng CF: điểm CV5 cao một phần vì gặp lại câu chuyện đã học.")
     with head_r:
         stage2_proto_options = []
         if ms2.get("cv5_available"):
