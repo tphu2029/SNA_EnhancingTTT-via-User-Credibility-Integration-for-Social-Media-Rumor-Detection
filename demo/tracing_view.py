@@ -1,4 +1,4 @@
-"""Chế độ "Truy vết tin đã kiểm chứng": nhập một tin đã xác minh, tìm các bài PHEME nói về tin đó."""
+"""Chế độ "Truy vết tin đã kiểm chứng": nhập một tin đã xác minh, tìm các bài PHEME liên quan."""
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -53,8 +53,8 @@ def load_nli() -> NLIScorer:
 
 def render_tracing_view():
     st.markdown('<div class="section-title">Truy vết tin đã kiểm chứng</div>', unsafe_allow_html=True)
-    st.caption("Người kiểm chứng xác minh một tin MỘT lần; hệ thống tìm các bài khác nói về tin đó (gồm cả bài lan "
-               "lẫn bài đính chính) để người kiểm duyệt xem lại. Hệ thống không tự phán tin mới là đúng hay sai.")
+    st.caption("Người kiểm chứng xác minh một tin MỘT lần; hệ thống tìm các bài khác có nội dung gần với tin đó "
+               "(có thể là bài lan tin, đính chính, hoặc chỉ cùng sự kiện) để người duyệt xem lại. Hệ thống không tự phán tin mới là đúng hay sai.")
 
     metrics = load_metrics()
     with st.spinner("Đang lập chỉ mục 5.447 bài đăng (MiniLM + TF-IDF)..."):
@@ -100,7 +100,7 @@ def render_tracing_view():
     still_to_come = float(np.mean(reply_hours > check_hours)) if reply_hours.size else 0.0
 
     m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Bài nói về tin này", len(hits))
+    m1.metric("Bài liên quan", len(hits))
     m2.metric("Tài khoản đăng", len({posts[i].screen_name for i in hits}))
     m3.metric("Phản hồi kéo theo", f"{reply_hours.size:,}")
     m4.metric(f"Còn cảnh báo kịp sau {check_hours:g} giờ", f"{still_to_come * 100:.0f}%")

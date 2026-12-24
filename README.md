@@ -8,6 +8,7 @@
 - ✅ [Danh sách công việc & Backlog GitHub Issues (TODO.md)](TODO.md)
 - 🤝 [Quy trình phối hợp làm việc nhóm & Git Guidelines (CONTRIBUTING.md)](CONTRIBUTING.md)
 - 📝 [Nhật ký tiến độ & Checkpoint (PROGRESS_LOG.md)](PROGRESS_LOG.md)
+- 🔁 [Bàn giao: đã làm gì, chạy lại thế nào, còn việc gì (HANDOFF.md)](HANDOFF.md)
 
 ---
 
@@ -207,7 +208,7 @@ python experiments/train_ucttt.py --events_mode 9 --fusion_type gated --epochs 3
 
 ## Tầng 2: Kiểm chứng một lần, truy vết cả đợt lan truyền
 
-Người kiểm chứng xác minh một tin một lần; hệ thống so khớp (TF-IDF + MiniLM, tuỳ chọn thêm DeBERTa-NLI) để tìm các bài khác nói về tin đó, rồi phân tích đợt lan truyền. Không huấn luyện mô hình lớn; lần chạy đầu tải MiniLM và DeBERTa-NLI từ Hugging Face.
+Người kiểm chứng xác minh một tin một lần; hệ thống so khớp (TF-IDF + MiniLM, tuỳ chọn thêm DeBERTa-NLI) để tìm các bài khác liên quan đến tin đó, rồi phân tích đợt lan truyền. Không huấn luyện mô hình lớn; lần chạy đầu tải MiniLM và DeBERTa-NLI từ Hugging Face.
 
 ```bash
 python experiments/run_claim_matching.py      # đánh giá, ghi results/claim_matching/
@@ -217,6 +218,10 @@ streamlit run demo/app.py                     # chế độ "Truy vết tin đã
 ```
 
 `results/claim_matching/error_analysis.xlsx` liệt kê các bài nghi ngờ nhất và các bài bỏ sót để phân tích lỗi.
+
+`python experiments/eval_stance.py` chia các bài bị gắn cờ thành lan tin / đính chính / khác theo `results/claim_matching/stance_labels.csv`. Nhãn này do trợ lý AI (Claude) gán, chưa được người kiểm chứng. Khi đã điền `gan_nhan_424.xlsx`, script tính thêm độ khớp giữa nhãn người và nhãn AI.
+
+`python experiments/analyze_diffusion.py` phân tích đường lan trên đồ thị follow + retweet. Cần tải [PHEME rumour scheme dataset](https://figshare.com/articles/dataset/PHEME_rumour_scheme_dataset_journalism_use_case/2068650) và đặt file `.tar.bz2` tại `data/raw/pheme_rumour_scheme/scheme.tar.bz2`.
 
 ---
 

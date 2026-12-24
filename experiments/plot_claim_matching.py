@@ -68,7 +68,7 @@ def plot_pipeline():
     box(columns[3], top, "Kho đã kiểm chứng", "nội dung tin\nkèm kết luận", INK)
     box(columns[0], bottom, "Các bài đăng khác", "đã đăng hoặc\nđăng sau đó", MUTED)
     box(columns[1], bottom, "Tầng 2: so khớp", "TF-IDF + MiniLM\n(tùy chọn thêm NLI)", BLUE)
-    box(columns[2], bottom, "Gắn cờ", "bài nói về tin sai:\nngười duyệt xem lại", ORANGE)
+    box(columns[2], bottom, "Gắn cờ", "bài liên quan tin sai:\nngười duyệt xem lại", ORANGE)
     box(columns[3], bottom, "Phân tích lan truyền", "dòng thời gian,\ntài khoản đăng", BLUE)
     for row in (top, bottom):
         for x in columns[:3]:

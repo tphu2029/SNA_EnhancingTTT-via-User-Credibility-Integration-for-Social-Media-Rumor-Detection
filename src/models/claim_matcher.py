@@ -1,6 +1,6 @@
 """Tầng 2: so khớp bài đăng với kho tin đã kiểm chứng (claim matching).
 
-Người kiểm chứng xác minh một tin MỘT lần; mô-đun này tìm những bài khác nói về tin đó (bài lan lẫn bài đính chính).
+Người kiểm chứng xác minh một tin MỘT lần; mô-đun này tìm những bài khác có nội dung liên quan (cần người duyệt lọc tiếp).
 Dùng chung cho experiments/run_claim_matching.py và demo/app.py.
 
   - Độ giống câu : trung bình cosine TF-IDF và cosine MiniLM (không cần huấn luyện).
