@@ -1,0 +1,92 @@
+{
+  "threads_with_data": 271,
+  "threads_used": 261,
+  "min_retweeters": 10,
+  "counts_by_veracity_code": {
+    "1": 136,
+    "2": 90,
+    "0": 45
+  },
+  "no_follow_data_mean": 0.2303724964068329,
+  "collected_share_median": 0.7924528301886793,
+  "groups": {
+    "Tin sai": {
+      "threads": 39,
+      "stories": 23,
+      "median_retweeters": 147.0,
+      "median_source_followers": 145903.0,
+      "direct": 0.4300909088726591,
+      "relayed": 0.2752536249268716,
+      "outside": 0.2946554662004694,
+      "max_depth": 3.6923076923076925,
+      "bridge3": 0.4804005209105661
+    },
+    "Tin đúng": {
+      "threads": 134,
+      "stories": 60,
+      "median_retweeters": 141.5,
+      "median_source_followers": 216342.5,
+      "direct": 0.4453561223662986,
+      "relayed": 0.28063833501279634,
+      "outside": 0.27400554262090493,
+      "max_depth": 3.485074626865672,
+      "bridge3": 0.5555281414247362
+    },
+    "Chưa xác minh": {
+      "threads": 88,
+      "stories": 41,
+      "median_retweeters": 146.5,
+      "median_source_followers": 72784.5,
+      "direct": 0.42003895982549994,
+      "relayed": 0.2903756456659608,
+      "outside": 0.2895853945085392,
+      "max_depth": 3.5113636363636362,
+      "bridge3": 0.545885395512721
+    }
+  },
+  "false_minus_true": {
+    "direct": {
+      "difference": -0.015265213493639518,
+      "ci95": [
+        -0.12585873032036565,
+        0.09282202791698642
+      ]
+    },
+    "relayed": {
+      "difference": -0.0053847100859247266,
+      "ci95": [
+        -0.09301445314016481,
+        0.07953173882523906
+      ]
+    },
+    "outside": {
+      "difference": 0.020649923579564466,
+      "ci95": [
+        -0.051546121164460786,
+        0.09700483821597579
+      ]
+    },
+    "max_depth": {
+      "difference": 0.2072330654420207,
+      "ci95": [
+        -0.48635369556790276,
+        0.9133622106448192
+      ]
+    },
+    "bridge3": {
+      "difference": -0.07512762051417005,
+      "ci95": [
+        -0.16532284043877477,
+        0.011408755435790908
+      ]
+    }
+  },
+  "example": {
+    "retweeters": 262,
+    "max_depth": 4,
+    "event": "ottawashooting",
+    "direct": 0.4580152671755725,
+    "relayed": 0.31297709923664124,
+    "outside": 0.22900763358778625
+  }
+}
