@@ -1,0 +1,122 @@
+
+>>> python -m pytest tests/test_stage2_shap.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytest-8.4.2, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /kaggle/working/repo
+plugins: anyio-4.15.1, langsmith-0.14.12, platformdirs-4.13.5, typeguard-4.6.0
+collecting ... collected 3 items
+
+tests/test_stage2_shap.py::test_all_48_features_mapped_to_groups_and_labels PASSED [ 33%]
+tests/test_stage2_shap.py::test_oof_treeshap_additivity_and_ranking PASSED [ 66%]
+tests/test_stage2_shap.py::test_local_explanation_and_plots_created PASSED [100%]
+
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:64
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_mathtext.py:45
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+tests/test_stage2_shap.py::test_oof_treeshap_additivity_and_ranking
+tests/test_stage2_shap.py::test_oof_treeshap_additivity_and_ranking
+tests/test_stage2_shap.py::test_oof_treeshap_additivity_and_ranking
+tests/test_stage2_shap.py::test_local_explanation_and_plots_created
+tests/test_stage2_shap.py::test_local_explanation_and_plots_created
+tests/test_stage2_shap.py::test_local_explanation_and_plots_created
+  /usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 3 passed, 20 warnings in 18.77s ========================
+
+>>> python experiments/explain_stage2_shap.py --output_dir /kaggle/working/shap_explainability --seed 42
+========================================================================================
+ STAGE-2 MISINFORMATION EXPLAINABILITY — EXACT OOF TREESHAP (48-d SNA + DeBERTa-NLI)
+========================================================================================
+[OK] Loaded PHEME v5 (min_reactions >= 1): 5,447 threads.
+[OK] Loaded REAL DeBERTa-NLI scores: 98,929 reply pairs.
+[Split] Resolved False vs True: N=1,307 (False=354, True=953) | E2E Stream: N=5,447 (Misinfo=360, 6.61%)
+
+----------------------------------------------------------------------------------------
+ [1] KIỂM CHỨNG HIỆU NĂNG OOF & TÍNH CỘNG TÍNH CHÍNH XÁC CỦA TREESHAP
+----------------------------------------------------------------------------------------
+  Resolved False vs True (CV5)  | N=1307 | AUROC=0.5976 | AUPRC=0.3717 | F1@0.5=29.36% | MaxAddErr=2.89e-15
+  Resolved False vs True (LOEO) | N=1307 | AUROC=0.5249 | AUPRC=0.2892 | F1@0.5=24.68% | MaxAddErr=4.00e-15
+  E2E Misinfo vs Rest (CV5)     | N=5447 | AUROC=0.6447 | AUPRC=0.1024 | F1@0.5= 1.59% | MaxAddErr=7.99e-15
+
+----------------------------------------------------------------------------------------
+ [2] TỶ TRỌNG ĐÓNG GÓP 4 NHÓM SNA + NLI (% TỔNG MEAN |SHAP|)
+----------------------------------------------------------------------------------------
+  Nhóm đặc trưng                               |  Res-CV5 | Res-LOEO |  E2E-CV5
+  ------------------------------------------------------------------------------
+  Nhóm A: User Credibility (16-d)              |   39.66% |   39.99% |   34.32%
+  Nhóm B: Cascade Topology & Virality (12-d)   |   24.39% |   27.76% |   39.50%
+  Nhóm C: NLI Crowd-Debunking (10-d)           |   17.96% |   16.49% |   16.03%
+  Nhóm D: Cred-Weighted NLI & Temporal (10-d)  |   18.00% |   15.75% |   10.15%
+  -> Spearman rank correlation (48 features, CV5 vs LOEO): rho = 0.8885 (p = 3.57e-17)
+
+----------------------------------------------------------------------------------------
+ [3] TOP-15 ĐẶC TRƯNG QUAN TRỌNG NHẤT — RESOLVED FALSE vs TRUE (OOF CV5)
+----------------------------------------------------------------------------------------
+   # | Feature                            | Mean|SHAP| |   Share | Spearman r | Hướng tác động
+  ------------------------------------------------------------------------------------
+   1 | Crowd Mean Followers (log) [A]     |     0.1379 |   6.40% |     +0.844 | higher_pushes_misinfo
+   2 | Median Reply Latency (log) [B]     |     0.1045 |   4.85% |     -0.234 | higher_pushes_true_or_nonmisinfo
+   3 | Reply Velocity / hr (log) [B]      |     0.1040 |   4.83% |     -0.359 | higher_pushes_true_or_nonmisinfo
+   4 | NLI Max Contradict [C]             |     0.0906 |   4.21% |     +0.811 | higher_pushes_misinfo
+   5 | Source Listed Count (log) [A]      |     0.0896 |   4.16% |     -0.132 | higher_pushes_true_or_nonmisinfo
+   6 | Debunk Escalation (Late−Early) [D] |     0.0858 |   3.98% |     +0.794 | higher_pushes_misinfo
+   7 | Source Activity Rate [A]           |     0.0854 |   3.97% |     +0.656 | higher_pushes_misinfo
+   8 | Crowd Max Followers (log) [A]      |     0.0841 |   3.90% |     -0.198 | higher_pushes_true_or_nonmisinfo
+   9 | Time to 1st Debunk (log) [D]       |     0.0805 |   3.74% |     +0.490 | higher_pushes_misinfo
+  10 | First Reply Latency (log) [B]      |     0.0767 |   3.56% |     +0.348 | higher_pushes_misinfo
+  11 | Source Favourites (log) [A]        |     0.0658 |   3.05% |     +0.405 | higher_pushes_misinfo
+  12 | Source Reputation Ratio [A]        |     0.0604 |   2.80% |     -0.145 | higher_pushes_true_or_nonmisinfo
+  13 | Source − Crowd Followers [A]       |     0.0556 |   2.58% |     -0.401 | higher_pushes_true_or_nonmisinfo
+  14 | NLI Max Entailment [C]             |     0.0542 |   2.52% |     -0.598 | higher_pushes_true_or_nonmisinfo
+  15 | Source Account Age (log) [A]       |     0.0525 |   2.44% |     -0.036 | mixed_or_nonlinear
+
+----------------------------------------------------------------------------------------
+ [4] GIẢI THÍCH CỤC BỘ 3 CASE MISINFORMATION THẬT (TOP-3 YẾU TỐ MỖI CASE)
+----------------------------------------------------------------------------------------
+  * @newscomauHQ (Sydney Siege) [id=544277852968210432] -> Base=31.6% -> OOF P(False|R)=66.7%
+      - NLI Max Contradict [C]             val=  1.000  |  SHAP=+0.534
+      - Crowd Mean Followers (log) [A]     val=  6.466  |  SHAP=+0.219
+      - Crowd Max Followers (log) [A]      val=  8.425  |  SHAP=+0.204
+  * @Renzo_Soprano (Charlie Hebdo) [id=552978476605923328] -> Base=31.4% -> OOF P(False|R)=54.7%
+      - Source Favourites (log) [A]        val= 10.248  |  SHAP=+0.232
+      - Source Activity Rate [A]           val=  1.571  |  SHAP=-0.189
+      - Source Reputation Ratio [A]        val=  0.704  |  SHAP=+0.150
+  * @slone (Germanwings Crash) [id=581300992194572288] -> Base=31.8% -> OOF P(False|R)=78.7%
+      - Reply Velocity / hr (log) [B]      val=  0.091  |  SHAP=+0.615
+      - Source Activity Rate [A]           val=  4.452  |  SHAP=+0.321
+      - Source Verified Badge [A]          val=  0.000  |  SHAP=+0.292
+
+========================================================================================
+ [DONE] Hoàn tất trong 23.5s -> Lưu kết quả tại: /kaggle/working/shap_explainability
+   - shap_stage2_summary.json
+   - shap_global_resolved_vs_true.png
+   - shap_global_e2e_misinfo.png
+   - shap_local_cases_stage2.png
+========================================================================================

@@ -1,0 +1,141 @@
+{
+  "always_not_false_accuracy": 0.933908573526712,
+  "cv5_story_overlap": {
+    "rumour_test_threads": 1863,
+    "story_already_in_train": 1768,
+    "share": 0.9490069779924852,
+    "false_vs_true_accuracy_story_lookup_only": 0.9924414210128496,
+    "false_vs_true_macro_f1_story_lookup_only": 0.990375101850774
+  },
+  "stage1_paired_tests": {
+    "ttt": {
+      "mean_f1_difference": 0.022507668105868683,
+      "events_won": 4,
+      "p_value": 0.1515877539635501
+    },
+    "tfidf_source": {
+      "mean_f1_difference": 0.020450155025076633,
+      "events_won": 4,
+      "p_value": 0.21982792698233716
+    },
+    "propagation_rf": {
+      "mean_f1_difference": 0.16186250953993764,
+      "events_won": 5,
+      "p_value": 0.002955925584002166
+    },
+    "xgboost": {
+      "mean_f1_difference": 0.18905831308502652,
+      "events_won": 5,
+      "p_value": 6.353925269814908e-05
+    }
+  },
+  "loeo_ranking": {
+    "cf_no_dear": {
+      "p_misinfo_joint": {
+        "auroc_pooled": 0.7306008780551734,
+        "auroc_per_event": {
+          "charliehebdo": 0.693233348201011,
+          "sydneysiege": 0.6946412173684902,
+          "ferguson": 0.8149900398406373,
+          "ottawashooting": 0.73404429115992,
+          "germanwings-crash": 0.5903623241233507
+        },
+        "auroc_event_mean": 0.7054542441386819,
+        "recall_top10pct": 0.21388888888888888
+      },
+      "p_rumour": {
+        "auroc_pooled": 0.7829885000982897,
+        "auroc_per_event": {
+          "charliehebdo": 0.724906147784716,
+          "sydneysiege": 0.7298417071144344,
+          "ferguson": 0.8179780876494024,
+          "ottawashooting": 0.8201397712833545,
+          "germanwings-crash": 0.6142013559816286
+        },
+        "auroc_event_mean": 0.7414134139627071,
+        "recall_top10pct": 0.3527777777777778
+      }
+    },
+    "dear_lam015": {
+      "p_misinfo_joint": {
+        "auroc_pooled": 0.7339337199397156,
+        "auroc_per_event": {
+          "charliehebdo": 0.6788302854594113,
+          "sydneysiege": 0.6855240718877083,
+          "ferguson": 0.7121513944223108,
+          "ottawashooting": 0.7307043020511891,
+          "germanwings-crash": 0.5302544288109645
+        },
+        "auroc_event_mean": 0.6674928965263168,
+        "recall_top10pct": 0.275
+      },
+      "p_rumour": {
+        "auroc_pooled": 0.780081853526418,
+        "auroc_per_event": {
+          "charliehebdo": 0.739532225691347,
+          "sydneysiege": 0.7021513839695658,
+          "ferguson": 0.828851261620186,
+          "ottawashooting": 0.8171900526411328,
+          "germanwings-crash": 0.6096267405409346
+        },
+        "auroc_event_mean": 0.7394703328926331,
+        "recall_top10pct": 0.33611111111111114
+      }
+    },
+    "dear_lam030": {
+      "p_misinfo_joint": {
+        "auroc_pooled": 0.7239999017102418,
+        "auroc_per_event": {
+          "charliehebdo": 0.6868054006839132,
+          "sydneysiege": 0.6477764659582841,
+          "ferguson": 0.8420484727755644,
+          "ottawashooting": 0.7664458159375567,
+          "germanwings-crash": 0.5644455784792592
+        },
+        "auroc_event_mean": 0.7015043467669155,
+        "recall_top10pct": 0.2222222222222222
+      },
+      "p_rumour": {
+        "auroc_pooled": 0.766169484306402,
+        "auroc_per_event": {
+          "charliehebdo": 0.7418529772524531,
+          "sydneysiege": 0.6811677379859198,
+          "ferguson": 0.8799800796812749,
+          "ottawashooting": 0.8076874205844982,
+          "germanwings-crash": 0.622658015601079
+        },
+        "auroc_event_mean": 0.7466692462210449,
+        "recall_top10pct": 0.33611111111111114
+      }
+    }
+  },
+  "cf_false_vs_true_4events": {
+    "threads": 1307,
+    "auroc": 0.5246589716684156,
+    "macro_f1_pooled": 0.5101436183910778,
+    "macro_f1_event_mean": 0.49730161866861067
+  },
+  "stage1_link": {
+    "triage_by_p_rumour": {
+      "top_5pct": {
+        "posts_checked": 272,
+        "false_stories_reached": 15,
+        "false_stories_total": 37
+      },
+      "top_10pct": {
+        "posts_checked": 544,
+        "false_stories_reached": 24,
+        "false_stories_total": 37
+      },
+      "top_20pct": {
+        "posts_checked": 1089,
+        "false_stories_reached": 30,
+        "false_stories_total": 37
+      }
+    },
+    "flagged_false_story_posts": 172,
+    "flagged_false_story_posts_contradicting_claim": 33,
+    "ap_matching_only": 0.42235064795337013,
+    "ap_matching_times_p_rumour": 0.3312860020812953
+  }
+}

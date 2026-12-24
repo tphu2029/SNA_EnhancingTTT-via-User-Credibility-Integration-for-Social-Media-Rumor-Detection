@@ -1,0 +1,88 @@
+{
+  "flagged": 424,
+  "labels_all": {
+    "lan": 133,
+    "dinh_chinh": 30,
+    "khac": 261
+  },
+  "labels_in_false_story": {
+    "lan": 114,
+    "dinh_chinh": 23,
+    "khac": 35
+  },
+  "labels_outside_false_story": {
+    "lan": 19,
+    "dinh_chinh": 7,
+    "khac": 226
+  },
+  "detect_correction": {
+    "nli_claim_to_post": {
+      "predicted": 78,
+      "correct": 23,
+      "precision": 0.2948717948717949,
+      "recall": 0.7666666666666667,
+      "f1": 0.425925925925926
+    },
+    "nli_post_to_claim": {
+      "predicted": 65,
+      "correct": 22,
+      "precision": 0.3384615384615385,
+      "recall": 0.7333333333333333,
+      "f1": 0.4631578947368421
+    },
+    "nli_both_directions": {
+      "predicted": 50,
+      "correct": 21,
+      "precision": 0.42,
+      "recall": 0.7,
+      "f1": 0.525
+    },
+    "keyword": {
+      "predicted": 3,
+      "correct": 3,
+      "precision": 1.0,
+      "recall": 0.1,
+      "f1": 0.18181818181818182
+    },
+    "keyword_or_nli_both": {
+      "predicted": 52,
+      "correct": 23,
+      "precision": 0.4423076923076923,
+      "recall": 0.7666666666666667,
+      "f1": 0.5609756097560975
+    }
+  },
+  "after_removing_predicted_corrections": {
+    "nli_claim_to_post": {
+      "kept": 346,
+      "share_spreading": 0.35260115606936415,
+      "spreading_posts_lost": 0.08270676691729323
+    },
+    "nli_post_to_claim": {
+      "kept": 359,
+      "share_spreading": 0.3565459610027855,
+      "spreading_posts_lost": 0.03759398496240601
+    },
+    "nli_both_directions": {
+      "kept": 374,
+      "share_spreading": 0.34759358288770054,
+      "spreading_posts_lost": 0.022556390977443608
+    },
+    "keyword": {
+      "kept": 421,
+      "share_spreading": 0.3159144893111639,
+      "spreading_posts_lost": 0.0
+    },
+    "keyword_or_nli_both": {
+      "kept": 372,
+      "share_spreading": 0.34946236559139787,
+      "spreading_posts_lost": 0.022556390977443608
+    }
+  },
+  "labels_top100": {
+    "lan": 61,
+    "dinh_chinh": 7,
+    "khac": 32
+  },
+  "human_check": null
+}
