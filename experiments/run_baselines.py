@@ -32,12 +32,8 @@ def print_result_table(res):
 def main():
     data_path = ROOT / "data/processed/pheme_processed.pkl"
     if not data_path.exists():
-        alt_path = Path(r"e:\UIT\MXH\PJ\data\processed\pheme_processed.pkl")
-        if alt_path.exists():
-            data_path = alt_path
-        else:
-            print(f"Không tìm thấy file: {data_path}. Vui lòng chạy preprocess_pheme.py trước!")
-            return
+        print(f"Không tìm thấy file: {data_path}. Vui lòng chạy preprocess_pheme.py trước!")
+        return
 
     print("Đang tải dữ liệu PHEME đã tiền xử lý...")
     dataset = load_cached_dataset(str(data_path))

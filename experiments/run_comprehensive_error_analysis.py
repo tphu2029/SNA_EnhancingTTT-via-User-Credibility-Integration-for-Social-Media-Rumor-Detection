@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import scipy.stats as stats
 
-ROOT = Path("e:/UIT/MXH/PJ")
+ROOT = Path(__file__).resolve().parents[1]
 
 print("=" * 80)
 print("1. RUNNING STATISTICAL SIGNIFICANCE TESTS (5-FOLD LOEO)")

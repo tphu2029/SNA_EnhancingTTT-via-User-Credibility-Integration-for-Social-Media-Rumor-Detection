@@ -115,27 +115,102 @@
     "macro_f1_pooled": 0.5101436183910778,
     "macro_f1_event_mean": 0.49730161866861067
   },
+  "cf_rumour_screening": {
+    "macro_f1_per_event": {
+      "charliehebdo": 0.7569724356652112,
+      "ferguson": 0.5064186304766577,
+      "germanwings-crash": 0.6827486131086912,
+      "ottawashooting": 0.7416678374091082,
+      "sydneysiege": 0.6981670312652164
+    },
+    "macro_f1_mean": 0.677194909584977,
+    "macro_f1_std": 0.08961743480638212,
+    "accuracy_pooled": 0.7600514044428126,
+    "macro_f1_pooled": 0.7263315441089273
+  },
   "stage1_link": {
     "triage_by_p_rumour": {
       "top_5pct": {
         "posts_checked": 272,
         "false_stories_reached": 15,
-        "false_stories_total": 37
+        "false_stories_total": 37,
+        "false_stories_reached_at_random": 12.420010693323489
       },
       "top_10pct": {
         "posts_checked": 544,
         "false_stories_reached": 24,
-        "false_stories_total": 37
+        "false_stories_total": 37,
+        "false_stories_reached_at_random": 18.827487451356664
       },
       "top_20pct": {
         "posts_checked": 1089,
         "false_stories_reached": 30,
-        "false_stories_total": 37
+        "false_stories_total": 37,
+        "false_stories_reached_at_random": 25.520186890396925
       }
     },
     "flagged_false_story_posts": 172,
     "flagged_false_story_posts_contradicting_claim": 33,
     "ap_matching_only": 0.42235064795337013,
     "ap_matching_times_p_rumour": 0.3312860020812953
+  },
+  "false_vs_true_spread": {
+    "false_posts": 360,
+    "true_posts": 963,
+    "false_stories": 37,
+    "true_stories": 79,
+    "replies_within_1h": {
+      "false": 0.3565338092405314,
+      "true": 0.3965590184741221,
+      "diff_ci95": [
+        -0.1775835471060442,
+        0.10908271644997239
+      ]
+    },
+    "replies_within_3h": {
+      "false": 0.6942296252230815,
+      "true": 0.7296573120857425,
+      "diff_ci95": [
+        -0.18161140666499337,
+        0.11366828074641495
+      ]
+    },
+    "replies_within_6h": {
+      "false": 0.7993257981360301,
+      "true": 0.8455083909180652,
+      "diff_ci95": [
+        -0.1627104921679473,
+        0.07601155430636451
+      ]
+    },
+    "replies_per_post": {
+      "false": 14.008333333333333,
+      "true": 14.726895119418485,
+      "diff_ci95": [
+        -3.6560511779062557,
+        2.621436464471037
+      ]
+    },
+    "max_depth": {
+      "false": 3.2555555555555555,
+      "true": 3.1079958463136035,
+      "diff_ci95": [
+        -0.5389222740057211,
+        0.919355626549114
+      ]
+    },
+    "structural_virality": {
+      "false": 2.467199601811633,
+      "true": 2.4483265789148447,
+      "diff_ci95": [
+        -0.2803350970941862,
+        0.35971142544489093
+      ]
+    }
+  },
+  "banksy_example": {
+    "posts": 27,
+    "flagged": 1,
+    "denials": 10
   }
 }

@@ -1,5 +1,6 @@
 """Misinformation Spread Detector — Dashboard Phân tích & Đánh giá Mô hình (Nhóm 6 · PHEME v5)."""
 import html
+import json
 import math
 import sys
 from pathlib import Path
@@ -18,6 +19,11 @@ from demo.tracing_view import load_metrics, render_tracing_view
 from demo.utils import parse_twitter_datetime
 from src.data.veracity_labels import extract_four_class_label
 
+# Hai trang của hướng cũ (mô hình tự phán đúng/sai) đã ẩn để dashboard tập trung vào truy vết. Đổi thành True để mở lại.
+SHOW_OLD_PAGES = False
+NEEDS_MODELS = ("Trang này cần vector BERT và trọng số mô hình đã huấn luyện, không có trên GitHub (xem README, mục 4). "
+                "Trang \"Truy vết tin đã kiểm chứng\" không cần hai thứ đó.")
+
 st.set_page_config(
     page_title="Misinformation Spread Detector · PHEME v5",
     layout="wide",
@@ -28,7 +34,7 @@ st.set_page_config(
 st.markdown("""
 <style>
     .block-container {
-        padding-top: 1.4rem;
+        padding-top: 4rem;
         padding-bottom: 2rem;
         max-width: 1320px;
     }
@@ -218,12 +224,18 @@ def get_engine():
     return engine
 
 
+def load_warnable() -> dict:
+    """Tỷ lệ phản hồi còn cảnh báo kịp theo số giờ kiểm chứng: hệ thống hiện tại và mức tối đa."""
+    path = ROOT / "results/claim_matching/extensions.json"
+    return json.loads(path.read_text(encoding="utf-8"))["warnable"]["current"]["by_delay_hours"]
+
+
 def render_topbar():
     metrics = load_metrics()
     meta = "<span>Nhóm 6 (G06-B.1)</span>"
     if metrics:
         block = metrics["delays"]["0"]
-        warnable = metrics["spread"]["still_to_come_after_check"]["1"]
+        warnable = load_warnable()["1"]["system"]
         meta += (
             f"<span>·</span><span>So khớp AP <b>{block['combined']['ap']:.2f}</b></span>"
             f"<span>·</span><span>CF đối chứng AP <b>{block['cf_model']['ap']:.2f}</b></span>"
@@ -310,13 +322,14 @@ def render_benchmark_view(engine: RumorDetectionDemoEngine):
     fig_dir = ROOT / "results" / "figures"
     if metrics:
         block = metrics["delays"]["0"]
-        warnable = metrics["spread"]["still_to_come_after_check"]
+        warnable = load_warnable()
         k1, k2, k3, k4 = st.columns(4)
         k1.metric("So khớp · AP", f"{block['combined']['ap']:.2f}", f"CF đối chứng {block['cf_model']['ap']:.2f}", delta_color="off")
         k2.metric("100 bài nghi nhất · đúng", f"{block['combined']['top_k']['100']['precision'] * 100:.0f}%",
                   f"CF đối chứng {block['cf_model']['top_k']['100']['precision'] * 100:.0f}%", delta_color="off")
-        k3.metric("Cảnh báo kịp sau 1 giờ", f"{warnable['1'] * 100:.0f}%", "phản hồi chưa đăng", delta_color="off")
-        k4.metric("Cảnh báo kịp sau 6 giờ", f"{warnable['6'] * 100:.0f}%", "phản hồi chưa đăng", delta_color="off")
+        for column, hours in ((k3, "1"), (k4, "6")):
+            column.metric(f"Cảnh báo kịp sau {hours} giờ", f"{warnable[hours]['system'] * 100:.0f}% phản hồi",
+                          f"tối đa {warnable[hours]['if_every_post_were_found'] * 100:.0f}% nếu tìm ra mọi bài", delta_color="off")
 
     t0, t1, t2, t3, t4 = st.tabs([
         "Truy vết tin đã kiểm chứng",
@@ -343,7 +356,7 @@ def render_benchmark_view(engine: RumorDetectionDemoEngine):
         st.markdown('<div class="section-title">Sự kiện hoàn toàn mới (5-Fold LOEO · v1 → v4b DEAR-GRL)</div>', unsafe_allow_html=True)
         st.dataframe(pd.DataFrame([
             {"Phiên bản": "v1 · MT-TTT (Frozen BERT)", "False vs True (4-Ev / Pool)": "50.27% / 52.00%", "E2E AUROC / F1": "0.5504 / 4.64%", "Lift@5% / Rec@10%": "1.67× / 15.3%"},
-            {"Phiên bản": "v2a · UC-TTT × SNA-LGBM + NLI", "False vs True (4-Ev / Pool)": "56.59% / 56.40%", "E2E AUROC / F1": "0.6670 / 16.70%", "Lift@5% / Rec@10%": "2.00× / 18.6%"},
+            {"Phiên bản": "v2a · UC-TTT × SNA-LGBM + NLI", "False vs True (4-Ev / Pool)": "52.83% / 52.44%", "E2E AUROC / F1": "0.6670 / 16.70%", "Lift@5% / Rec@10%": "2.00× / 18.6%"},
             {"Phiên bản": "v2b · UC-TTT × CF Head 2 (nối cứng)", "False vs True (4-Ev / Pool)": "49.73% / 50.80%", "E2E AUROC / F1": "0.6248 / —", "Lift@5% / Rec@10%": "1.89× / —"},
             {"Phiên bản": "v3 · CF-TwRoBERTa + SNA + NLI (E2E)", "False vs True (4-Ev / Pool)": "49.73% / 50.80%", "E2E AUROC / F1": "0.7306 / 8.88%", "Lift@5% / Rec@10%": "2.23× / 21.4%"},
             {"Phiên bản": "v4a · + DEAR-GRL (λ = 0.15)", "False vs True (4-Ev / Pool)": "50.20% / 52.02%", "E2E AUROC / F1": "0.7339 / 11.17%", "Lift@5% / Rec@10%": "2.73× / 27.5%"},
@@ -368,10 +381,10 @@ def render_benchmark_view(engine: RumorDetectionDemoEngine):
 
         st.markdown('<div class="section-title">Động lực lan truyền theo 4 lớp PHEME v5</div>', unsafe_allow_html=True)
         st.dataframe(pd.DataFrame([
-            {"Nhóm": "Non-rumour", "Luồng": 3584, "Med Δt (phút)": 29.3, "Wiener Virality": 2.82, "NLI Contradict / Bác bỏ mạnh": "19.45% / 59.5%"},
-            {"Nhóm": "False (Misinformation)", "Luồng": 360, "Med Δt (phút)": 15.5, "Wiener Virality": 2.47, "NLI Contradict / Bác bỏ mạnh": "16.84% / 58.1%"},
-            {"Nhóm": "True Rumour", "Luồng": 963, "Med Δt (phút)": 13.8, "Wiener Virality": 2.45, "NLI Contradict / Bác bỏ mạnh": "14.63% / 52.5%"},
-            {"Nhóm": "Unverified Rumour", "Luồng": 540, "Med Δt (phút)": 16.0, "Wiener Virality": 2.71, "NLI Contradict / Bác bỏ mạnh": "18.07% / 58.9%"},
+            {"Nhóm": "Non-rumour", "Luồng": 3584, "Med Δt (phút)": 29.3, "Wiener Virality": 2.82, "NLI Contradict / Bác bỏ mạnh trong 24 giờ đầu": "19.45% / 59.5%"},
+            {"Nhóm": "False (Misinformation)", "Luồng": 360, "Med Δt (phút)": 15.5, "Wiener Virality": 2.47, "NLI Contradict / Bác bỏ mạnh trong 24 giờ đầu": "16.84% / 58.1%"},
+            {"Nhóm": "True Rumour", "Luồng": 963, "Med Δt (phút)": 13.8, "Wiener Virality": 2.45, "NLI Contradict / Bác bỏ mạnh trong 24 giờ đầu": "14.63% / 52.5%"},
+            {"Nhóm": "Unverified Rumour", "Luồng": 540, "Med Δt (phút)": 16.0, "Wiener Virality": 2.71, "NLI Contradict / Bác bỏ mạnh trong 24 giờ đầu": "18.07% / 58.9%"},
         ]), width="stretch", hide_index=True)
 
         p_f3 = fig_dir / "early_misinfo_detection.png"
@@ -419,39 +432,37 @@ def render_benchmark_view(engine: RumorDetectionDemoEngine):
 def main():
     render_topbar()
 
-    with st.spinner("Đang tải dữ liệu và trọng số mô hình..."):
-        try:
-            engine = get_engine()
-        except Exception as e:
-            st.error(f"Lỗi khởi tạo: {e}")
-            return
+    if not (ROOT / "data/processed/pheme_processed.pkl").exists():
+        st.error("Chưa có dữ liệu. Tải PHEME rồi chạy `python experiments/preprocess_pheme.py` (xem README, mục 2).")
+        return
 
     # Sidebar gọn, không chữ thừa
     with st.sidebar:
         st.markdown("#### Điều hướng")
-        app_mode = st.radio(
-            "Chế độ",
-            ["Truy vết tin đã kiểm chứng", "Phân tích luồng tin", "Khám phá PHEME v5", "Kết quả thực nghiệm"],
-            label_visibility="collapsed",
-        )
+        modes = ["Truy vết tin đã kiểm chứng", "Khám phá PHEME v5"]
+        if SHOW_OLD_PAGES:
+            modes += ["Phân tích luồng tin", "Kết quả thực nghiệm"]
+        app_mode = st.radio("Chế độ", modes, label_visibility="collapsed")
         st.divider()
         st.markdown(
             "<div class='muted'>"
             "<b>Tập dữ liệu:</b> PHEME v5 (5,447 luồng)<br>"
             "<b>Misinformation:</b> 360 False (6.6%)<br>"
-            "<b>Phản hồi:</b> 97,410<br>"
-            "<b>Checkpoints:</b> 55 UC-TTT + OOF Stage-2"
+            "<b>Phản hồi:</b> 97,410"
             "</div>",
             unsafe_allow_html=True,
         )
-        st.markdown("")
-        if st.button("Tải lại kết quả Tầng 2", width="stretch"):
-            engine.load_misinformation_artifacts(force_reload=True)
-            st.rerun()
 
     if app_mode == "Truy vết tin đã kiểm chứng":
         render_tracing_view()
         return
+
+    with st.spinner("Đang tải dữ liệu và trọng số mô hình..."):
+        try:
+            engine = get_engine()
+        except FileNotFoundError as e:
+            st.error(f"{e}. {NEEDS_MODELS}")
+            return
 
     if app_mode == "Kết quả thực nghiệm":
         render_benchmark_view(engine)
@@ -549,7 +560,11 @@ def main():
         return
 
     with st.spinner("Đang phân tích luồng..."):
-        results = engine.predict_thread(selected_thread, fold_idx=active_fold)
+        try:
+            results = engine.predict_thread(selected_thread, fold_idx=active_fold)
+        except FileNotFoundError as e:
+            st.error(f"{e}. {NEEDS_MODELS}")
+            return
 
     ms2 = results.get("misinformation_stage2", {})
     gt_misinfo = ms2.get("is_misinformation_gt", False)
@@ -605,7 +620,7 @@ def main():
             stage2_proto_options.append("5-Fold CV · Trong sự kiện")
         if ms2.get("loeo_available"):
             stage2_proto_options.append("5-Fold LOEO · Sự kiện mới (DEAR-GRL)")
-        pref = st.session_state.get("stage2_proto_pref", "cv5")
+        pref = st.session_state.get("stage2_proto_pref", "loeo")
         default_idx = 1 if (pref == "loeo" and len(stage2_proto_options) > 1) else 0
         selected_s2_proto = st.radio(
             "Giao thức",

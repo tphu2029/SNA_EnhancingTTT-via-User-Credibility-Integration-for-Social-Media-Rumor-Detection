@@ -4,12 +4,15 @@ import json
 import os
 import pandas as pd
 import numpy as np
+from pathlib import Path
+
+PROCESSED = Path(__file__).resolve().parents[2] / "data" / "processed"
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 
 def main():
-    pkl_path = r"e:\UIT\MXH\PJ\data\processed\pheme_processed.pkl"
+    pkl_path = PROCESSED / "pheme_processed.pkl"
     with open(pkl_path, "rb") as f:
         data = pickle.load(f)
 
@@ -66,7 +69,7 @@ def main():
         })
 
     df_events = pd.DataFrame(summary_rows)
-    csv_events_path = r"e:\UIT\MXH\PJ\data\processed\events_summary.csv"
+    csv_events_path = PROCESSED / "events_summary.csv"
     df_events.to_csv(csv_events_path, index=False, encoding="utf-8-sig")
     print(f"Created events_summary.csv at: {csv_events_path}")
 
@@ -91,7 +94,7 @@ def main():
         "propagation_metrics": sample["propagation_metrics"],
         "edges_sample": sample["edges"][:10]
     }
-    sample_json_path = r"e:\UIT\MXH\PJ\data\processed\sample_thread.json"
+    sample_json_path = PROCESSED / "sample_thread.json"
     with open(sample_json_path, "w", encoding="utf-8") as f:
         json.dump(sample_serializable, f, indent=2, ensure_ascii=False)
     print(f"Created sample_thread.json at: {sample_json_path}")
