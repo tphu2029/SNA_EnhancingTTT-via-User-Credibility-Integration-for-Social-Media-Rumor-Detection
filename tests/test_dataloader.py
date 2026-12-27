@@ -5,6 +5,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import numpy as np
+import pytest
 import torch
 from torch.utils.data import DataLoader
 
@@ -55,9 +56,13 @@ def test_toy_tree():
     print("[OK] toy tree")
 
 
+THREADS, EMBEDDINGS = ROOT / "data/processed/pheme_processed.pkl", ROOT / "data/processed/text_embeddings.pt"
+
+
+@pytest.mark.skipif(not (THREADS.exists() and EMBEDDINGS.exists()), reason="chua co du lieu trong data/processed")
 def test_real_batch():
-    threads = pickle.load(open(ROOT / "data/processed/pheme_processed.pkl", "rb"))
-    emb = torch.load(ROOT / "data/processed/text_embeddings.pt", weights_only=False)
+    threads = pickle.load(open(THREADS, "rb"))
+    emb = torch.load(EMBEDDINGS, weights_only=False)
     ds = PHEMETreeDataset(threads, emb, window_mode="fixed_posts", window_size=8)
     g = torch.Generator().manual_seed(42)
     dl = DataLoader(ds, batch_size=16, shuffle=True, generator=g,

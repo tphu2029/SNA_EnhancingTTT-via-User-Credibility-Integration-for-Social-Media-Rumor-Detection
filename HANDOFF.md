@@ -1,79 +1,78 @@
-# Bàn giao đồ án G06-B.1 (cập nhật 25/12/2026)
+# Bàn giao đồ án G06-B.1 (cập nhật 28/12/2026)
 
 **Đề tài:** Detecting the Spread of Misinformation in Social Networks. **Hạn:** khoảng 30/12/2026.
 
 ## 1. Tóm tắt
 
-Tầng 2 đã **đổi cách làm**. Trước đây để mô hình tự đoán tin đúng hay sai, nhưng trên sự kiện mới nó gần như đoán bừa. Bây giờ:
+Trên sự kiện mới, để mô hình tự đoán tin đúng hay sai thì gần như đoán bừa. Vì vậy quy trình của đồ án là:
 
-1. **Tầng 1 (UC-TTT)** lọc tin đồn.
+1. **Tầng 1** chấm bài nào giống tin đồn để biết nên kiểm bài nào trước. UC-TTT trả lời RQ1, còn CF là mô hình chọn bài tốt hơn.
 2. **Người** kiểm chứng xác minh một tin một lần.
 3. **Tầng 2** tìm các bài khác liên quan đến tin đó (TF-IDF + MiniLM).
 4. **Phân tích mạng** xem tin lan thế nào.
 
-## 2. Nộp file nào
+## 2. File cần dùng
 
-Nộp **`archive/reports/SNA-Group06-B.1-MisinformationDetection-Final_v2.docx`** (14 trang).
-File `...-Final.docx` là bản cũ, còn vài số sai, giữ lại để đối chiếu.
-
-## 3. Đã làm gì
-
-| Việc | Kết quả chính |
+| File trong `archive/reports/` | Dùng để |
 |---|---|
-| Rà soát số liệu báo cáo cũ | Sửa số và kết luận nói quá trong v2 |
-| Tầng 2 mới: so khớp với tin đã kiểm chứng | AP 0.42, mô hình CF cũ 0.12. Trong 100 bài nghi nhất: 66 bài thuộc tin sai (CF: 17) |
-| Đo ảnh hưởng của kiểm chứng chậm | Chậm 1 giờ: AP 0.20 (chưa chắc hơn CF). Chậm 6 giờ: 0.09 (thua CF) |
-| Phân loại 424 bài bị gắn cờ (**nhãn AI, chưa kiểm**) | 31% lan tin, 7% đính chính, 62% không nhắc điều sai |
-| Đồ thị follow + retweet (261 luồng) | Người đăng lại tin sai: 43% follow người gốc, 28% qua người đã đăng lại, 29% không rõ. Tin đúng gần y như vậy |
-| Demo | Chế độ "Truy vết tin đã kiểm chứng" |
-| File để người gán nhãn | `results/claim_matching/gan_nhan_424.xlsx` (bản dịch máy, không có nhãn AI) |
+| `SNA-Group06-B.1-MisinformationDetection-Final_v3.docx` | **Bản nộp**, theo đúng khung Technical Report của giảng viên |
+| `KichBan_ThuyetTrinh_v3.docx` | Lời nói từng phần (12–13 phút), câu hỏi thường gặp, giải thích từ khó (giữ riêng, không đưa lên GitHub) |
+| `MauBaoCao_UNKN_Lab.docx` | Khung của giảng viên, hai script dựng file đều cần |
+| `...-Final.docx`, `...-Final_v2.docx` | Bản cũ, giữ để đối chiếu, không ghi đè |
 
-Tầng 1 giữ nguyên: UC-TTT đạt 75.18% accuracy (LOEO).
+**Slide (18 trang)** nằm trên claude.ai, trong tài khoản đã dùng để làm đồ án, không nằm trong repo. Số slide khớp với cột “Cho xem” trong kịch bản, lời nói có sẵn trong ghi chú của từng slide. Lấy file PowerPoint hoặc PDF bằng Share › Export.
+
+**Quy định của khung:** từ Abstract đến hết Conclusion không quá **14 trang** (v3 đang **đúng 14 trang**), Abstract dưới **200 từ** (v3: 190). Thêm chữ là dễ vượt, nên sửa xong hãy đếm lại hai con số này.
+
+## 3. Kết quả chính
+
+| Câu hỏi | Kết quả |
+|---|---|
+| RQ1. Uy tín người dùng có giúp lọc tin đồn? | UC-TTT 69.65% macro-F1, hơn bản TTT tự cài 2.25 điểm (p = 0.15, chưa có ý nghĩa thống kê). Bài báo TTT công bố 71.98%, cao hơn cả hai |
+| RQ2. Máy tự phán đúng/sai trên sự kiện mới? | Không: 8 mô hình đạt AUROC 0.48–0.60 |
+| RQ3. Kiểm chứng một lần, tìm bài liên quan? | AP 0.42 (CF tự phán: 0.12). 100 bài nghi nhất có 66 bài thuộc tin sai (CF: 17). Chậm 1 giờ còn 0.20, chậm 6 giờ còn 0.09. **Chỉ kiểm 5% số bài thì tìm được 59% số bài thuộc tin sai** nếu CF chọn bài; UC-TTT chọn hoặc chọn ngẫu nhiên: 36% |
+| RQ4. Tin sai lan khác tin đúng? | Chưa thấy khác ở cả 8 chỉ số. Hệ thống còn cảnh báo kịp 40% / 31% / 9% số phản hồi nếu có kết luận sau 30 phút / 1 giờ / 6 giờ |
+| 424 bài bị gắn cờ nói gì? (**nhãn do hai AI gán, chưa có người kiểm**) | Lan tin 31–32%, đính chính 7–9%, còn lại không nêu điều sai. Claude và Gemini khớp nhau 90% |
+| Bản so khớp cải tiến (chỉ là một dòng thêm, không thay kết quả chính) | Cờ khớp đúng câu chuyện tăng từ 32% lên 45% |
 
 ## 4. Chạy lại
 
 ```bash
 pip install -r requirements.txt
-python experiments/run_claim_matching.py      # đánh giá Tầng 2
-python experiments/verify_report_numbers.py   # các số phụ trong báo cáo
+python experiments/preprocess_pheme.py        # tạo dữ liệu, chỉ cần một lần (README mục 2)
+python experiments/run_claim_matching.py      # RQ3
+python experiments/run_pipeline_extensions.py # nối hai tầng, bản cải tiến, phần cảnh báo kịp
+python experiments/verify_report_numbers.py   # RQ1, RQ2, cây trả lời của RQ4 và các số phụ
+python experiments/analyze_diffusion.py       # RQ4: đồ thị follow + retweet
+python experiments/eval_stance.py             # nhãn nội dung của 424 bài
 python experiments/plot_claim_matching.py     # hình Tầng 2
-python experiments/eval_stance.py             # lan tin / đính chính / khác
-python experiments/analyze_diffusion.py       # đồ thị follow + retweet
-python scripts/build_report_v2.py             # dựng lại Final_v2.docx (GHI ĐÈ chỉnh sửa tay)
+python scripts/build_report_v3.py             # dựng lại Final_v3.docx (GHI ĐÈ chỉnh sửa tay)
+python scripts/build_script_v3.py             # dựng lại kịch bản (GHI ĐÈ chỉnh sửa tay; script không có trên GitHub)
 streamlit run demo/app.py
 pytest
 ```
 
 Hai thứ **không có trên git**:
-- `data/processed/pheme_processed.pkl`: tạo theo mục 2.2 trong README.
+- `data/processed/pheme_processed.pkl`: tạo theo mục 2 trong README, khoảng 20 giây. **Đừng xoá bản đang có** nếu chưa tải lại PHEME.
 - `data/raw/pheme_rumour_scheme/scheme.tar.bz2`: tải [PHEME rumour scheme dataset](https://figshare.com/articles/dataset/PHEME_rumour_scheme_dataset_journalism_use_case/2068650). Chỉ cần cho đồ thị follow.
 
 Không phải huấn luyện mô hình lớn. Lần đầu chạy sẽ tải MiniLM và DeBERTa-NLI từ Hugging Face.
 
 ## 5. Việc còn lại
 
-- [ ] Đọc lại v2, nhất là Abstract, mục 4.4 và 4.5.
-- [ ] Hỏi giảng viên về việc đổi cách làm Tầng 2.
-- [ ] Kiểm bảng phân công (Appendix C của báo cáo).
-- [ ] Làm slide cho cách làm mới. Slide trong `archive/reports/Old/` là bản cũ.
-- [ ] (Tùy chọn) Gán nhãn trong `gan_nhan_424.xlsx`, làm từ trên xuống. Xong chạy `eval_stance.py`, xem mục `human_check`, rồi **sửa câu "chưa được người kiểm chứng" và số liệu** trong `scripts/build_report_v2.py` trước khi dựng lại.
-- [ ] (Tùy chọn) Điền cột phân tích lỗi trong `error_analysis.xlsx`.
-- [ ] README còn link tới `Plan.md`, `TODO.md`, `PROGRESS_LOG.md` không tồn tại.
+- [ ] Đọc hết v3. Kiểm email và thời gian thực hiện ở trang 1, bảng phân công (Phụ lục B) và câu về công cụ AI (Phụ lục A.7).
+- [ ] Hỏi giảng viên về cách làm Tầng 2.
+- [ ] Chia người nói trong kịch bản, tập với slide và bấm giờ.
+- [ ] Xem hết 18 slide, rồi xuất ra PowerPoint hoặc PDF để dự phòng. Slide trong `archive/reports/Old/` là bản cũ.
+- [ ] Chạy thử demo trên máy sẽ dùng hôm báo cáo.
+- [ ] (Tùy chọn) Nếu có người gán nhãn thật: điền `results/claim_matching/gan_nhan_424.xlsx`, chạy `eval_stance.py`, xem mục `human_check`, rồi sửa mục 4.4, 5 và Phụ lục A.6 của báo cáo.
 
-## 6. Giảng viên có thể hỏi
+## 6. Lưu ý cho người làm tiếp
 
-| Câu hỏi | Trả lời |
-|---|---|
-| Sao không để máy tự đoán đúng/sai? | Trên sự kiện mới, 8 mô hình đều gần đoán bừa (AUROC 0.48–0.60). |
-| Sao trước đây đạt 86.92%? | CV5 cho mô hình gặp lại câu chuyện đã học. |
-| So với CF có công bằng không? | Không. Cách mới được biết trước kết luận của người kiểm chứng. |
-| Phát hiện được tin hoàn toàn mới không? | Không. |
-| Bài bị gắn cờ đều đang lan tin sai? | Không, khoảng 31% (theo nhãn AI). |
-| Tin sai lan có khác tin đúng không? | Chưa thấy khác, cả tốc độ lẫn đường lan. |
-
-## 7. Lưu ý cho người làm tiếp
-
-- Không ghi đè `...-Final.docx`.
+- Câu hỏi thường gặp và cách trả lời nằm trong kịch bản v3.
+- “40.6% cờ đúng” tính cả bài thuộc một tin sai *khác*. Khớp đúng câu chuyện là 32%.
+- “Còn cảnh báo kịp 80% / 64% / 20%” là mức tối đa khi tìm ra mọi bài. Hệ thống thật đạt 40% / 31% / 9%.
+- Demo ẩn hai trang của cách làm cũ. Muốn mở lại thì đổi `SHOW_OLD_PAGES` trong `demo/app.py`.
 - Gọi bài bị gắn cờ là **"bài liên quan"**, không gọi là "bài lan tin".
-- Chỉ ghi "nhãn do người gán" khi người đã thật sự gán.
+- Chỉ ghi "nhãn do người gán" khi người đã thật sự gán. File `gan_nhan_424_done.xlsx` là nhãn của Gemini.
 - Quan hệ follow được thu thập sau sự kiện, nên đường lan chỉ là khả năng tiếp xúc.

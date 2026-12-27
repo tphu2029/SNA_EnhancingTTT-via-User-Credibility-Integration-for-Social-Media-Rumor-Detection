@@ -1,4 +1,4 @@
-"""Vẽ sơ đồ quy trình và 4 hình cho phần Tầng 2 mới từ kết quả của run_claim_matching.py.
+"""Vẽ sơ đồ quy trình và 4 hình cho Tầng 2 từ kết quả của run_claim_matching.py và run_pipeline_extensions.py.
 
 Chạy: python experiments/plot_claim_matching.py
 """
@@ -44,9 +44,9 @@ def plot_pipeline():
     """Sơ đồ quy trình: hàng trên tạo kho tin đã kiểm chứng, hàng dưới truy vết bài đăng khác."""
     from matplotlib.patches import FancyBboxPatch
 
-    fig, ax = plt.subplots(figsize=(8.4, 3.3))
+    fig, ax = plt.subplots(figsize=(8.4, 2.9))
     ax.set_xlim(0, 100)
-    ax.set_ylim(0, 40)
+    ax.set_ylim(1, 36)
     ax.axis("off")
     width, height = 22, 12
     columns = [0.3, 26.1, 51.9, 77.7]
@@ -61,21 +61,22 @@ def plot_pipeline():
     def arrow(start, end):
         ax.annotate("", xy=end, xytext=start, arrowprops=dict(arrowstyle="->", color=INK, linewidth=1.3))
 
-    top, bottom = 25, 3
+    top, bottom = 23, 2
     box(columns[0], top, "Bài đăng đầu tiên", "một câu chuyện mới\nxuất hiện", MUTED)
-    box(columns[1], top, "Tầng 1: UC-TTT", "chấm P(tin đồn),\ngợi ý bài cần kiểm", AQUA)
+    box(columns[1], top, "Tầng 1: lọc tin đồn", "UC-TTT hoặc CF\ngợi ý bài cần kiểm", AQUA)
     box(columns[2], top, "Người kiểm chứng", "xác minh MỘT lần:\nđúng hay sai", ORANGE)
-    box(columns[3], top, "Kho đã kiểm chứng", "nội dung tin\nkèm kết luận", INK)
+    box(columns[3], top, "Kho tin đã kiểm", "nội dung tin\nkèm kết luận", INK)
     box(columns[0], bottom, "Các bài đăng khác", "đã đăng hoặc\nđăng sau đó", MUTED)
     box(columns[1], bottom, "Tầng 2: so khớp", "TF-IDF + MiniLM\n(tùy chọn thêm NLI)", BLUE)
     box(columns[2], bottom, "Gắn cờ", "bài liên quan tin sai:\nngười duyệt xem lại", ORANGE)
-    box(columns[3], bottom, "Phân tích lan truyền", "dòng thời gian,\ntài khoản đăng", BLUE)
+    box(columns[3], bottom, "Đo lan truyền", "dòng thời gian,\ncây trả lời, follow", BLUE)
     for row in (top, bottom):
         for x in columns[:3]:
             arrow((x + width + 0.3, row + height / 2), (x + width + 3.6, row + height / 2))
-    ax.annotate("", xy=(columns[1] + width / 2, bottom + height + 0.3), xytext=(columns[3] + width / 2, top - 0.3),
-                arrowprops=dict(arrowstyle="->", color=INK, linewidth=1.3,
-                                connectionstyle="angle,angleA=-90,angleB=0,rad=4"))
+    # Kho tin -> Tầng 2: đi xuống, sang trái giữa hai hàng, rồi xuống khung.
+    middle, store, match = (top + bottom + height) / 2, columns[3] + width / 2, columns[1] + width / 2
+    ax.plot([store, store, match], [top - 0.3, middle, middle], color=INK, linewidth=1.3, solid_joinstyle="miter")
+    arrow((match, middle + 0.05), (match, bottom + height + 0.3))
     save(fig, "claim_matching_pipeline.png")
 
 
@@ -95,7 +96,7 @@ def plot_ranking(predictions, base_rate):
     ax.axhline(base_rate * 100, color=MUTED, linewidth=1, linestyle="--")
     ax.text(400, base_rate * 100 + 2, f"chọn ngẫu nhiên {base_rate*100:.0f}%", ha="right", color=MUTED, fontsize=9)
     ax.set_xlabel("Số bài nghi ngờ nhất được đem kiểm tra")
-    ax.set_ylabel("Đúng là tin sai (%)")
+    ax.set_ylabel("Là bài thuộc tin sai (%)")
     ax.set_ylim(0, 100)
     ax.set_xlim(10, 400)
     ax.legend(loc="upper right")
@@ -121,18 +122,35 @@ def plot_spread(spread):
     save(fig, "claim_spread_curve.png")
 
 
-def plot_warnable(spread):
+def plot_warnable(warnable):
+    """Phần phản hồi của tin sai còn cảnh báo kịp: hệ thống thật và mức tối đa nếu tìm ra mọi bài."""
     keys = ["0.5", "1", "3", "6", "24"]
     labels = ["30 phút", "1 giờ", "3 giờ", "6 giờ", "24 giờ"]
-    values = [spread["still_to_come_after_check"][k] * 100 for k in keys]
-    fig, ax = plt.subplots(figsize=(6.0, 3.2))
-    bars = ax.bar(labels, values, color=BLUE, width=0.6)
-    ax.bar_label(bars, fmt="%.0f%%", padding=3, color=INK, fontsize=9)
+    fig, ax = plt.subplots(figsize=(6.6, 3.4))
+    x = np.arange(len(keys))
+    for offset, name, label, color in ((-0.2, "if_every_post_were_found", "Tối đa, nếu tìm ra mọi bài", "#c9d3df"),
+                                       (0.2, "system", "Hệ thống tìm được", BLUE)):
+        bars = ax.bar(x + offset, [warnable[k][name] * 100 for k in keys], width=0.38, color=color, label=label)
+        ax.bar_label(bars, fmt="%.0f%%", padding=3, color=INK, fontsize=9)
+    ax.set_xticks(x, labels)
     ax.set_xlabel("Kiểm chứng xong sau khi câu chuyện xuất hiện")
     ax.set_ylabel("Phản hồi còn cảnh báo kịp (%)")
     ax.set_ylim(0, 100)
     ax.grid(axis="x", visible=False)
+    ax.legend(loc="upper right")
     save(fig, "claim_warnable_replies.png")
+
+
+TITLES_VI = {
+    "The co-pilot was a convert to Islam": "Cơ phó đã cải sang đạo Hồi",
+    "Hostages have been taken (at a business) in Dammartin-en-Goele": "Có người bị bắt làm con tin ở Dammartin",
+    "Banksy drew a tribute to Charlie Hebdo featuring 3 red pencils": "Banksy vẽ tranh ba cây bút chì đỏ",
+    "There was a shooting incident near/at the Rideau Centre": "Có nổ súng ở trung tâm Rideau",
+    "There are multiple shooting suspects still at large": "Còn nhiều nghi phạm chưa bị bắt",
+    "There were 148 people onboard the Germanwings plane": "Có 148 người trên máy bay",
+}
+EVENT_NAMES = {"germanwings-crash": "Germanwings", "charliehebdo": "Charlie Hebdo", "ottawashooting": "Ottawa",
+               "sydneysiege": "Sydney", "ferguson": "Ferguson"}
 
 
 def plot_timelines(posts, predictions, n_stories=6):
@@ -156,8 +174,9 @@ def plot_timelines(posts, predictions, n_stories=6):
     for row, (story, members) in enumerate(largest):
         start = min(p.time for p in members)
         event, title = story.split("|", 1)
+        title = TITLES_VI.get(title, title)
         title = title if len(title) <= 46 else title[:45].rstrip() + "…"
-        labels.append(f"{title}\n({event})")
+        labels.append(f"{title}\n({EVENT_NAMES[event]})")
         ax.axhline(row, color=GRID, linewidth=0.8, zorder=0)
         for p in members:
             minutes = max((p.time - start) / 60.0, 1.0)
@@ -188,7 +207,8 @@ def main():
     plot_pipeline()
     plot_ranking(predictions, metrics["protocol"]["base_rate"])
     plot_spread(metrics["spread"])
-    plot_warnable(metrics["spread"])
+    extensions = json.loads((RESULTS / "extensions.json").read_text(encoding="utf-8"))
+    plot_warnable(extensions["warnable"]["current"]["by_delay_hours"])
     plot_timelines(posts, predictions)
 
 

@@ -84,5 +84,73 @@
     "dinh_chinh": 7,
     "khac": 32
   },
+  "second_ai": {
+    "annotator": "Gemini",
+    "posts": 424,
+    "agreement": 0.8985849056603774,
+    "cohen_kappa": 0.8094023437908361,
+    "both_chose": {
+      "lan": 118,
+      "dinh_chinh": 30,
+      "khac": 233
+    },
+    "labels_all": {
+      "lan": 137,
+      "dinh_chinh": 39,
+      "khac": 248
+    },
+    "labels_in_false_story": {
+      "lan": 118,
+      "dinh_chinh": 29,
+      "khac": 25
+    },
+    "labels_outside_false_story": {
+      "lan": 19,
+      "dinh_chinh": 10,
+      "khac": 223
+    },
+    "labels_top100": {
+      "lan": 59,
+      "dinh_chinh": 12,
+      "khac": 29
+    },
+    "detect_correction": {
+      "nli_claim_to_post": {
+        "predicted": 78,
+        "correct": 28,
+        "precision": 0.358974358974359,
+        "recall": 0.717948717948718,
+        "f1": 0.47863247863247865
+      },
+      "nli_post_to_claim": {
+        "predicted": 65,
+        "correct": 27,
+        "precision": 0.4153846153846154,
+        "recall": 0.6923076923076923,
+        "f1": 0.5192307692307692
+      },
+      "nli_both_directions": {
+        "predicted": 50,
+        "correct": 26,
+        "precision": 0.52,
+        "recall": 0.6666666666666666,
+        "f1": 0.5842696629213484
+      },
+      "keyword": {
+        "predicted": 3,
+        "correct": 3,
+        "precision": 1.0,
+        "recall": 0.07692307692307693,
+        "f1": 0.14285714285714288
+      },
+      "keyword_or_nli_both": {
+        "predicted": 52,
+        "correct": 28,
+        "precision": 0.5384615384615384,
+        "recall": 0.717948717948718,
+        "f1": 0.6153846153846153
+      }
+    }
+  },
   "human_check": null
 }

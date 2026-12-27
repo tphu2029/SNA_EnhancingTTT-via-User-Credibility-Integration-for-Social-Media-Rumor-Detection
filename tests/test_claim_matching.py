@@ -15,7 +15,9 @@ from src.models.claim_matcher import (
     Post,
     clean_claim_text,
     fact_checked_claims,
+    flag_from_checked,
     nearest_claim,
+    similarity_without_event_mean,
 )
 
 
@@ -67,3 +69,38 @@ def test_threshold_is_learned_from_other_events_only():
     assert result["at_threshold"]["precision"] == 1.0
     assert result["at_threshold"]["recall"] == 1.0
     assert set(result["thresholds"]) == set(EVENTS_5)
+
+
+def test_event_mean_uses_only_earlier_posts_of_the_same_event():
+    rng = np.random.default_rng(0)
+    posts, claims = rng.normal(size=(6, 8)), rng.normal(size=(2, 8))
+    events = np.array(["a", "a", "a", "a", "b", "b"])
+    times = np.array([30.0, 10.0, 40.0, 20.0, 5.0, 50.0])
+    before = similarity_without_event_mean(posts, claims, events, times)
+
+    changed = posts.copy()
+    changed[2] += 5.0          # bài muộn nhất của sự kiện a
+    changed[5] -= 5.0          # bài của sự kiện b
+    after = similarity_without_event_mean(changed, claims, events, times)
+    np.testing.assert_allclose(after[[0, 1, 3]], before[[0, 1, 3]])
+
+    # tính tay cho bài thứ ba theo thời gian của sự kiện a (bài 0): trung bình của các bài 1, 3, 0 và shrink = 20
+    mean = posts[[1, 3, 0]].sum(0) / (3 + 20)
+    a, c = posts[0] - mean, claims[1] - mean
+    expected = max(a @ c / np.linalg.norm(a) / np.linalg.norm(c), 0.0)
+    np.testing.assert_allclose(before[0, 1], expected)
+
+
+def test_only_unchecked_posts_nearest_to_a_checked_false_post_are_flagged():
+    similarity = np.array([
+        [0.0, 0.2, 0.9, 0.1, 0.3],
+        [0.2, 0.0, 0.5, 0.8, 0.2],
+        [0.9, 0.5, 0.0, 0.1, 0.1],
+        [0.1, 0.8, 0.1, 0.0, 0.1],
+        [0.3, 0.2, 0.1, 0.1, 0.0],
+    ])
+    checked = np.array([0, 1])                      # bài 0 là tin sai, bài 1 không
+    flag, nearest = flag_from_checked(similarity, checked, np.array([True, False]), threshold=0.4)
+    # bài 2 gần bài 0 nhất; bài 3 gần bài 1; bài 4 gần bài 0 nhưng dưới ngưỡng; bài đã xem không bị gắn cờ
+    assert flag.tolist() == [False, False, True, False, False]
+    assert nearest[2:].tolist() == [0, 1, 0]

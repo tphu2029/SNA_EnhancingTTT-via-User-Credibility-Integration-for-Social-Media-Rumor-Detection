@@ -1,0 +1,1473 @@
+{
+  "matching": {
+    "0": {
+      "tfidf": {
+        "ap": 0.38714712742196744,
+        "p_at_50": 0.78,
+        "p_at_100": 0.64,
+        "flagged": 372,
+        "any_story": {
+          "precision": 0.3978494623655914,
+          "recall": 0.4582043343653251
+        },
+        "right_story": {
+          "hits": 121,
+          "precision": 0.32526881720430106,
+          "recall": 0.3746130030959752,
+          "in_top_100": 58
+        },
+        "right_story_per_event": {
+          "charliehebdo": {
+            "precision": 0.3076923076923077,
+            "recall": 0.26666666666666666
+          },
+          "sydneysiege": {
+            "precision": 0.21487603305785125,
+            "recall": 0.36619718309859156
+          },
+          "ferguson": {
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "ottawashooting": {
+            "precision": 0.4634146341463415,
+            "recall": 0.3064516129032258
+          },
+          "germanwings-crash": {
+            "precision": 0.44036697247706424,
+            "recall": 0.6
+          }
+        }
+      },
+      "minilm": {
+        "ap": 0.4048907420776677,
+        "p_at_50": 0.88,
+        "p_at_100": 0.66,
+        "flagged": 368,
+        "any_story": {
+          "precision": 0.39402173913043476,
+          "recall": 0.44891640866873067
+        },
+        "right_story": {
+          "hits": 103,
+          "precision": 0.2798913043478261,
+          "recall": 0.3188854489164087,
+          "in_top_100": 55
+        },
+        "right_story_per_event": {
+          "charliehebdo": {
+            "precision": 0.2761904761904762,
+            "recall": 0.2761904761904762
+          },
+          "sydneysiege": {
+            "precision": 0.14173228346456693,
+            "recall": 0.2535211267605634
+          },
+          "ferguson": {
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "ottawashooting": {
+            "precision": 0.2978723404255319,
+            "recall": 0.22580645161290322
+          },
+          "germanwings-crash": {
+            "precision": 0.6,
+            "recall": 0.525
+          }
+        }
+      },
+      "current": {
+        "ap": 0.42235064795337013,
+        "p_at_50": 0.8,
+        "p_at_100": 0.66,
+        "flagged": 424,
+        "any_story": {
+          "precision": 0.4056603773584906,
+          "recall": 0.5325077399380805
+        },
+        "right_story": {
+          "hits": 136,
+          "precision": 0.32075471698113206,
+          "recall": 0.42105263157894735,
+          "in_top_100": 63
+        },
+        "right_story_per_event": {
+          "charliehebdo": {
+            "precision": 0.32608695652173914,
+            "recall": 0.2857142857142857
+          },
+          "sydneysiege": {
+            "precision": 0.1958041958041958,
+            "recall": 0.39436619718309857
+          },
+          "ferguson": {
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "ottawashooting": {
+            "precision": 0.5094339622641509,
+            "recall": 0.43548387096774194
+          },
+          "germanwings-crash": {
+            "precision": 0.4594594594594595,
+            "recall": 0.6375
+          }
+        }
+      },
+      "event_mean_removed": {
+        "ap": 0.4767278676536231,
+        "p_at_50": 0.9,
+        "p_at_100": 0.69,
+        "flagged": 434,
+        "any_story": {
+          "precision": 0.41013824884792627,
+          "recall": 0.5510835913312694
+        },
+        "right_story": {
+          "hits": 146,
+          "precision": 0.33640552995391704,
+          "recall": 0.4520123839009288,
+          "in_top_100": 66
+        },
+        "right_story_per_event": {
+          "charliehebdo": {
+            "precision": 0.31333333333333335,
+            "recall": 0.44761904761904764
+          },
+          "sydneysiege": {
+            "precision": 0.2,
+            "recall": 0.39436619718309857
+          },
+          "ferguson": {
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "ottawashooting": {
+            "precision": 0.6153846153846154,
+            "recall": 0.25806451612903225
+          },
+          "germanwings-crash": {
+            "precision": 0.6111111111111112,
+            "recall": 0.6875
+          }
+        }
+      },
+      "tfidf_per_event": {
+        "ap": 0.4322352369876144,
+        "p_at_50": 0.8,
+        "p_at_100": 0.65,
+        "flagged": 432,
+        "any_story": {
+          "precision": 0.3912037037037037,
+          "recall": 0.5232198142414861
+        },
+        "right_story": {
+          "hits": 132,
+          "precision": 0.3055555555555556,
+          "recall": 0.4086687306501548,
+          "in_top_100": 62
+        },
+        "right_story_per_event": {
+          "charliehebdo": {
+            "precision": 0.2627118644067797,
+            "recall": 0.29523809523809524
+          },
+          "sydneysiege": {
+            "precision": 0.20300751879699247,
+            "recall": 0.38028169014084506
+          },
+          "ferguson": {
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "ottawashooting": {
+            "precision": 0.4909090909090909,
+            "recall": 0.43548387096774194
+          },
+          "germanwings-crash": {
+            "precision": 0.47,
+            "recall": 0.5875
+          }
+        }
+      },
+      "tfidf_per_event_and_mean_removed": {
+        "ap": 0.47207233126890846,
+        "p_at_50": 0.92,
+        "p_at_100": 0.72,
+        "flagged": 459,
+        "any_story": {
+          "precision": 0.3877995642701525,
+          "recall": 0.5510835913312694
+        },
+        "right_story": {
+          "hits": 140,
+          "precision": 0.30501089324618735,
+          "recall": 0.43343653250773995,
+          "in_top_100": 66
+        },
+        "right_story_per_event": {
+          "charliehebdo": {
+            "precision": 0.26785714285714285,
+            "recall": 0.42857142857142855
+          },
+          "sydneysiege": {
+            "precision": 0.19205298013245034,
+            "recall": 0.4084507042253521
+          },
+          "ferguson": {
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "ottawashooting": {
+            "precision": 0.6818181818181818,
+            "recall": 0.24193548387096775
+          },
+          "germanwings-crash": {
+            "precision": 0.5666666666666667,
+            "recall": 0.6375
+          }
+        }
+      },
+      "summary_only": {
+        "ap": 0.4088432583103997,
+        "p_at_50": 0.64,
+        "p_at_100": 0.55,
+        "flagged": 471,
+        "any_story": {
+          "precision": 0.42250530785562634,
+          "recall": 0.6160990712074303
+        },
+        "right_story": {
+          "hits": 165,
+          "precision": 0.3503184713375796,
+          "recall": 0.5108359133126935,
+          "in_top_100": 48
+        },
+        "right_story_per_event": {
+          "charliehebdo": {
+            "precision": 0.35714285714285715,
+            "recall": 0.38095238095238093
+          },
+          "sydneysiege": {
+            "precision": 0.17194570135746606,
+            "recall": 0.5352112676056338
+          },
+          "ferguson": {
+            "precision": 0.16666666666666666,
+            "recall": 0.6
+          },
+          "ottawashooting": {
+            "precision": 0.7872340425531915,
+            "recall": 0.5967741935483871
+          },
+          "germanwings-crash": {
+            "precision": 0.6438356164383562,
+            "recall": 0.5875
+          }
+        }
+      },
+      "with_summary": {
+        "ap": 0.4779383697321986,
+        "p_at_50": 0.82,
+        "p_at_100": 0.7,
+        "flagged": 392,
+        "any_story": {
+          "precision": 0.44642857142857145,
+          "recall": 0.541795665634675
+        },
+        "right_story": {
+          "hits": 160,
+          "precision": 0.40816326530612246,
+          "recall": 0.4953560371517028,
+          "in_top_100": 68
+        },
+        "right_story_per_event": {
+          "charliehebdo": {
+            "precision": 0.4126984126984127,
+            "recall": 0.24761904761904763
+          },
+          "sydneysiege": {
+            "precision": 0.23255813953488372,
+            "recall": 0.5633802816901409
+          },
+          "ferguson": {
+            "precision": 0.06060606060606061,
+            "recall": 0.4
+          },
+          "ottawashooting": {
+            "precision": 0.8571428571428571,
+            "recall": 0.4838709677419355
+          },
+          "germanwings-crash": {
+            "precision": 0.6966292134831461,
+            "recall": 0.775
+          }
+        }
+      },
+      "improved": {
+        "ap": 0.5057467484869393,
+        "p_at_50": 0.82,
+        "p_at_100": 0.71,
+        "flagged": 436,
+        "any_story": {
+          "precision": 0.48623853211009177,
+          "recall": 0.6563467492260062
+        },
+        "right_story": {
+          "hits": 196,
+          "precision": 0.44954128440366975,
+          "recall": 0.6068111455108359,
+          "in_top_100": 69
+        },
+        "right_story_per_event": {
+          "charliehebdo": {
+            "precision": 0.4482758620689655,
+            "recall": 0.6190476190476191
+          },
+          "sydneysiege": {
+            "precision": 0.25161290322580643,
+            "recall": 0.5492957746478874
+          },
+          "ferguson": {
+            "precision": 0.034482758620689655,
+            "recall": 0.2
+          },
+          "ottawashooting": {
+            "precision": 0.775,
+            "recall": 0.5
+          },
+          "germanwings-crash": {
+            "precision": 0.8955223880597015,
+            "recall": 0.75
+          }
+        }
+      }
+    },
+    "1": {
+      "tfidf": {
+        "ap": 0.1833383499887546,
+        "p_at_50": 0.52,
+        "p_at_100": 0.4,
+        "flagged": 346,
+        "any_story": {
+          "precision": 0.21965317919075145,
+          "recall": 0.23529411764705882
+        },
+        "right_story": {
+          "hits": 56,
+          "precision": 0.16184971098265896,
+          "recall": 0.17337461300309598,
+          "in_top_100": 36
+        },
+        "right_story_per_event": {
+          "charliehebdo": {
+            "precision": 0.1076923076923077,
+            "recall": 0.06666666666666667
+          },
+          "sydneysiege": {
+            "precision": 0.03488372093023256,
+            "recall": 0.04225352112676056
+          },
+          "ferguson": {
+            "precision": 0.011904761904761904,
+            "recall": 0.2
+          },
+          "ottawashooting": {
+            "precision": 0.21052631578947367,
+            "recall": 0.06451612903225806
+          },
+          "germanwings-crash": {
+            "precision": 0.44565217391304346,
+            "recall": 0.5125
+          }
+        }
+      },
+      "minilm": {
+        "ap": 0.18520739261480226,
+        "p_at_50": 0.44,
+        "p_at_100": 0.33,
+        "flagged": 324,
+        "any_story": {
+          "precision": 0.23148148148148148,
+          "recall": 0.23219814241486067
+        },
+        "right_story": {
+          "hits": 49,
+          "precision": 0.15123456790123457,
+          "recall": 0.15170278637770898,
+          "in_top_100": 28
+        },
+        "right_story_per_event": {
+          "charliehebdo": {
+            "precision": 0.05454545454545454,
+            "recall": 0.05714285714285714
+          },
+          "sydneysiege": {
+            "precision": 0.034782608695652174,
+            "recall": 0.056338028169014086
+          },
+          "ferguson": {
+            "precision": 0.037037037037037035,
+            "recall": 0.2
+          },
+          "ottawashooting": {
+            "precision": 0.23809523809523808,
+            "recall": 0.08064516129032258
+          },
+          "germanwings-crash": {
+            "precision": 0.6470588235294118,
+            "recall": 0.4125
+          }
+        }
+      },
+      "current": {
+        "ap": 0.19857035872855205,
+        "p_at_50": 0.56,
+        "p_at_100": 0.4,
+        "flagged": 296,
+        "any_story": {
+          "precision": 0.2702702702702703,
+          "recall": 0.2476780185758514
+        },
+        "right_story": {
+          "hits": 55,
+          "precision": 0.1858108108108108,
+          "recall": 0.17027863777089783,
+          "in_top_100": 36
+        },
+        "right_story_per_event": {
+          "charliehebdo": {
+            "precision": 0.06756756756756757,
+            "recall": 0.047619047619047616
+          },
+          "sydneysiege": {
+            "precision": 0.05660377358490566,
+            "recall": 0.08450704225352113
+          },
+          "ferguson": {
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "ottawashooting": {
+            "precision": 0.3076923076923077,
+            "recall": 0.12903225806451613
+          },
+          "germanwings-crash": {
+            "precision": 0.5625,
+            "recall": 0.45
+          }
+        }
+      },
+      "event_mean_removed": {
+        "ap": 0.21201092678845876,
+        "p_at_50": 0.6,
+        "p_at_100": 0.43,
+        "flagged": 393,
+        "any_story": {
+          "precision": 0.24681933842239187,
+          "recall": 0.30030959752321984
+        },
+        "right_story": {
+          "hits": 65,
+          "precision": 0.16539440203562342,
+          "recall": 0.20123839009287925,
+          "in_top_100": 40
+        },
+        "right_story_per_event": {
+          "charliehebdo": {
+            "precision": 0.06172839506172839,
+            "recall": 0.09523809523809523
+          },
+          "sydneysiege": {
+            "precision": 0.05982905982905983,
+            "recall": 0.09859154929577464
+          },
+          "ferguson": {
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "ottawashooting": {
+            "precision": 0.3125,
+            "recall": 0.08064516129032258
+          },
+          "germanwings-crash": {
+            "precision": 0.6417910447761194,
+            "recall": 0.5375
+          }
+        }
+      },
+      "tfidf_per_event": {
+        "ap": 0.19851492647123645,
+        "p_at_50": 0.58,
+        "p_at_100": 0.4,
+        "flagged": 323,
+        "any_story": {
+          "precision": 0.2631578947368421,
+          "recall": 0.2631578947368421
+        },
+        "right_story": {
+          "hits": 55,
+          "precision": 0.17027863777089783,
+          "recall": 0.17027863777089783,
+          "in_top_100": 35
+        },
+        "right_story_per_event": {
+          "charliehebdo": {
+            "precision": 0.05504587155963303,
+            "recall": 0.05714285714285714
+          },
+          "sydneysiege": {
+            "precision": 0.0673076923076923,
+            "recall": 0.09859154929577464
+          },
+          "ferguson": {
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "ottawashooting": {
+            "precision": 0.32,
+            "recall": 0.12903225806451613
+          },
+          "germanwings-crash": {
+            "precision": 0.576271186440678,
+            "recall": 0.425
+          }
+        }
+      },
+      "tfidf_per_event_and_mean_removed": {
+        "ap": 0.20699079410634055,
+        "p_at_50": 0.58,
+        "p_at_100": 0.43,
+        "flagged": 372,
+        "any_story": {
+          "precision": 0.23118279569892472,
+          "recall": 0.26625386996904027
+        },
+        "right_story": {
+          "hits": 58,
+          "precision": 0.15591397849462366,
+          "recall": 0.17956656346749225,
+          "in_top_100": 35
+        },
+        "right_story_per_event": {
+          "charliehebdo": {
+            "precision": 0.04678362573099415,
+            "recall": 0.0761904761904762
+          },
+          "sydneysiege": {
+            "precision": 0.06862745098039216,
+            "recall": 0.09859154929577464
+          },
+          "ferguson": {
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "ottawashooting": {
+            "precision": 0.29411764705882354,
+            "recall": 0.08064516129032258
+          },
+          "germanwings-crash": {
+            "precision": 0.7307692307692307,
+            "recall": 0.475
+          }
+        }
+      },
+      "summary_only": {
+        "ap": 0.1744095947820909,
+        "p_at_50": 0.36,
+        "p_at_100": 0.31,
+        "flagged": 436,
+        "any_story": {
+          "precision": 0.24311926605504589,
+          "recall": 0.3281733746130031
+        },
+        "right_story": {
+          "hits": 79,
+          "precision": 0.1811926605504587,
+          "recall": 0.24458204334365324,
+          "in_top_100": 26
+        },
+        "right_story_per_event": {
+          "charliehebdo": {
+            "precision": 0.17307692307692307,
+            "recall": 0.17142857142857143
+          },
+          "sydneysiege": {
+            "precision": 0.04524886877828054,
+            "recall": 0.14084507042253522
+          },
+          "ferguson": {
+            "precision": 0.12,
+            "recall": 0.6
+          },
+          "ottawashooting": {
+            "precision": 0.5,
+            "recall": 0.14516129032258066
+          },
+          "germanwings-crash": {
+            "precision": 0.5735294117647058,
+            "recall": 0.4875
+          }
+        }
+      },
+      "with_summary": {
+        "ap": 0.1942307042580091,
+        "p_at_50": 0.5,
+        "p_at_100": 0.36,
+        "flagged": 378,
+        "any_story": {
+          "precision": 0.26455026455026454,
+          "recall": 0.30959752321981426
+        },
+        "right_story": {
+          "hits": 74,
+          "precision": 0.19576719576719576,
+          "recall": 0.22910216718266255,
+          "in_top_100": 32
+        },
+        "right_story_per_event": {
+          "charliehebdo": {
+            "precision": 0.09649122807017543,
+            "recall": 0.10476190476190476
+          },
+          "sydneysiege": {
+            "precision": 0.06802721088435375,
+            "recall": 0.14084507042253522
+          },
+          "ferguson": {
+            "precision": 0.06060606060606061,
+            "recall": 0.4
+          },
+          "ottawashooting": {
+            "precision": 0.47619047619047616,
+            "recall": 0.16129032258064516
+          },
+          "germanwings-crash": {
+            "precision": 0.6507936507936508,
+            "recall": 0.5125
+          }
+        }
+      },
+      "improved": {
+        "ap": 0.20989117872839005,
+        "p_at_50": 0.58,
+        "p_at_100": 0.39,
+        "flagged": 334,
+        "any_story": {
+          "precision": 0.27245508982035926,
+          "recall": 0.28173374613003094
+        },
+        "right_story": {
+          "hits": 75,
+          "precision": 0.2245508982035928,
+          "recall": 0.23219814241486067,
+          "in_top_100": 38
+        },
+        "right_story_per_event": {
+          "charliehebdo": {
+            "precision": 0.13793103448275862,
+            "recall": 0.1523809523809524
+          },
+          "sydneysiege": {
+            "precision": 0.07627118644067797,
+            "recall": 0.1267605633802817
+          },
+          "ferguson": {
+            "precision": 0.034482758620689655,
+            "recall": 0.2
+          },
+          "ottawashooting": {
+            "precision": 0.46153846153846156,
+            "recall": 0.0967741935483871
+          },
+          "germanwings-crash": {
+            "precision": 0.7413793103448276,
+            "recall": 0.5375
+          }
+        }
+      }
+    }
+  },
+  "matching_nli_delay_0": {
+    "flagged": 376,
+    "right_story": {
+      "hits": 114,
+      "precision": 0.30319148936170215,
+      "recall": 0.35294117647058826
+    }
+  },
+  "ci95": {
+    "current": {
+      "value": {
+        "ap": [
+          0.2778291487063935,
+          0.5535088365154504
+        ],
+        "right_story_precision": [
+          0.19496970557186832,
+          0.4349822598925738
+        ],
+        "right_story_recall": [
+          0.3040817573180863,
+          0.5384674922600619
+        ]
+      }
+    },
+    "event_mean_removed": {
+      "value": {
+        "ap": [
+          0.3280252635377766,
+          0.6082673454545284
+        ],
+        "right_story_precision": [
+          0.20477654501710243,
+          0.455370738852271
+        ],
+        "right_story_recall": [
+          0.3333123425692695,
+          0.5804867475848402
+        ]
+      },
+      "gain": {
+        "ap": [
+          0.005326246117242722,
+          0.10090789111854427
+        ],
+        "right_story_precision": [
+          -0.027517958086639278,
+          0.05769399098329684
+        ],
+        "right_story_recall": [
+          -0.0536842606707317,
+          0.1069189222521274
+        ]
+      }
+    },
+    "with_summary": {
+      "value": {
+        "ap": [
+          0.3269604776366973,
+          0.6225005319022846
+        ],
+        "right_story_precision": [
+          0.2520178344847032,
+          0.5462209000272136
+        ],
+        "right_story_recall": [
+          0.3532679738562091,
+          0.6469402384020618
+        ]
+      },
+      "gain": {
+        "ap": [
+          -0.0030297952201043463,
+          0.12285118595728813
+        ],
+        "right_story_precision": [
+          0.042134077154268194,
+          0.14266066346830747
+        ],
+        "right_story_recall": [
+          0.024846800494408117,
+          0.1276697199837672
+        ]
+      }
+    },
+    "improved": {
+      "value": {
+        "ap": [
+          0.3523501817749882,
+          0.6379106505974098
+        ],
+        "right_story_precision": [
+          0.30019283779620803,
+          0.5802587991718426
+        ],
+        "right_story_recall": [
+          0.5097371378621378,
+          0.7104674653511862
+        ]
+      },
+      "gain": {
+        "ap": [
+          -0.006313025396205152,
+          0.16775650630907216
+        ],
+        "right_story_precision": [
+          0.0702948607183548,
+          0.20307670072798475
+        ],
+        "right_story_recall": [
+          0.09857521417162768,
+          0.2811153780508619
+        ]
+      }
+    }
+  },
+  "shrink_check": {
+    "0": {
+      "ap": 0.49443403111512796,
+      "p_at_50": 0.78,
+      "p_at_100": 0.69,
+      "flagged": 428,
+      "any_story": {
+        "precision": 0.48364485981308414,
+        "recall": 0.6408668730650154
+      },
+      "right_story": {
+        "hits": 189,
+        "precision": 0.441588785046729,
+        "recall": 0.5851393188854489,
+        "in_top_100": 67
+      },
+      "right_story_per_event": {
+        "charliehebdo": {
+          "precision": 0.43333333333333335,
+          "recall": 0.6190476190476191
+        },
+        "sydneysiege": {
+          "precision": 0.24305555555555555,
+          "recall": 0.49295774647887325
+        },
+        "ferguson": {
+          "precision": 0.034482758620689655,
+          "recall": 0.2
+        },
+        "ottawashooting": {
+          "precision": 0.7948717948717948,
+          "recall": 0.5
+        },
+        "germanwings-crash": {
+          "precision": 0.8636363636363636,
+          "recall": 0.7125
+        }
+      }
+    },
+    "5": {
+      "ap": 0.5000090357122814,
+      "p_at_50": 0.8,
+      "p_at_100": 0.7,
+      "flagged": 402,
+      "any_story": {
+        "precision": 0.4925373134328358,
+        "recall": 0.6130030959752322
+      },
+      "right_story": {
+        "hits": 179,
+        "precision": 0.44527363184079605,
+        "recall": 0.5541795665634675,
+        "in_top_100": 68
+      },
+      "right_story_per_event": {
+        "charliehebdo": {
+          "precision": 0.4491525423728814,
+          "recall": 0.5047619047619047
+        },
+        "sydneysiege": {
+          "precision": 0.24666666666666667,
+          "recall": 0.5211267605633803
+        },
+        "ferguson": {
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "ottawashooting": {
+          "precision": 0.7209302325581395,
+          "recall": 0.5
+        },
+        "germanwings-crash": {
+          "precision": 0.8529411764705882,
+          "recall": 0.725
+        }
+      }
+    },
+    "50": {
+      "ap": 0.5116600978293309,
+      "p_at_50": 0.86,
+      "p_at_100": 0.73,
+      "flagged": 404,
+      "any_story": {
+        "precision": 0.48514851485148514,
+        "recall": 0.6068111455108359
+      },
+      "right_story": {
+        "hits": 183,
+        "precision": 0.452970297029703,
+        "recall": 0.56656346749226,
+        "in_top_100": 69
+      },
+      "right_story_per_event": {
+        "charliehebdo": {
+          "precision": 0.46078431372549017,
+          "recall": 0.44761904761904764
+        },
+        "sydneysiege": {
+          "precision": 0.25157232704402516,
+          "recall": 0.5633802816901409
+        },
+        "ferguson": {
+          "precision": 0.03225806451612903,
+          "recall": 0.2
+        },
+        "ottawashooting": {
+          "precision": 0.8157894736842105,
+          "recall": 0.5
+        },
+        "germanwings-crash": {
+          "precision": 0.8648648648648649,
+          "recall": 0.8
+        }
+      }
+    },
+    "200": {
+      "ap": 0.5140818404806413,
+      "p_at_50": 0.84,
+      "p_at_100": 0.72,
+      "flagged": 412,
+      "any_story": {
+        "precision": 0.4563106796116505,
+        "recall": 0.5820433436532507
+      },
+      "right_story": {
+        "hits": 172,
+        "precision": 0.4174757281553398,
+        "recall": 0.5325077399380805,
+        "in_top_100": 69
+      },
+      "right_story_per_event": {
+        "charliehebdo": {
+          "precision": 0.4583333333333333,
+          "recall": 0.3142857142857143
+        },
+        "sydneysiege": {
+          "precision": 0.25443786982248523,
+          "recall": 0.6056338028169014
+        },
+        "ferguson": {
+          "precision": 0.025,
+          "recall": 0.2
+        },
+        "ottawashooting": {
+          "precision": 0.7619047619047619,
+          "recall": 0.5161290322580645
+        },
+        "germanwings-crash": {
+          "precision": 0.7078651685393258,
+          "recall": 0.7875
+        }
+      }
+    }
+  },
+  "warnable": {
+    "current": {
+      "flagged": 395,
+      "false_replies": 5043,
+      "by_delay_hours": {
+        "0": {
+          "checked_posts_only": 0.11025183422565933,
+          "system": 0.5439222684909776,
+          "if_every_post_were_found": 0.9990085266706326
+        },
+        "0.5": {
+          "checked_posts_only": 0.04065040650406504,
+          "system": 0.39916716240333133,
+          "if_every_post_were_found": 0.8034899861193734
+        },
+        "1": {
+          "checked_posts_only": 0.026373190561173904,
+          "system": 0.31469363474122547,
+          "if_every_post_were_found": 0.6426730120959746
+        },
+        "3": {
+          "checked_posts_only": 0.016458457267499504,
+          "system": 0.14911758873686298,
+          "if_every_post_were_found": 0.30517549077929806
+        },
+        "6": {
+          "checked_posts_only": 0.013484037279397185,
+          "system": 0.08982748364069007,
+          "if_every_post_were_found": 0.20027761253222287
+        },
+        "24": {
+          "checked_posts_only": 0.005750545310331152,
+          "system": 0.028356137219908786,
+          "if_every_post_were_found": 0.047194130477890145
+        }
+      }
+    },
+    "improved": {
+      "flagged": 448,
+      "false_replies": 5043,
+      "by_delay_hours": {
+        "0": {
+          "checked_posts_only": 0.11025183422565933,
+          "system": 0.6801507039460638,
+          "if_every_post_were_found": 0.9990085266706326
+        },
+        "0.5": {
+          "checked_posts_only": 0.04065040650406504,
+          "system": 0.5189371405909181,
+          "if_every_post_were_found": 0.8034899861193734
+        },
+        "1": {
+          "checked_posts_only": 0.026373190561173904,
+          "system": 0.4168153876660718,
+          "if_every_post_were_found": 0.6426730120959746
+        },
+        "3": {
+          "checked_posts_only": 0.016458457267499504,
+          "system": 0.20523497917906008,
+          "if_every_post_were_found": 0.30517549077929806
+        },
+        "6": {
+          "checked_posts_only": 0.013484037279397185,
+          "system": 0.132064247471743,
+          "if_every_post_were_found": 0.20027761253222287
+        },
+        "24": {
+          "checked_posts_only": 0.005750545310331152,
+          "system": 0.03589133452310133,
+          "if_every_post_were_found": 0.047194130477890145
+        }
+      }
+    }
+  },
+  "two_stage": {
+    "false_posts": 360,
+    "random_repeats": 200,
+    "by_share": {
+      "0.01": {
+        "random": {
+          "posts_checked": 55.0,
+          "posts_flagged": 94.78,
+          "posts_to_read": 149.78,
+          "found_by_checking_only": 0.010291666666666666,
+          "found_with_matching": 0.12718055555555555,
+          "found_with_matching_right_story": 0.09081944444444445,
+          "false_stories_checked": 3.42,
+          "posts_in_those_stories": 62.425,
+          "found_with_matching_sd": 0.06994314131475157
+        },
+        "uc_ttt": {
+          "posts_checked": 55,
+          "posts_flagged": 183,
+          "posts_to_read": 238,
+          "found_by_checking_only": 0.016666666666666666,
+          "found_with_matching": 0.2,
+          "found_with_matching_right_story": 0.11944444444444445,
+          "false_stories_checked": 4,
+          "posts_in_those_stories": 85,
+          "found_same_effort_without_matching": 0.075,
+          "minus_random_ci95": [
+            -0.038143879027758405,
+            0.19065106679035246
+          ],
+          "minus_random_right_story_ci95": [
+            -0.08637011445220696,
+            0.15733551909372298
+          ]
+        },
+        "cf_rumour": {
+          "posts_checked": 55,
+          "posts_flagged": 170,
+          "posts_to_read": 225,
+          "found_by_checking_only": 0.027777777777777776,
+          "found_with_matching": 0.23333333333333334,
+          "found_with_matching_right_story": 0.125,
+          "false_stories_checked": 7,
+          "posts_in_those_stories": 108,
+          "found_same_effort_without_matching": 0.11666666666666667,
+          "minus_random_ci95": [
+            -0.009185592923112884,
+            0.21813555248390817
+          ],
+          "minus_random_right_story_ci95": [
+            -0.06432377908312382,
+            0.14800965908356276
+          ]
+        },
+        "cf_false": {
+          "posts_checked": 55,
+          "posts_flagged": 171,
+          "posts_to_read": 226,
+          "found_by_checking_only": 0.025,
+          "found_with_matching": 0.09166666666666666,
+          "found_with_matching_right_story": 0.08055555555555556,
+          "false_stories_checked": 6,
+          "posts_in_those_stories": 74,
+          "found_same_effort_without_matching": 0.09722222222222222,
+          "minus_random_ci95": [
+            -0.11448072330580195,
+            0.0636210141080097
+          ],
+          "minus_random_right_story_ci95": [
+            -0.08200247165046692,
+            0.08040893477235699
+          ]
+        },
+        "cf_rumour_minus_uc_ttt": {
+          "found": 0.03333333333333333,
+          "ci95": [
+            -0.03468709677419354,
+            0.10132477813956456
+          ],
+          "right_story_ci95": [
+            -0.12965811965811966,
+            0.13183753928971417
+          ]
+        }
+      },
+      "0.02": {
+        "random": {
+          "posts_checked": 108.0,
+          "posts_flagged": 147.59,
+          "posts_to_read": 255.59,
+          "found_by_checking_only": 0.01904166666666667,
+          "found_with_matching": 0.2013888888888889,
+          "found_with_matching_right_story": 0.14859722222222221,
+          "false_stories_checked": 5.845,
+          "posts_in_those_stories": 101.7,
+          "found_with_matching_sd": 0.07606750575704954
+        },
+        "uc_ttt": {
+          "posts_checked": 108,
+          "posts_flagged": 189,
+          "posts_to_read": 297,
+          "found_by_checking_only": 0.025,
+          "found_with_matching": 0.2222222222222222,
+          "found_with_matching_right_story": 0.13055555555555556,
+          "false_stories_checked": 6,
+          "posts_in_those_stories": 97,
+          "found_same_effort_without_matching": 0.09166666666666666,
+          "minus_random_ci95": [
+            -0.09771381507665636,
+            0.14906648696326297
+          ],
+          "minus_random_right_story_ci95": [
+            -0.1436645247113997,
+            0.11604411475538774
+          ]
+        },
+        "cf_rumour": {
+          "posts_checked": 108,
+          "posts_flagged": 353,
+          "posts_to_read": 461,
+          "found_by_checking_only": 0.06666666666666667,
+          "found_with_matching": 0.4361111111111111,
+          "found_with_matching_right_story": 0.2833333333333333,
+          "false_stories_checked": 11,
+          "posts_in_those_stories": 166,
+          "found_same_effort_without_matching": 0.21388888888888888,
+          "minus_random_ci95": [
+            0.09694691883478034,
+            0.36114518858800765
+          ],
+          "minus_random_right_story_ci95": [
+            -0.023203748700104006,
+            0.28164622814736784
+          ]
+        },
+        "cf_false": {
+          "posts_checked": 108,
+          "posts_flagged": 303,
+          "posts_to_read": 411,
+          "found_by_checking_only": 0.05277777777777778,
+          "found_with_matching": 0.29444444444444445,
+          "found_with_matching_right_story": 0.25555555555555554,
+          "false_stories_checked": 10,
+          "posts_in_those_stories": 148,
+          "found_same_effort_without_matching": 0.16111111111111112,
+          "minus_random_ci95": [
+            -0.04274798669467787,
+            0.22252153462508598
+          ],
+          "minus_random_right_story_ci95": [
+            -0.020143551962695412,
+            0.22743890268579836
+          ]
+        },
+        "cf_rumour_minus_uc_ttt": {
+          "found": 0.21388888888888888,
+          "ci95": [
+            0.0810014224751067,
+            0.3506304778060503
+          ],
+          "right_story_ci95": [
+            -0.03307723461025348,
+            0.3364212089447938
+          ]
+        }
+      },
+      "0.05": {
+        "random": {
+          "posts_checked": 272.0,
+          "posts_flagged": 226.445,
+          "posts_to_read": 498.445,
+          "found_by_checking_only": 0.04876388888888889,
+          "found_with_matching": 0.3635,
+          "found_with_matching_right_story": 0.2849861111111111,
+          "false_stories_checked": 12.44,
+          "posts_in_those_stories": 199.535,
+          "found_with_matching_sd": 0.07072324778867113
+        },
+        "uc_ttt": {
+          "posts_checked": 272,
+          "posts_flagged": 352,
+          "posts_to_read": 624,
+          "found_by_checking_only": 0.08888888888888889,
+          "found_with_matching": 0.35555555555555557,
+          "found_with_matching_right_story": 0.29444444444444445,
+          "false_stories_checked": 17,
+          "posts_in_those_stories": 192,
+          "found_same_effort_without_matching": 0.24722222222222223,
+          "minus_random_ci95": [
+            -0.15327080146754857,
+            0.14487382658102763
+          ],
+          "minus_random_right_story_ci95": [
+            -0.14836600961538463,
+            0.16746103081401165
+          ]
+        },
+        "cf_rumour": {
+          "posts_checked": 272,
+          "posts_flagged": 367,
+          "posts_to_read": 639,
+          "found_by_checking_only": 0.1361111111111111,
+          "found_with_matching": 0.5861111111111111,
+          "found_with_matching_right_story": 0.46111111111111114,
+          "false_stories_checked": 18,
+          "posts_in_those_stories": 250,
+          "found_same_effort_without_matching": 0.29444444444444445,
+          "minus_random_ci95": [
+            0.09094641099416978,
+            0.33189577863472275
+          ],
+          "minus_random_right_story_ci95": [
+            0.034250810100269015,
+            0.3018076504297994
+          ]
+        },
+        "cf_false": {
+          "posts_checked": 272,
+          "posts_flagged": 417,
+          "posts_to_read": 689,
+          "found_by_checking_only": 0.1,
+          "found_with_matching": 0.5166666666666667,
+          "found_with_matching_right_story": 0.36944444444444446,
+          "false_stories_checked": 15,
+          "posts_in_those_stories": 188,
+          "found_same_effort_without_matching": 0.25,
+          "minus_random_ci95": [
+            0.01786926020408165,
+            0.2802218977737846
+          ],
+          "minus_random_right_story_ci95": [
+            -0.07038666583783272,
+            0.23997497258324715
+          ]
+        },
+        "cf_rumour_minus_uc_ttt": {
+          "found": 0.23055555555555557,
+          "ci95": [
+            0.08474310610488284,
+            0.3726823954760359
+          ],
+          "right_story_ci95": [
+            -0.009449369488954204,
+            0.34240295031055895
+          ]
+        }
+      },
+      "0.1": {
+        "random": {
+          "posts_checked": 544.0,
+          "posts_flagged": 258.55,
+          "posts_to_read": 802.55,
+          "found_by_checking_only": 0.09997222222222221,
+          "found_with_matching": 0.5002500000000001,
+          "found_with_matching_right_story": 0.4252638888888889,
+          "false_stories_checked": 19.0,
+          "posts_in_those_stories": 274.155,
+          "found_with_matching_sd": 0.05569648098243875
+        },
+        "uc_ttt": {
+          "posts_checked": 544,
+          "posts_flagged": 356,
+          "posts_to_read": 900,
+          "found_by_checking_only": 0.21388888888888888,
+          "found_with_matching": 0.5138888888888888,
+          "found_with_matching_right_story": 0.4361111111111111,
+          "false_stories_checked": 21,
+          "posts_in_those_stories": 219,
+          "found_same_effort_without_matching": 0.33055555555555555,
+          "minus_random_ci95": [
+            -0.19406482440076875,
+            0.20829972307276648
+          ],
+          "minus_random_right_story_ci95": [
+            -0.19878312175397989,
+            0.20584091716913905
+          ]
+        },
+        "cf_rumour": {
+          "posts_checked": 544,
+          "posts_flagged": 372,
+          "posts_to_read": 916,
+          "found_by_checking_only": 0.24722222222222223,
+          "found_with_matching": 0.6694444444444444,
+          "found_with_matching_right_story": 0.5583333333333333,
+          "false_stories_checked": 22,
+          "posts_in_those_stories": 276,
+          "found_same_effort_without_matching": 0.39166666666666666,
+          "minus_random_ci95": [
+            0.025200018373000184,
+            0.28897748282851027
+          ],
+          "minus_random_right_story_ci95": [
+            -0.01991680818439622,
+            0.2668946825095858
+          ]
+        },
+        "cf_false": {
+          "posts_checked": 544,
+          "posts_flagged": 308,
+          "posts_to_read": 852,
+          "found_by_checking_only": 0.19722222222222222,
+          "found_with_matching": 0.575,
+          "found_with_matching_right_story": 0.48055555555555557,
+          "false_stories_checked": 22,
+          "posts_in_those_stories": 254,
+          "found_same_effort_without_matching": 0.3138888888888889,
+          "minus_random_ci95": [
+            -0.07299391911015508,
+            0.1949953497267759
+          ],
+          "minus_random_right_story_ci95": [
+            -0.10464013846535844,
+            0.193064381270903
+          ]
+        },
+        "cf_rumour_minus_uc_ttt": {
+          "found": 0.15555555555555556,
+          "ci95": [
+            0.020899804186943878,
+            0.30769794721407623
+          ],
+          "right_story_ci95": [
+            -0.029419044845661036,
+            0.29112745098039206
+          ]
+        }
+      }
+    },
+    "other_thresholds_5pct": {
+      "0.33": {
+        "random": {
+          "posts_checked": 272.0,
+          "posts_flagged": 309.475,
+          "posts_to_read": 581.475,
+          "found_by_checking_only": 0.05298611111111111,
+          "found_with_matching": 0.42826388888888883,
+          "found_with_matching_right_story": 0.334375,
+          "false_stories_checked": 12.975,
+          "posts_in_those_stories": 207.85,
+          "found_with_matching_sd": 0.0994465539425544
+        },
+        "uc_ttt": {
+          "posts_checked": 272,
+          "posts_flagged": 517,
+          "posts_to_read": 789,
+          "found_by_checking_only": 0.08888888888888889,
+          "found_with_matching": 0.3888888888888889,
+          "found_with_matching_right_story": 0.30277777777777776,
+          "false_stories_checked": 17,
+          "posts_in_those_stories": 192,
+          "found_same_effort_without_matching": 0.30277777777777776
+        },
+        "cf_rumour": {
+          "posts_checked": 272,
+          "posts_flagged": 555,
+          "posts_to_read": 827,
+          "found_by_checking_only": 0.1361111111111111,
+          "found_with_matching": 0.6444444444444445,
+          "found_with_matching_right_story": 0.49444444444444446,
+          "false_stories_checked": 18,
+          "posts_in_those_stories": 250,
+          "found_same_effort_without_matching": 0.3638888888888889
+        },
+        "cf_false": {
+          "posts_checked": 272,
+          "posts_flagged": 640,
+          "posts_to_read": 912,
+          "found_by_checking_only": 0.1,
+          "found_with_matching": 0.6055555555555555,
+          "found_with_matching_right_story": 0.4027777777777778,
+          "false_stories_checked": 15,
+          "posts_in_those_stories": 188,
+          "found_same_effort_without_matching": 0.32222222222222224
+        }
+      },
+      "0.42": {
+        "random": {
+          "posts_checked": 272.0,
+          "posts_flagged": 149.325,
+          "posts_to_read": 421.325,
+          "found_by_checking_only": 0.050416666666666665,
+          "found_with_matching": 0.2800694444444445,
+          "found_with_matching_right_story": 0.2321527777777778,
+          "false_stories_checked": 12.675,
+          "posts_in_those_stories": 201.475,
+          "found_with_matching_sd": 0.06631529946325534
+        },
+        "uc_ttt": {
+          "posts_checked": 272,
+          "posts_flagged": 178,
+          "posts_to_read": 450,
+          "found_by_checking_only": 0.08888888888888889,
+          "found_with_matching": 0.2861111111111111,
+          "found_with_matching_right_story": 0.25,
+          "false_stories_checked": 17,
+          "posts_in_those_stories": 192,
+          "found_same_effort_without_matching": 0.14722222222222223
+        },
+        "cf_rumour": {
+          "posts_checked": 272,
+          "posts_flagged": 249,
+          "posts_to_read": 521,
+          "found_by_checking_only": 0.1361111111111111,
+          "found_with_matching": 0.5027777777777778,
+          "found_with_matching_right_story": 0.4222222222222222,
+          "false_stories_checked": 18,
+          "posts_in_those_stories": 250,
+          "found_same_effort_without_matching": 0.2388888888888889
+        },
+        "cf_false": {
+          "posts_checked": 272,
+          "posts_flagged": 217,
+          "posts_to_read": 489,
+          "found_by_checking_only": 0.1,
+          "found_with_matching": 0.375,
+          "found_with_matching_right_story": 0.30277777777777776,
+          "false_stories_checked": 15,
+          "posts_in_those_stories": 188,
+          "found_same_effort_without_matching": 0.18611111111111112
+        }
+      }
+    }
+  },
+  "cf_seen_story": {
+    "example_thread": "544277852968210432",
+    "seen_story": {
+      "example": 0.970791,
+      "false_posts_scored_above_half": 0.5444444444444444,
+      "median_score_of_false_posts": 0.6513405
+    },
+    "new_event": {
+      "example": 0.026398,
+      "false_posts_scored_above_half": 0.06666666666666667,
+      "median_score_of_false_posts": 0.030063
+    }
+  }
+}

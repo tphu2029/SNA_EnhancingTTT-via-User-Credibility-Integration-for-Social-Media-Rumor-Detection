@@ -179,3 +179,40 @@ def nearest_claim(similarity: np.ndarray, claim_times: np.ndarray, claim_ids: Se
     best = masked.argmax(axis=1)
     best[~available.any(axis=1)] = -1
     return best
+
+
+def similarity_without_event_mean(post_embeddings: np.ndarray, claim_embeddings: np.ndarray, post_events: np.ndarray,
+                                  post_times: np.ndarray, shrink: float = 20.0) -> np.ndarray:
+    """Cosine MiniLM sau khi bớt phần nội dung chung của sự kiện, trả về [số bài, số tin].
+
+    Hai bài về cùng một vụ luôn khá giống nhau dù nói hai tin khác nhau. Với mỗi bài, vector trung bình của các bài
+    CÙNG SỰ KIỆN đã đăng tới lúc đó (không dùng bài đăng sau, không dùng nhãn) được trừ khỏi cả bài lẫn tin rồi mới so.
+    `shrink` kéo trung bình về 0 khi sự kiện mới có ít bài: chia cho (số bài + shrink).
+    """
+    posts, claims = post_embeddings.astype(np.float64), claim_embeddings.astype(np.float64)
+    claim_norm2 = (claims ** 2).sum(1)
+    out = np.zeros((len(posts), len(claims)))
+    for event in np.unique(post_events):
+        index = np.flatnonzero(post_events == event)
+        index = index[np.argsort(post_times[index], kind="stable")]
+        x = posts[index]
+        mean = np.cumsum(x, axis=0) / (np.arange(1, len(index) + 1) + shrink)[:, None]
+        mean2, x_mean, claim_mean = (mean ** 2).sum(1), (x * mean).sum(1), mean @ claims.T
+        dot = x @ claims.T - x_mean[:, None] - claim_mean + mean2[:, None]
+        x_norm = np.sqrt(np.maximum((x ** 2).sum(1) - 2 * x_mean + mean2, 1e-12))
+        c_norm = np.sqrt(np.maximum(claim_norm2[None, :] - 2 * claim_mean + mean2[:, None], 1e-12))
+        out[index] = dot / (x_norm[:, None] * c_norm)
+    return np.clip(out, 0.0, 1.0)
+
+
+def flag_from_checked(similarity: np.ndarray, checked: np.ndarray, checked_is_false: np.ndarray,
+                      threshold: float) -> tuple[np.ndarray, np.ndarray]:
+    """Người kiểm chứng đã xem các bài `checked`; gắn cờ những bài CHƯA xem mà bài đã xem giống nhất là tin sai.
+
+    similarity: ma trận vuông giữa các bài của một sự kiện. Trả về (cờ của từng bài, chỉ số bài đã xem giống nhất).
+    """
+    to_checked = similarity[:, checked]
+    best = to_checked.argmax(axis=1)
+    flag = checked_is_false[best] & (to_checked[np.arange(len(similarity)), best] >= threshold)
+    flag[checked] = False
+    return flag, checked[best]

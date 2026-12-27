@@ -8,19 +8,22 @@ Ghi ra results/claim_matching/report_checks.json.
 
 import json
 import pickle
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.stats import ttest_rel
+from scipy.stats import hypergeom, ttest_rel
 from sklearn.metrics import average_precision_score, f1_score, roc_auc_score
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from experiments.train_misinformation import build_folds
+from src.data.dataset import _parse_time, build_tree
+from src.data.misinfo_features import compute_structural_virality
 from src.data.veracity_labels import extract_veracity_label
 from src.models.claim_matcher import EVENTS_5, FALSE, load_posts
 
@@ -137,13 +140,25 @@ def cf_false_vs_true():
     }
 
 
+def cf_rumour_screening():
+    """CF-Twitter-RoBERTa cũng có đầu ra tin đồn: chấm nó như một mô hình Tầng 1 (LOEO)."""
+    rows = pd.DataFrame(load(LOEO_RUNS["cf_no_dear"]))
+    pred = (rows["p_rumour"] >= 0.5).astype(int)
+    f1 = {event: float(f1_score(rows["rumour_true"][index], pred[index], average="macro"))
+          for event, index in rows.groupby("event").groups.items()}
+    return {"macro_f1_per_event": f1, "macro_f1_mean": float(np.mean(list(f1.values()))),
+            "macro_f1_std": float(np.std(list(f1.values()))),
+            "accuracy_pooled": float((pred == rows["rumour_true"]).mean()),
+            "macro_f1_pooled": float(f1_score(rows["rumour_true"], pred, average="macro"))}
+
+
 def stage1_link():
     """Tầng 1 giúp gì cho Tầng 2: chọn bài cho người kiểm chứng, và thử nhân vào điểm so khớp."""
     posts = load_posts(str(ROOT / "data/processed/pheme_processed.pkl"))
     p_rumour = load("results/stage2_misinformation/stage1_ucttt_oof.json")
     score = np.array([float(p_rumour[p.thread_id]) for p in posts])
     order = np.argsort(-score, kind="stable")
-    stories = {p.story for p in posts if p.veracity == FALSE}
+    stories = Counter(p.story for p in posts if p.veracity == FALSE)
     triage = {}
     for share in (0.05, 0.10, 0.20):
         top = order[: int(len(posts) * share)]
@@ -151,6 +166,9 @@ def stage1_link():
             "posts_checked": len(top),
             "false_stories_reached": len({posts[i].story for i in top if posts[i].veracity == FALSE}),
             "false_stories_total": len(stories),
+            # Chọn ngẫu nhiên cùng số bài thì trung bình chạm được mấy câu chuyện sai (phân phối siêu bội, không mô phỏng).
+            "false_stories_reached_at_random": float(sum(
+                1 - hypergeom.pmf(0, len(posts), size, len(top)) for size in stories.values())),
         }
 
     pred = pd.read_csv(ROOT / "results/claim_matching/predictions.csv", dtype={"thread_id": str, "claim_thread_id": str})
@@ -170,6 +188,63 @@ def stage1_link():
     }
 
 
+def false_vs_true_spread(threads, n_boot=2000, seed=42):
+    """
+    Tin sai có lan khác tin đúng không, đo trên cây trả lời: tốc độ, số phản hồi, độ sâu, structural virality.
+    Khoảng tin cậy 95% của hiệu (sai − đúng) lấy mẫu lại theo câu chuyện.
+    """
+    minutes = lambda tweet: _parse_time(tweet.get("created_at")) / 60
+    start, rows = {}, []
+    for t in threads:
+        veracity = extract_veracity_label(t)
+        if veracity not in (0, 1):
+            continue
+        story = (t["event"], (t.get("annotation") or {}).get("category"))
+        posted = minutes(t["source_tweet"])
+        start[story] = min(start.get(story, posted), posted)
+        nodes = [t["source_tweet"], *t["reactions"]]
+        parent, depth, _ = build_tree(nodes, t["edges"])
+        rows.append({"story": story, "false": veracity == 0, "replies": len(t["reactions"]), "depth": int(np.max(depth)),
+                     "virality": float(compute_structural_virality(np.asarray(parent))),
+                     "times": np.array([minutes(r) for r in t["reactions"]])})
+    for r in rows:
+        late = r.pop("times") - start[r["story"]]
+        r.update({f"within_{h}h": int((late <= h * 60).sum()) for h in (1, 3, 6)})
+    frame = pd.DataFrame(rows)
+    frame["posts"] = 1
+
+    # Mọi chỉ số đều là thương của hai tổng, nên chỉ cần cộng sẵn theo câu chuyện rồi lấy mẫu câu chuyện.
+    ratios = {**{f"replies_within_{h}h": (f"within_{h}h", "replies") for h in (1, 3, 6)},
+              "replies_per_post": ("replies", "posts"), "max_depth": ("depth", "posts"),
+              "structural_virality": ("virality", "posts")}
+    rng = np.random.default_rng(seed)
+    value, draws = {}, {}
+    for name, group in (("False", frame[frame["false"]]), ("True", frame[~frame["false"]])):
+        totals = group.drop(columns="false").groupby("story").sum()
+        picks = rng.integers(0, len(totals), (n_boot, len(totals)))
+        value[name] = {k: float(totals[a].sum() / totals[b].sum()) for k, (a, b) in ratios.items()}
+        draws[name] = {k: totals[a].to_numpy()[picks].sum(1) / totals[b].to_numpy()[picks].sum(1)
+                       for k, (a, b) in ratios.items()}
+    return {
+        "false_posts": int(frame["false"].sum()), "true_posts": int((~frame["false"]).sum()),
+        "false_stories": int(frame[frame["false"]].story.nunique()), "true_stories": int(frame[~frame["false"]].story.nunique()),
+        **{k: {"false": value["False"][k], "true": value["True"][k],
+               "diff_ci95": [float(v) for v in np.percentile(draws["False"][k] - draws["True"][k], [2.5, 97.5])]}
+           for k in ratios},
+    }
+
+
+def banksy_example(threads):
+    """Câu chuyện bị bỏ sót nhiều: bắt được mấy bài, và bao nhiêu bài thật ra là đính chính (“isn't by Banksy”)."""
+    denial = re.compile(r"(isn.t|not|ain.t)( posted)?( by)? (#?banksy|artist)|(really|actually) by", re.I)
+    pred = pd.read_csv(ROOT / "results/claim_matching/predictions.csv", dtype={"thread_id": str}).set_index("thread_id")
+    posts = {str(t["thread_id"]): t["source_tweet"]["text"] for t in threads
+             if "Banksy" in str((t.get("annotation") or {}).get("category"))}
+    posts = {i: text for i, text in posts.items() if not pred.loc[i, "is_claim"]}
+    return {"posts": len(posts), "flagged": int(pred.loc[list(posts), "flagged"].sum()),
+            "denials": sum(bool(denial.search(text)) for text in posts.values())}
+
+
 def main():
     with open(ROOT / "data/processed/pheme_processed.pkl", "rb") as f:
         threads = [t for t in pickle.load(f) if t["event"] in EVENTS_5 and len(t.get("reactions", [])) >= 1]
@@ -180,7 +255,10 @@ def main():
         "stage1_paired_tests": stage1_tests(),
         "loeo_ranking": loeo_ranking(),
         "cf_false_vs_true_4events": cf_false_vs_true(),
+        "cf_rumour_screening": cf_rumour_screening(),
         "stage1_link": stage1_link(),
+        "false_vs_true_spread": false_vs_true_spread(threads),
+        "banksy_example": banksy_example(threads),
     }
     out = ROOT / "results/claim_matching/report_checks.json"
     out.write_text(json.dumps(checks, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -141,7 +141,8 @@ def parse_pheme_tar(tar_path: str, max_threads: Optional[int] = None) -> List[Di
     threads_map: Dict[str, Dict[str, Any]] = {}
     
     print(f"Bắt đầu đọc dữ liệu từ archive: {tar_path}")
-    with tarfile.open(tar_path, "r:gz") as tar:
+    # File của figshare tên là .tar.bz2 nhưng thật ra nén gzip, nên để tarfile tự nhận dạng
+    with tarfile.open(tar_path, "r:*") as tar:
         for member in tar:
             if not member.isfile():
                 continue

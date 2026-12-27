@@ -94,7 +94,9 @@ def render_tracing_view():
         st.warning("Không bài nào đạt ngưỡng. Hạ ngưỡng hoặc thử tin khác.")
         return
 
-    start = posts[claim_index].time if claim_index is not None else min(posts[i].time for i in hits)
+    # Tin nhập tay không biết xuất hiện lúc nào: lấy bài sớm nhất trong 5 bài giống nhất làm mốc,
+    # để bài cùng sự kiện nhưng đăng trước đó mấy ngày không kéo lùi mốc này.
+    start = posts[claim_index].time if claim_index is not None else min(posts[i].time for i in hits[:5])
     reply_hours = np.sort(np.concatenate([(posts[i].reply_times - start) / 3600.0 for i in hits]))
     reply_hours = reply_hours[reply_hours >= 0]
     still_to_come = float(np.mean(reply_hours > check_hours)) if reply_hours.size else 0.0
