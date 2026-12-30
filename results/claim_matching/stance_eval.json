@@ -152,5 +152,110 @@
       }
     }
   },
-  "human_check": null
+  "group": {
+    "annotators": 5,
+    "labels_all": {
+      "lan": 192,
+      "dinh_chinh": 39,
+      "khac": 193
+    },
+    "labels_in_false_story": {
+      "lan": 118,
+      "dinh_chinh": 28,
+      "khac": 26
+    },
+    "labels_outside_false_story": {
+      "lan": 74,
+      "dinh_chinh": 11,
+      "khac": 167
+    },
+    "labels_top100": {
+      "lan": 73,
+      "dinh_chinh": 10,
+      "khac": 17
+    },
+    "vs_claude": {
+      "posts": 409,
+      "agreement": 0.7750611246943765,
+      "cohen_kappa": 0.6074282733437663,
+      "both_chose": {
+        "lan": 117,
+        "dinh_chinh": 26,
+        "khac": 174
+      }
+    },
+    "vs_gemini": {
+      "posts": 409,
+      "agreement": 0.7897310513447433,
+      "cohen_kappa": 0.6379934955333252,
+      "both_chose": {
+        "lan": 119,
+        "dinh_chinh": 33,
+        "khac": 171
+      }
+    },
+    "by_annotator": {
+      "1": {
+        "claude": 0.6588235294117647,
+        "gemini": 0.7176470588235294
+      },
+      "2": {
+        "claude": 0.925,
+        "gemini": 0.875
+      },
+      "3": {
+        "claude": 0.8125,
+        "gemini": 0.8375
+      },
+      "4": {
+        "claude": 0.575,
+        "gemini": 0.5875
+      },
+      "5": {
+        "claude": 0.9047619047619048,
+        "gemini": 0.9285714285714286
+      }
+    },
+    "against_both_ai": {
+      "posts": 67,
+      "group_lan_ai_khac": 51
+    },
+    "detect_correction": {
+      "nli_claim_to_post": {
+        "predicted": 78,
+        "correct": 25,
+        "precision": 0.32051282051282054,
+        "recall": 0.6410256410256411,
+        "f1": 0.4273504273504274
+      },
+      "nli_post_to_claim": {
+        "predicted": 65,
+        "correct": 25,
+        "precision": 0.38461538461538464,
+        "recall": 0.6410256410256411,
+        "f1": 0.4807692307692308
+      },
+      "nli_both_directions": {
+        "predicted": 50,
+        "correct": 23,
+        "precision": 0.46,
+        "recall": 0.5897435897435898,
+        "f1": 0.5168539325842696
+      },
+      "keyword": {
+        "predicted": 3,
+        "correct": 1,
+        "precision": 0.3333333333333333,
+        "recall": 0.02564102564102564,
+        "f1": 0.047619047619047616
+      },
+      "keyword_or_nli_both": {
+        "predicted": 52,
+        "correct": 24,
+        "precision": 0.46153846153846156,
+        "recall": 0.6153846153846154,
+        "f1": 0.5274725274725274
+      }
+    }
+  }
 }

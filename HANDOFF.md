@@ -32,7 +32,7 @@ Trên sự kiện mới, để mô hình tự đoán tin đúng hay sai thì g�
 | RQ2. Máy tự phán đúng/sai trên sự kiện mới? | Không: 8 mô hình đạt AUROC 0.48–0.60 |
 | RQ3. Kiểm chứng một lần, tìm bài liên quan? | AP 0.42 (CF tự phán: 0.12). 100 bài nghi nhất có 66 bài thuộc tin sai (CF: 17). Chậm 1 giờ còn 0.20, chậm 6 giờ còn 0.09. **Chỉ kiểm 5% số bài thì tìm được 59% số bài thuộc tin sai** nếu CF chọn bài; UC-TTT chọn hoặc chọn ngẫu nhiên: 36% |
 | RQ4. Tin sai lan khác tin đúng? | Chưa thấy khác ở cả 8 chỉ số. Hệ thống còn cảnh báo kịp 40% / 31% / 9% số phản hồi nếu có kết luận sau 30 phút / 1 giờ / 6 giờ |
-| 424 bài bị gắn cờ nói gì? (**nhãn do hai AI gán, chưa có người kiểm**) | Lan tin 31–32%, đính chính 7–9%, còn lại không nêu điều sai. Claude và Gemini khớp nhau 90% |
+| 424 bài bị gắn cờ nói gì? (**nhãn do 5 thành viên gán, mỗi bài một người**) | Lan tin 45%, đính chính 9%, không nêu điều sai 46%. Hai AI đối chiếu cho lan tin 31–32%; nhóm khớp Claude 78%, Gemini 79% |
 | Bản so khớp cải tiến (chỉ là một dòng thêm, không thay kết quả chính) | Cờ khớp đúng câu chuyện tăng từ 32% lên 45% |
 
 ## 4. Chạy lại
@@ -65,7 +65,7 @@ Không phải huấn luyện mô hình lớn. Lần đầu chạy sẽ tải Min
 - [ ] Chia người nói trong kịch bản, tập với slide và bấm giờ.
 - [ ] Xem hết 18 slide, rồi xuất ra PowerPoint hoặc PDF để dự phòng. Slide trong `archive/reports/Old/` là bản cũ.
 - [ ] Chạy thử demo trên máy sẽ dùng hôm báo cáo.
-- [ ] (Tùy chọn) Nếu có người gán nhãn thật: điền `results/claim_matching/gan_nhan_424.xlsx`, chạy `eval_stance.py`, xem mục `human_check`, rồi sửa mục 4.4, 5 và Phụ lục A.6 của báo cáo.
+- [ ] (Tùy chọn) Người thứ hai gán lại một phần 424 bài để đo mức khớp giữa người với người. Nhãn của nhóm ở `results/claim_matching/stance_labels_group.csv`; sửa xong thì chạy `eval_stance.py` rồi dựng lại báo cáo.
 
 ## 6. Lưu ý cho người làm tiếp
 
@@ -74,5 +74,5 @@ Không phải huấn luyện mô hình lớn. Lần đầu chạy sẽ tải Min
 - “Còn cảnh báo kịp 80% / 64% / 20%” là mức tối đa khi tìm ra mọi bài. Hệ thống thật đạt 40% / 31% / 9%.
 - Demo ẩn hai trang của cách làm cũ. Muốn mở lại thì đổi `SHOW_OLD_PAGES` trong `demo/app.py`.
 - Gọi bài bị gắn cờ là **"bài liên quan"**, không gọi là "bài lan tin".
-- Chỉ ghi "nhãn do người gán" khi người đã thật sự gán. File `gan_nhan_424_done.xlsx` là nhãn của Gemini.
+- Ba bộ nhãn 424 bài: `stance_labels_group.csv` (nhóm), `stance_labels.csv` (Claude), `gan_nhan_424_done.xlsx` (Gemini).
 - Quan hệ follow được thu thập sau sự kiện, nên đường lan chỉ là khả năng tiếp xúc.

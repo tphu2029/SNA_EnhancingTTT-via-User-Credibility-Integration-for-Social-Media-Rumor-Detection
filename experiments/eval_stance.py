@@ -3,10 +3,10 @@ Trong các bài bị gắn cờ: bao nhiêu bài lan tin, bao nhiêu đính chí
 
     python experiments/eval_stance.py
 
-Hai bộ nhãn, đều do trợ lý AI gán, chưa có người kiểm:
-  stance_labels.csv        – Claude (bộ chính, dùng để chấm quy tắc nhận ra bài đính chính)
-  gan_nhan_424_done.xlsx   – Gemini, gán trên file gan_nhan_424.xlsx (không kèm nhãn của Claude)
-Nếu có người gán nhãn, điền vào gan_nhan_424.xlsx rồi chạy lại, kết quả nằm ở mục human_check.
+Ba bộ nhãn, theo cùng một hướng dẫn:
+  stance_labels_group.csv  – năm thành viên nhóm, mỗi bài một người, đọc qua bản dịch máy (bộ chính trong báo cáo)
+  stance_labels.csv        – Claude
+  gan_nhan_424_done.xlsx   – Gemini
 Ghi ra results/claim_matching/stance_eval.json.
 """
 
@@ -56,15 +56,33 @@ def agreement(first: np.ndarray, second: np.ndarray) -> dict:
             "both_chose": {name: int((same & (first == name)).sum()) for name in KINDS}}
 
 
-def human_check(labels: pd.DataFrame, path: Path = RESULTS / "gan_nhan_424.xlsx") -> dict | None:
-    """
-    So nhãn NGƯỜI (gan_nhan_424.xlsx) với nhãn của Claude; None khi chưa ai điền.
-    File được xáo ngẫu nhiên nên làm dở từ trên xuống vẫn là một mẫu ngẫu nhiên.
-    """
-    sheet = read_sheet(path) if path.exists() else pd.Series(dtype=str)
-    if sheet.empty:
-        return None
-    return agreement(sheet.to_numpy(), labels.set_index("thread_id").label.loc[sheet.index].to_numpy())
+# 15 bài đầu là phần làm quen: một thành viên đã được gợi ý đáp án ở đó, nên không tính vào mức khớp.
+PRACTICE = 15
+
+
+def group_labels(claude: pd.Series, gemini: pd.Series, false_story: np.ndarray, top: pd.Series, methods: dict) -> dict:
+    """Nhãn của nhóm và mức khớp với hai AI. Mọi Series đều có chỉ số là mã bài, theo thứ tự của stance_labels.csv."""
+    table = pd.read_csv(RESULTS / "stance_labels_group.csv", dtype={"thread_id": str}).set_index("thread_id").loc[claude.index]
+    group, scored = table.label.to_numpy(), (table.n > PRACTICE).to_numpy()
+    a, b = claude.to_numpy(), gemini.loc[claude.index].to_numpy()
+    against = scored & (a == b) & (group != a)
+
+    def count(values):
+        return {name: int((values == name).sum()) for name in KINDS}
+
+    return {
+        "annotators": int(table.annotator.nunique()),
+        "labels_all": count(group),
+        "labels_in_false_story": count(group[false_story]),
+        "labels_outside_false_story": count(group[~false_story]),
+        "labels_top100": count(top.map(table.label).to_numpy()),
+        "vs_claude": agreement(group[scored], a[scored]),
+        "vs_gemini": agreement(group[scored], b[scored]),
+        "by_annotator": {str(k): {"claude": agreement(group[m], a[m])["agreement"], "gemini": agreement(group[m], b[m])["agreement"]}
+                         for k in sorted(table.annotator.unique()) for m in [scored & (table.annotator == k).to_numpy()]},
+        "against_both_ai": {"posts": int(against.sum()), "group_lan_ai_khac": int((against & (group == "lan") & (a == "khac")).sum())},
+        "detect_correction": {name: detection(pred, group == "dinh_chinh") for name, pred in methods.items()},
+    }
 
 
 def main():
@@ -121,7 +139,7 @@ def main():
         "labels_top100": {name: int((top_other == name).sum()) for name in KINDS},
         "detect_correction": {name: detection(pred, other == "dinh_chinh") for name, pred in methods.items()},
     }
-    out["human_check"] = human_check(labels)
+    out["group"] = group_labels(labels.set_index("thread_id").label, gemini, false_story, top.thread_id, methods)
     (RESULTS / "stance_eval.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(out, ensure_ascii=False, indent=2))
 
