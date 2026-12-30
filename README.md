@@ -15,12 +15,13 @@
 |---|---|
 | Uy tín người dùng có giúp lọc tin đồn? | UC-TTT đạt 69.65% macro-F1, hơn bản TTT nhóm cài lại (67.40%) 2.25 điểm nhưng chưa có ý nghĩa thống kê (p = 0.15). Bài báo TTT công bố 71.98%, cao hơn cả hai. |
 | Máy có tự phân biệt được tin sai với tin đúng? | Không. Tám mô hình đạt AUROC 0.48–0.60, trong khi đoán bừa là 0.50. |
-| Kiểm chứng một lần rồi tìm các bài khác có hiệu quả? | Có, nếu kết luận đến sớm. AP đạt 0.42, so với 0.12 khi máy tự phán. Trong 100 bài nghi nhất có 66 bài thuộc tin sai (máy tự phán: 17). Chỉ kiểm 5% số bài thì tìm được 59% số bài thuộc tin sai. |
-| Tin sai có lan khác tin đúng? | Chưa thấy khác ở cả 8 chỉ số đã đo. Có kết luận sau 1 giờ thì hệ thống còn cảnh báo kịp 31% số phản hồi, sau 6 giờ chỉ còn 9%. |
+| Kiểm chứng một lần rồi tìm các bài khác có hiệu quả? | Có, nếu kết luận đến sớm. AP đạt 0.42, so với 0.12 khi máy tự phán. Trong 100 bài nghi nhất có 66 bài thuộc tin sai (máy tự phán: 17). Chỉ kiểm 5% số bài thì tìm được 59% số bài thuộc tin sai (khi CF chọn bài). Bản so khớp cải tiến nâng tỷ lệ cờ khớp đúng câu chuyện từ 32% lên 45%. |
+| Tin sai có lan khác tin đúng? | Chưa thấy khác ở cả 8 chỉ số đã đo (cả tốc độ phản hồi lẫn đồ thị follow–retweet). Có kết luận sau 30 phút / 1 giờ / 6 giờ thì hệ thống còn cảnh báo kịp 40% / 31% / 9% số phản hồi. |
+| 424 bài bị gắn cờ thực sự nói gì? | Theo nhãn của 5 thành viên nhóm: 45% lan tin (192), 9% đính chính (39), 46% không nêu điều sai (193). Đối chiếu hai AI (Claude, Gemini) cho độ khớp 78% và 79%. |
 
 **Giới hạn:** hệ thống không tự biết tin nào sai, phải có người xác minh trước. Bài tìm được là bài *liên quan*, gồm cả bài đính chính và bài chỉ cùng sự kiện, nên người vẫn phải xem lại.
 
-Chi tiết nằm trong [báo cáo](archive/reports/SNA-Group06-B.1-MisinformationDetection-Final_v3.docx).
+Chi tiết xem tại [báo cáo cuối kỳ (Final_v3)](archive/reports/SNA-Group06-B.1-MisinformationDetection-Final_v3.docx) và [slide thuyết trình](archive/reports/Kiểm%20chứng%20một%20lần,%20truy%20vết%20cả%20đợt%20lan%20truyền.pptx).
 
 ## 2. Cài đặt và dữ liệu
 
@@ -52,9 +53,10 @@ Chọn một tin đã kiểm chứng, hoặc nhập tin mới bằng tiếng Anh
 | `python experiments/run_claim_matching.py` | So khớp tin đã kiểm chứng: `results/claim_matching/metrics.json` |
 | `python experiments/run_pipeline_extensions.py` | Nối hai tầng, bản so khớp cải tiến, phần cảnh báo kịp: `extensions.json` |
 | `python experiments/verify_report_numbers.py` | Tính lại các số của hai câu hỏi đầu và cây trả lời: `report_checks.json` |
-| `python experiments/eval_stance.py` | Nội dung 424 bài bị gắn cờ: `stance_eval.json` |
+| `python experiments/eval_stance.py` | Đánh giá nội dung 424 bài bị gắn cờ (nhãn nhóm + đối chiếu Claude, Gemini): `stance_eval.json` |
 | `python experiments/analyze_diffusion.py` | Đồ thị follow và retweet: `results/diffusion/` |
 | `python experiments/plot_claim_matching.py` | Vẽ lại hình: `results/figures/` |
+| `python scripts/build_report_v3.py` | Dựng lại `Final_v3.docx` từ kết quả (ghi đè chỉnh sửa tay) |
 | `pytest` | Kiểm thử |
 
 `analyze_diffusion.py` cần thêm [PHEME rumour scheme dataset](https://figshare.com/articles/dataset/PHEME_rumour_scheme_dataset_journalism_use_case/2068650) (68 MB). Tải file `.tar.bz2` rồi đặt tại `data/raw/pheme_rumour_scheme/scheme.tar.bz2`.
@@ -85,16 +87,18 @@ src/baselines/     TF-IDF, Random Forest, XGBoost
 experiments/       script chạy thí nghiệm
 demo/              dashboard Streamlit
 notebooks/         huấn luyện UC-TTT trên Google Colab
-results/           kết quả đã lưu (JSON, CSV, hình)
-scripts/           dựng file Word của báo cáo
-archive/reports/   báo cáo các phiên bản
+results/           kết quả đã lưu (JSON, CSV, nhãn 424 bài, hình)
+scripts/           build_report_v3.py & report_docx.py dựng file Word của báo cáo
+archive/reports/   báo cáo cuối kỳ (Final_v3.docx), slide thuyết trình và các bản cũ
 tests/             kiểm thử
 ```
 
 ## 6. Nguồn nhãn
 
 - **Đúng / sai / chưa rõ của từng tin:** có sẵn trong PHEME, do nhà báo gán.
-- **Nội dung 424 bài bị gắn cờ** (lan tin / đính chính / khác): do hai trợ lý AI, Claude và Gemini, gán riêng rẽ và khớp nhau 90%. **Chưa có người kiểm chứng.**
+- **Nội dung 424 bài bị gắn cờ** (lan tin / đính chính / khác):
+  - Nhãn chính do 5 thành viên nhóm gán (mỗi bài một người): `results/claim_matching/stance_labels_group.csv` (192 lan tin, 39 đính chính, 193 khác).
+  - Hai bộ nhãn đối chiếu độc lập từ Claude (`stance_labels.csv`) và Gemini (`gan_nhan_424_done.xlsx`); nhóm khớp Claude 77.5% (κ = 0.61) và Gemini 79.0% (κ = 0.64).
 
 ## 7. Tài liệu khác
 

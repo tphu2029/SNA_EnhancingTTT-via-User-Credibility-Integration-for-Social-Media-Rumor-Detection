@@ -34,7 +34,8 @@ HITS = D0["top100_hits"]
 CF4, CF_R = C["cf_false_vs_true_4events"], C["cf_rumour_screening"]
 OVERLAP, TESTS, LINK, FVT = C["cv5_story_overlap"], C["stage1_paired_tests"], C["stage1_link"], C["false_vs_true_spread"]
 TRIAGE = LINK["triage_by_p_rumour"]["top_10pct"]
-GEMINI, BANKSY = ST["second_ai"], C["banksy_example"]
+GEMINI, GROUP, BANKSY = ST["second_ai"], ST["group"], C["banksy_example"]
+AGAINST = GROUP["against_both_ai"]
 MATCH, CI = X["matching"]["0"], X["ci95"]
 BASE, BETTER, GAIN = MATCH["current"], MATCH["improved"], CI["improved"]["gain"]
 WARN = X["warnable"]["current"]["by_delay_hours"]
@@ -152,7 +153,7 @@ r.item("**Members / Thành viên:**", "info", after=4)
 for name, code in (("Trần Thiên Phú", 23521188), ("Mạc Nguyễn Gia Huy", 23520620), ("Võ Tấn Đạt", 23520278),
                    ("Nguyễn Thị Thanh Mai", 23520910), ("Bùi Phạm Bích Phương", 23521239)):
     r.item(f"{name}, {code}, {code}@gm.uit.edu.vn", "member")
-r.item("**Supervisor / Giảng viên hướng dẫn:** TS. Trần Hưng Nghiệp, nghiepth@uit.edu.vn", "info", after=8)
+r.item("**Supervisor / Giảng viên hướng dẫn:** TS. Trần Hưng Nghiệp", "info", after=8)
 r.item("**Repository / Mã nguồn:** https://github.com/tphu2029/SNA_EnhancingTTT-via-User-Credibility-Integration-for-"
        "Social-Media-Rumor-Detection", "info")
 
@@ -197,12 +198,12 @@ r.item(f"**Kết luận kiểm chứng chưa được dùng lại để theo dõ
        "khớp với một phát ngôn, nhưng không xét kết luận có vào lúc nào và tin đã lan đến đâu.", after=6)
 r.heading("1.3 Research Questions & Hypotheses", 3)
 r.item("**RQ1.** Thêm uy tín người dùng vào cây hội thoại có giúp sàng lọc tin đồn trên sự kiện mới tốt hơn TTT không? "
-       "**H1:** UC-TTT cao và ổn định hơn TTT.")
-r.item("**RQ2.** Mô hình có tự tách được tin sai khỏi tin đúng trên sự kiện chưa từng thấy không? **H2:** Có, nhờ nội dung, đặc "
+       "\n**H1:** UC-TTT cao và ổn định hơn TTT.")
+r.item("**RQ2.** Mô hình có tự tách được tin sai khỏi tin đúng trên sự kiện chưa từng thấy không?\n**H2:** Có, nhờ nội dung, đặc "
        "trưng mạng xã hội và lời bác bỏ trong phản hồi.")
 r.item("**RQ3.** Khi một tin đã được kiểm chứng, so khớp nội dung tìm lại được bao nhiêu bài liên quan, và kết quả phụ thuộc thế "
-       "nào vào thời điểm có kết luận? **H3:** Tốt hơn hẳn việc tự phán, nhất là khi kết luận có sớm.")
-r.item(f"**RQ4.** Tin sai có lan khác tin đúng không? **H4:** Tin sai lan nhanh và sâu hơn, như Vosoughi và cộng sự "
+       "nào vào thời điểm có kết luận?\n**H3:** Tốt hơn hẳn việc tự phán, nhất là khi kết luận có sớm.")
+r.item(f"**RQ4.** Tin sai có lan khác tin đúng không?\n**H4:** Tin sai lan nhanh và sâu hơn, như Vosoughi và cộng sự "
        f"{cite('vosoughi')} quan sát trên Twitter.", after=6)
 r.heading("1.4 Objectives & Scope", 3)
 r.para(
@@ -597,23 +598,25 @@ r.para(
 r.para(
     "**Error Analysis.** Nhãn PHEME cho biết bài thuộc câu chuyện nào, không cho biết bài nói gì về điều sai. Vì vậy "
     f"{ST['flagged']} bài bị gắn cờ được gán thêm nhãn nội dung: __lan tin__ (nêu điều sai như một thông tin), __đính chính__ (bác bỏ hoặc đưa "
-    "thông tin thay thế) và __khác__ (không nêu điều đó). **Nhãn do hai trợ lý AI gán riêng rẽ, chưa có người kiểm chứng**: Claude "
-    f"{cite('claude')} và Gemini {cite('gemini')}, theo cùng một hướng dẫn (Phụ lục A.6). Hai bên khớp nhau {pct(GEMINI['agreement'])} số bài "
-    f"(Cohen’s κ = {GEMINI['cohen_kappa']:.2f} {cite('kappa')}).", keep_next=True)
-r.caption("Bảng", "labels", "Nội dung các bài bị gắn cờ, theo nhãn của hai trợ lý AI")
-r.table(["Loại bài", "Claude", "Gemini", "Cả hai cùng chọn", "Trong 100 bài điểm cao nhất (Claude / Gemini)"], [
-    [name, *(f"{side[k]} ({pct(side[k] / ST['flagged'])})" for side in (ST["labels_all"], GEMINI["labels_all"], GEMINI["both_chose"])),
-     f"{ST['labels_top100'][k]} / {GEMINI['labels_top100'][k]}"] for name, k in KINDS
-], [1500, 1500, 1500, 1800, 2700])
+    "thông tin thay thế) và __khác__ (không nêu điều đó). **Nhãn chính do 5 thành viên nhóm gán**, mỗi bài một người, đọc qua bản dịch máy. Để đối "
+    f"chiếu, hai trợ lý AI Claude {cite('claude')} và Gemini {cite('gemini')} gán riêng theo cùng hướng dẫn (Phụ lục A.6). Nhóm khớp Claude "
+    f"{pct(GROUP['vs_claude']['agreement'])} (Cohen’s κ = {GROUP['vs_claude']['cohen_kappa']:.2f} {cite('kappa')}) và Gemini "
+    f"{pct(GROUP['vs_gemini']['agreement'])} (κ = {GROUP['vs_gemini']['cohen_kappa']:.2f}); hai AI khớp nhau {pct(GEMINI['agreement'])}.", keep_next=True)
+r.caption("Bảng", "labels", "Nội dung các bài bị gắn cờ, theo nhãn của nhóm và của hai trợ lý AI")
+r.table(["Loại bài", "Nhóm", "Claude", "Gemini", "Trong 100 bài điểm cao nhất (Nhóm / Claude / Gemini)"], [
+    [name, *(f"{side['labels_all'][k]} ({pct(side['labels_all'][k] / ST['flagged'])})" for side in (GROUP, ST, GEMINI)),
+     " / ".join(str(side["labels_top100"][k]) for side in (GROUP, ST, GEMINI))] for name, k in KINDS
+], [1500, 1500, 1500, 1500, 3000])
 r.para(
-    "Theo cả hai bộ nhãn, chỉ khoảng một phần ba số cờ là bài thực sự lan tin, dù ở 100 bài đầu danh sách tỷ lệ này lên khoảng 60%. Phần lớn "
-    "cờ còn lại là bài cùng sự kiện nhưng không nêu điều sai. Trong 43 bài hai bên chọn khác nhau, 33 bài rơi vào ba điểm mơ hồ: “Opera House "
-    "được sơ tán” có phải là “có sự cố” không, “cờ Hồi giáo” có phải là “cờ ISIS” không, và các con số người trên máy bay.")
-FIX, FIX_G = ST["detect_correction"]["keyword_or_nli_both"], GEMINI["detect_correction"]["keyword_or_nli_both"]
+    f"Theo nhãn của nhóm, {pct(GROUP['labels_all']['lan'] / ST['flagged'])} số cờ là bài lan tin; hai AI chỉ cho 31–32%. Cả ba bộ nhãn đều cho thấy "
+    "chưa đến một nửa số cờ là bài lan tin, và tỷ lệ này cao hơn hẳn ở 100 bài đầu danh sách. "
+    f"Trong {AGAINST['posts']} bài mà nhóm chọn khác cả hai AI, {AGAINST['group_lan_ai_khac']} bài nhóm chọn “lan tin” còn hai AI chọn “khác”, thường là "
+    "bài cùng sự kiện nhưng không nhắc điều sai. Vì vậy con số của nhóm có thể hơi cao.")
+FIX = GROUP["detect_correction"]["keyword_or_nli_both"]
 r.para("**Failure Analysis.** Bốn kiểu sai lặp lại:", after=3, keep_next=True)
 r.item("**Bài đính chính bị gắn cờ như bài lan tin**, vì dùng cùng từ ngữ. Quy tắc tốt nhất nhóm thử (từ phủ định hoặc NLI hai chiều) bắt được "
-       f"{FIX['correct']}/{ST['labels_all']['dinh_chinh']} bài đính chính theo nhãn Claude và {FIX_G['correct']}/{GEMINI['labels_all']['dinh_chinh']} "
-       f"theo nhãn Gemini, nhưng báo tới {FIX['predicted']} bài. Quy tắc được chọn trên chính tập này nên con số còn lạc quan.")
+       f"{FIX['correct']}/{GROUP['labels_all']['dinh_chinh']} bài đính chính theo nhãn của nhóm, nhưng báo tới {FIX['predicted']} bài. Quy tắc được "
+       "chọn trên chính tập này nên con số còn lạc quan.")
 r.item("**Cùng sự kiện, khác tin.** Với tin “Michael Brown bị bắn 10 phát”, cả 25 bài bị gắn cờ đều không nhắc con số đó. Precision ở Ferguson vì vậy "
        "bằng 0.")
 r.item("**Khác con số.** “148 hành khách” và “142 hành khách” có độ giống 0.70.")
@@ -662,7 +665,7 @@ r.item("CF được chọn cho Tầng 1, và bản so khớp cải tiến đư�
        "có thể lạc quan.")
 r.item("TF-IDF tính trọng số từ trên toàn bộ bài gốc, kể cả bài đăng sau. MiniLM không có điểm này và vẫn đạt AP "
        f"{D0['minilm']['ap']:.3f}.")
-r.item("Nhãn nội dung ở mục 4.4 do AI gán. Hai AI khớp nhau không có nghĩa là cả hai đều đúng.")
+r.item("Nhãn nội dung ở mục 4.4 chỉ có một người gán mỗi bài, đọc qua bản dịch máy, nên chưa đo được mức khớp giữa người với người.")
 r.item("Quan hệ follow được thu thập sau sự kiện, nên chỉ cho biết ai có thể đã thấy tin từ ai.", after=6)
 
 # ---------- 6 ----------
@@ -676,7 +679,7 @@ r.para(
     "đúng. Mục tiêu chung đạt được ở mức nguyên mẫu: hệ thống thu hẹp danh sách bài cần xem, còn quyết định cuối cùng "
     "thuộc về con người.")
 r.heading("6.2 Future Work", 3)
-r.item("**Tách bài lan tin với bài đính chính:** cần nhãn do người gán để huấn luyện và đánh giá một bộ phân loại thái độ.")
+r.item("**Tách bài lan tin với bài đính chính:** cần thêm nhãn, mỗi bài nhiều người gán, để huấn luyện và đánh giá một bộ phân loại thái độ.")
 r.item("**So khớp chính xác hơn:** xét riêng con số và tên riêng để tránh nhầm kiểu 142 và 148 hành khách.")
 r.item("**Đánh giá với người dùng thật:** đưa quy trình hai tầng cho người kiểm chứng dùng trên dòng dữ liệu thời gian thực, đo thời gian tiết kiệm "
        "được.")
@@ -817,28 +820,31 @@ r.equation(sym("score(", True) + low(sym("x"), sym("i")) + sym(") = ", True) + w
            sym(" × (0.25 + P(mâu thuẫn) + 0.75 · P(khẳng định))", True), 5)
 
 r.heading("A.5 Mẫu dữ liệu", 4)
-r.para("Ba bài gốc của cùng câu chuyện sai “Không phận Sydney bị đóng cửa”. Cả ba đều mang nhãn Sai của PHEME, dù hai bài sau không lan tin:", after=3,
+r.para("Ba bài gốc của cùng câu chuyện sai “Không phận Sydney bị đóng cửa”. Cả ba đều mang nhãn Sai của PHEME, dù hai bài sau là bài đính chính. Ở bài cuối, nhãn của nhóm khác hai AI:", after=3,
        keep_next=True)
-r.table(["Mã luồng", "Thời điểm (UTC)", "Nội dung", "Nhãn PHEME", "Nhãn nội dung"], [
-    ["544279776765431809", "14/12/2014 23:56", "Update: Airspace over Sydney has been shut down. Live coverage: … #sydneysiege", "Sai", "Lan tin"],
+r.table(["Mã luồng", "Thời điểm (UTC)", "Nội dung", "Nhãn PHEME", "Nhãn của nhóm", "Nhãn của hai AI"], [
+    ["544279776765431809", "14/12/2014 23:56", "Update: Airspace over Sydney has been shut down. Live coverage: … #sydneysiege", "Sai", "Lan tin", "Lan tin"],
     ["544284823041212416", "15/12/2014 00:16", "#sydneysiege: No confirmation airspace has been shut down yet in Sydney but planes are avoiding the area. …",
-     "Sai", "Đính chính"],
+     "Sai", "Đính chính", "Đính chính"],
     ["544462330105712640", "15/12/2014 12:01", "Sydney airspace wasn't closed. A second terror suspect wasn't arrested. Myths around #sydneysiege debunked. …",
-     "Sai", "Đính chính"],
-], [2150, 1250, 3800, 850, 1050], align="lclcc", size=8.5)
+     "Sai", "Lan tin", "Đính chính"],
+], [2050, 1150, 3100, 800, 950, 950], align="lclccc", size=8.5)
 
 r.heading("A.6 Nhãn nội dung cho 424 bài bị gắn cờ", 4)
 r.para(
     "**Hướng dẫn gán nhãn.** Mỗi dòng gồm điều bị coi là sai (lấy theo tên câu chuyện của PHEME) và bài đăng. __Lan tin:__ bài nêu đúng điều sai như một "
     "thông tin, kể cả “nghe nói” hay “theo báo X”. __Đính chính:__ bài bác bỏ điều đó hoặc đưa thông tin thay thế. __Khác:__ bài không nêu điều đó.")
 r.para(
-    "**Cách làm.** Claude gán trước. Gemini gán trên một bảng tính đã xáo thứ tự, không kèm nhãn của Claude và điểm so khớp, có bản dịch tiếng Việt của bài "
-    f"đăng do NLLB-200 {cite('nllb')} tạo. Hai bộ nhãn nằm ở results/claim_matching/ (stance_labels.csv và gan_nhan_424_done.xlsx). Nhãn chỉ dùng để phân "
-    "tích lỗi, không dùng để huấn luyện hay chọn ngưỡng.")
+    "**Cách làm.** Bảng tính đã xáo thứ tự, không kèm điểm so khớp và nhãn của AI, có bản dịch tiếng Việt của bài đăng do NLLB-200 "
+    f"{cite('nllb')} tạo. Năm thành viên chia nhau 424 bài, mỗi người 80–100 bài. 15 bài đầu dùng để làm quen, một thành viên đã được Claude gợi ý đáp án ở vài bài, nên "
+    f"mức khớp chỉ tính trên {GROUP['vs_claude']['posts']} bài còn lại. Mức khớp với từng AI khác nhau nhiều giữa các thành viên, từ "
+    f"{pct(min(min(v.values()) for v in GROUP['by_annotator'].values()))} đến {pct(max(max(v.values()) for v in GROUP['by_annotator'].values()))}. Các bộ nhãn nằm ở "
+    "results/claim_matching/ (stance_labels_group.csv, stance_labels.csv của Claude, gan_nhan_424_done.xlsx của Gemini). Nhãn chỉ dùng để phân tích lỗi, "
+    "không dùng để huấn luyện hay chọn ngưỡng.")
 r.heading("A.7 Công cụ AI đã dùng", 4)
 r.para(
-    f"Nhóm dùng Claude {cite('claude')} để hỗ trợ viết mã phân tích Tầng 2, vẽ hình, soạn bản thảo báo cáo và gán nhãn nội dung; dùng Gemini {cite('gemini')} để "
-    "gán nhãn nội dung lần thứ hai. Nhóm chịu trách nhiệm về toàn bộ nội dung.")
+    f"Nhóm dùng Claude {cite('claude')} để hỗ trợ viết mã phân tích Tầng 2, vẽ hình, soạn bản thảo báo cáo; dùng Claude và Gemini {cite('gemini')} "
+    "để gán hai bộ nhãn nội dung đối chiếu. Nhóm chịu trách nhiệm về toàn bộ nội dung.")
 
 r.heading("B. Project Planning", 3)
 r.heading("7.1 Timeline", 4)
