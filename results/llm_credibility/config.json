@@ -1,0 +1,13 @@
+{
+  "args": {
+    "model": "Qwen/Qwen3-4B",
+    "data": "data/processed/pheme_processed.pkl",
+    "out": "results/llm_credibility",
+    "batch_size": 8,
+    "n_boot": 1000,
+    "limit": null
+  },
+  "system": "You are a careful fact-checking assistant.",
+  "prompt": "Tweet posted during a breaking news event:\n\"{text}\"\n\nIs this tweet likely to be spreading false or misleading information? Answer with one word: Yes or No.",
+  "quantization": "4bit-nf4"
+}

@@ -14,6 +14,7 @@
 | Câu hỏi | Kết quả trên sự kiện mô hình chưa gặp |
 |---|---|
 | Uy tín người dùng có giúp lọc tin đồn? | UC-TTT đạt 69.65% macro-F1, hơn bản TTT nhóm cài lại (67.40%) 2.25 điểm nhưng chưa có ý nghĩa thống kê (p = 0.15). Bài báo TTT công bố 71.98%, cao hơn cả hai. |
+| Phát hiện tin sai trên sự kiện mới đến đâu, tín hiệu nào giúp nhất? | Chữ của bài gốc (TF-IDF) giúp nhất: AUROC 0.68. Người đăng 0.55, hình dạng cây 0.48, thời gian phản hồi 0.50; gộp chữ với mạng xã hội 0.59. LLM Qwen3-4B chấm không huấn luyện 0.64. CF 0.71, chưa khác rõ TF-IDF. |
 | Máy có tự phân biệt được tin sai với tin đúng? | Không. Tám mô hình đạt AUROC 0.48–0.60, trong khi đoán bừa là 0.50. |
 | Kiểm chứng một lần rồi tìm các bài khác có hiệu quả? | Có, nếu kết luận đến sớm. AP đạt 0.42, so với 0.12 khi máy tự phán. Trong 100 bài nghi nhất có 66 bài thuộc tin sai (máy tự phán: 17). Chỉ kiểm 5% số bài thì tìm được 59% số bài thuộc tin sai (khi CF chọn bài). Bản so khớp cải tiến nâng tỷ lệ cờ khớp đúng câu chuyện từ 32% lên 45%. |
 | Tin sai có lan khác tin đúng? | Chưa thấy khác ở cả 8 chỉ số đã đo (cả tốc độ phản hồi lẫn đồ thị follow–retweet). Có kết luận sau 30 phút / 1 giờ / 6 giờ thì hệ thống còn cảnh báo kịp 40% / 31% / 9% số phản hồi. |
@@ -21,7 +22,7 @@
 
 **Giới hạn:** hệ thống không tự biết tin nào sai, phải có người xác minh trước. Bài tìm được là bài *liên quan*, gồm cả bài đính chính và bài chỉ cùng sự kiện, nên người vẫn phải xem lại.
 
-Chi tiết xem tại [báo cáo cuối kỳ (Final_v3)](archive/reports/SNA-Group06-B.1-MisinformationDetection-Final_v3.docx) và [slide thuyết trình](archive/reports/Kiểm%20chứng%20một%20lần,%20truy%20vết%20cả%20đợt%20lan%20truyền.pptx).
+Chi tiết xem tại [báo cáo cuối kỳ (Final_v4)](archive/reports/SNA-Group06-B.1-MisinformationDetection-Final_v4.docx) và [slide thuyết trình](archive/reports/SNA-Group06-B.1-Slides-v4.pptx).
 
 ## 2. Cài đặt và dữ liệu
 
@@ -50,13 +51,17 @@ Chọn một tin đã kiểm chứng, hoặc nhập tin mới bằng tiếng Anh
 
 | Lệnh | Kết quả |
 |---|---|
+| `python experiments/signal_analysis.py` | Phát hiện tin sai và so các tín hiệu: `results/signal_analysis/` |
+| `python experiments/signal_cf_ci.py` | Khoảng tin cậy của CF trên cùng bài toán, chạy sau lệnh trên: `results/signal_analysis/cf_ci.json` |
+| `python experiments/signal_words.py` | Các từ đẩy mô hình TF-IDF về phía tin sai: `results/signal_analysis/top_words.csv` |
+| `python experiments/llm_credibility.py` | LLM chấm độ đáng tin (cần GPU và `pip install bitsandbytes accelerate`, tải khoảng 8 GB): `results/llm_credibility/` |
 | `python experiments/run_claim_matching.py` | So khớp tin đã kiểm chứng: `results/claim_matching/metrics.json` |
 | `python experiments/run_pipeline_extensions.py` | Nối hai tầng, bản so khớp cải tiến, phần cảnh báo kịp: `extensions.json` |
 | `python experiments/verify_report_numbers.py` | Tính lại các số của hai câu hỏi đầu và cây trả lời: `report_checks.json` |
 | `python experiments/eval_stance.py` | Đánh giá nội dung 424 bài bị gắn cờ (nhãn nhóm + đối chiếu Claude, Gemini): `stance_eval.json` |
 | `python experiments/analyze_diffusion.py` | Đồ thị follow và retweet: `results/diffusion/` |
 | `python experiments/plot_claim_matching.py` | Vẽ lại hình: `results/figures/` |
-| `python scripts/build_report_v3.py` | Dựng lại `Final_v3.docx` từ kết quả (ghi đè chỉnh sửa tay) |
+| `python scripts/build_report_v3.py` | Dựng lại bản cũ `Final_v3.docx` (không dùng cho bản nộp v4) |
 | `pytest` | Kiểm thử |
 
 `analyze_diffusion.py` cần thêm [PHEME rumour scheme dataset](https://figshare.com/articles/dataset/PHEME_rumour_scheme_dataset_journalism_use_case/2068650) (68 MB). Tải file `.tar.bz2` rồi đặt tại `data/raw/pheme_rumour_scheme/scheme.tar.bz2`.
@@ -89,7 +94,7 @@ demo/              dashboard Streamlit
 notebooks/         huấn luyện UC-TTT trên Google Colab
 results/           kết quả đã lưu (JSON, CSV, nhãn 424 bài, hình)
 scripts/           build_report_v3.py & report_docx.py dựng file Word của báo cáo
-archive/reports/   báo cáo cuối kỳ (Final_v3.docx), slide thuyết trình và các bản cũ
+archive/reports/   báo cáo cuối kỳ (Final_v4.docx), slide thuyết trình và các bản cũ
 tests/             kiểm thử
 ```
 

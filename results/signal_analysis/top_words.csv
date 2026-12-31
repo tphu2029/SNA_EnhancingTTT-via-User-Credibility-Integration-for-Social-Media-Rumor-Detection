@@ -1,0 +1,101 @@
+﻿su_kien_thu,hang,tu,trong_so,bai_sai_hoc,ty_le_tu_mot_su_kien,bai_sai_thu_co_tu,tong_bai_sai_thu
+charliehebdo,1,distress,3.285,16,1.0,0,114
+charliehebdo,2,148,3.226,17,1.0,0,114
+charliehebdo,3,airspace,3.181,10,1.0,0,114
+charliehebdo,4,isis,3.137,23,0.96,0,114
+charliehebdo,5,convert,3.069,28,1.0,0,114
+charliehebdo,6,rideau,3.033,26,1.0,0,114
+charliehebdo,7,sydney,2.903,76,1.0,0,114
+charliehebdo,8,gunmen,2.706,16,0.5,11,114
+charliehebdo,9,germanwings,2.687,75,1.0,0,114
+charliehebdo,10,ottawa police,2.632,26,1.0,0,114
+charliehebdo,11,13,2.607,12,1.0,1,114
+charliehebdo,12,rideau centre,2.569,23,1.0,0,114
+charliehebdo,13,centre,2.47,26,0.96,0,114
+charliehebdo,14,flag,2.121,24,1.0,0,114
+charliehebdo,15,reports,2.08,22,0.5,14,114
+charliehebdo,16,mall,2.079,13,1.0,0,114
+charliehebdo,17,was,2.028,44,0.82,11,114
+charliehebdo,18,ceo,2.024,9,0.56,0,114
+charliehebdo,19,muslim convert,2.004,20,1.0,0,114
+charliehebdo,20,suspects,1.96,10,1.0,15,114
+ferguson,1,banksy,6.895,25,1.0,0,6
+ferguson,2,trocadero,3.425,14,1.0,0,6
+ferguson,3,148,3.059,17,1.0,0,6
+ferguson,4,airspace,3.031,10,1.0,0,6
+ferguson,5,convert,2.996,28,1.0,0,6
+ferguson,6,was,2.971,52,0.69,3,6
+ferguson,7,distress,2.948,16,1.0,0,6
+ferguson,8,isis,2.875,23,0.96,0,6
+ferguson,9,rideau,2.86,26,1.0,0,6
+ferguson,10,13,2.805,13,0.92,0,6
+ferguson,11,gunmen,2.784,27,0.41,0,6
+ferguson,12,reports,2.606,35,0.4,1,6
+ferguson,13,ottawa police,2.537,26,1.0,0,6
+ferguson,14,sydney,2.494,76,1.0,0,6
+ferguson,15,germanwings,2.419,75,1.0,0,6
+ferguson,16,rideau centre,2.39,23,1.0,0,6
+ferguson,17,of paris,2.306,17,1.0,0,6
+ferguson,18,centre,2.254,26,0.96,0,6
+ferguson,19,suspects,2.183,25,0.6,0,6
+ferguson,20,flag,2.074,24,1.0,0,6
+germanwings-crash,1,banksy,7.659,25,1.0,0,86
+germanwings-crash,2,trocadero,3.932,14,1.0,0,86
+germanwings-crash,3,sydney,3.585,76,1.0,0,86
+germanwings-crash,4,airspace,3.363,10,1.0,0,86
+germanwings-crash,5,gunmen,3.297,27,0.41,0,86
+germanwings-crash,6,reports,3.297,33,0.42,3,86
+germanwings-crash,7,rideau,3.191,26,1.0,0,86
+germanwings-crash,8,isis,3.113,22,1.0,1,86
+germanwings-crash,9,13,2.913,13,0.92,0,86
+germanwings-crash,10,ottawa police,2.904,26,1.0,0,86
+germanwings-crash,11,suspects,2.636,25,0.6,0,86
+germanwings-crash,12,rideau centre,2.616,23,1.0,0,86
+germanwings-crash,13,there,2.537,27,0.56,0,86
+germanwings-crash,14,of paris,2.512,17,1.0,0,86
+germanwings-crash,15,centre,2.485,26,0.96,0,86
+germanwings-crash,16,flag,2.444,24,1.0,0,86
+germanwings-crash,17,hostages,2.327,50,0.78,0,86
+germanwings-crash,18,taken,2.278,17,0.88,0,86
+germanwings-crash,19,mall,2.262,13,1.0,0,86
+germanwings-crash,20,hostage,2.253,39,0.54,0,86
+ottawashooting,1,banksy,7.2,25,1.0,0,70
+ottawashooting,2,trocadero,3.815,14,1.0,0,70
+ottawashooting,3,convert,3.298,28,1.0,0,70
+ottawashooting,4,distress,3.256,16,1.0,0,70
+ottawashooting,5,148,3.235,17,1.0,0,70
+ottawashooting,6,airspace,3.204,10,1.0,0,70
+ottawashooting,7,isis,3.098,23,0.96,0,70
+ottawashooting,8,sydney,3.06,76,1.0,0,70
+ottawashooting,9,was,3.053,51,0.71,4,70
+ottawashooting,10,germanwings,2.875,75,1.0,0,70
+ottawashooting,11,13,2.856,13,0.92,0,70
+ottawashooting,12,reports,2.658,29,0.48,7,70
+ottawashooting,13,of paris,2.536,17,1.0,0,70
+ottawashooting,14,taken,2.29,17,0.88,0,70
+ottawashooting,15,hostages,2.249,50,0.78,0,70
+ottawashooting,16,flag,2.152,24,1.0,0,70
+ottawashooting,17,gunmen,2.144,19,0.58,8,70
+ottawashooting,18,ceo,2.134,9,0.56,0,70
+ottawashooting,19,was muslim,2.122,20,0.9,0,70
+ottawashooting,20,hostage,2.107,39,0.54,0,70
+sydneysiege,1,banksy,7.317,25,1.0,0,84
+sydneysiege,2,trocadero,3.734,14,1.0,0,84
+sydneysiege,3,148,3.28,17,1.0,0,84
+sydneysiege,4,convert,3.195,28,1.0,0,84
+sydneysiege,5,distress,3.159,16,1.0,0,84
+sydneysiege,6,rideau,3.062,26,1.0,0,84
+sydneysiege,7,germanwings,2.906,75,1.0,0,84
+sydneysiege,8,was,2.85,54,0.67,1,84
+sydneysiege,9,ottawa police,2.68,26,1.0,0,84
+sydneysiege,10,muslim,2.638,34,0.68,0,84
+sydneysiege,11,gunmen,2.621,19,0.58,8,84
+sydneysiege,12,rideau centre,2.534,23,1.0,0,84
+sydneysiege,13,three,2.498,15,0.73,0,84
+sydneysiege,14,centre,2.453,25,1.0,1,84
+sydneysiege,15,reports,2.34,25,0.56,11,84
+sydneysiege,16,of paris,2.339,17,1.0,0,84
+sydneysiege,17,suspects,2.213,25,0.6,0,84
+sydneysiege,18,mall,2.202,13,1.0,0,84
+sydneysiege,19,taken,2.152,15,1.0,2,84
+sydneysiege,20,hostage,2.132,21,1.0,18,84
