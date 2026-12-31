@@ -1,0 +1,17 @@
+{
+  "args": {
+    "data": "data/processed/pheme_processed.pkl",
+    "out": "results/signal_analysis",
+    "no_deep": false,
+    "n_boot": 1000,
+    "cutoff_minutes": null,
+    "shuffle_labels": false,
+    "permutations": 100
+  },
+  "data_sha256": "849d18a842573cdbb144766174a5186c4e4f8543afc27fed5fa5fd341e6606e3",
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "sklearn": "1.9.1",
+  "lightgbm": "4.7.0",
+  "so_cau_chuyen_tin_sai": 37
+}
