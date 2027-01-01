@@ -1,6 +1,6 @@
 # Bàn giao đồ án G06-B.1 (cập nhật 28/12/2026)
 
-> **Cập nhật 01/01/2027:** bản nộp là `Final_v4.docx` và `Slides-v4.pptx` trong `archive/reports/` (slide 1–12 trình bày, 13–19 dự phòng; giới hạn 8 phút). RQ2 giờ là phát hiện tin sai và so tín hiệu (Bảng 6). Bảng 6–12 cũ thành 7–13. Đừng chạy `build_report_v3.py` để tạo bản nộp. Các mục bên dưới mô tả bản v3.
+> **Cập nhật 01/01/2027:** bản nộp là `Final_v4.docx` và `Slides-v4.pptx` trong `archive/reports/` (slide 1–14 trình bày, 15–19 dự phòng; giới hạn 8 phút). RQ2 giờ là phát hiện tin sai và so tín hiệu (Bảng 6). Bảng 6–12 cũ thành 7–13. Đừng chạy `build_report_v3.py` để tạo bản nộp. Các mục bên dưới mô tả bản v3.
 
 **Đề tài:** Detecting the Spread of Misinformation in Social Networks. **Hạn:** khoảng 30/12/2026.
 
